@@ -4,9 +4,11 @@
  * or can be customized per usage via `className` / `style`.
  */
 export function Wordmark({ className = '', style = {} }) {
+  const displayClass = /\bhidden\b/.test(className) ? '' : 'inline-block';
+
   return (
     <span
-      className={`inline-block whitespace-nowrap select-none ${className}`}
+      className={`${displayClass} whitespace-nowrap select-none ${className}`.trim()}
       style={{
         fontFamily: "var(--font-montserrat, 'Montserrat'), sans-serif",
         fontWeight: 600,

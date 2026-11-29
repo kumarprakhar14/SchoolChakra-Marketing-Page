@@ -13,4 +13,5 @@ export { ChangelogPage } from './ChangelogPage';
 export { HelpPage } from './HelpPage';
 export { HelpCategoryPage } from './HelpCategoryPage';
 export { HelpArticlePage } from './HelpArticlePage';
+export { FaqPage } from './FaqPage';
 export { NotFoundPage } from './NotFoundPage';

@@ -18,6 +18,7 @@ const PUBLIC_ROUTES = [
   '/resources',
   '/changelog',
   '/help',
+  '/faq',
 ] as const;
 
 export default function sitemap(): MetadataRoute.Sitemap {

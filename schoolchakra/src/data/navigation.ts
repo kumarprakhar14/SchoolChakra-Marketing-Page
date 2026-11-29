@@ -145,6 +145,7 @@ export const FOOTER_COLUMNS = [
       { label: 'Getting Started', to: '/getting-started' },
       { label: 'Pilot Program', to: '/pilot-program' },
       { label: 'Help Center', to: '/help' },
+      { label: 'FAQ', to: '/faq' },
       { label: 'Resources', to: '/resources' },
       { label: 'Changelog', to: '/changelog' },
     ],
