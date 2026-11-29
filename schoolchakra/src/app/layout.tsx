@@ -62,11 +62,42 @@ export const metadata: Metadata = {
   manifest: '/site.webmanifest',
   icons: {
     icon: [
-      { url: '/favicon.ico', sizes: 'any' },
-      { url: '/favicon.svg', type: 'image/svg+xml' },
-      { url: '/favicon-96x96.png', sizes: '96x96', type: 'image/png' },
+      {
+        url: '/favicon.ico',
+        sizes: 'any',
+        media: '(prefers-color-scheme: light)',
+      },
+      {
+        url: '/favicon.svg',
+        type: 'image/svg+xml',
+        media: '(prefers-color-scheme: light)',
+      },
+      {
+        url: '/favicon-96x96.png',
+        sizes: '96x96',
+        type: 'image/png',
+        media: '(prefers-color-scheme: light)',
+      },
+      {
+        url: '/dark/favicon.ico',
+        sizes: 'any',
+        media: '(prefers-color-scheme: dark)',
+      },
+      {
+        url: '/dark/favicon.svg',
+        type: 'image/svg+xml',
+        media: '(prefers-color-scheme: dark)',
+      },
+      {
+        url: '/dark/favicon-96x96.png',
+        sizes: '96x96',
+        type: 'image/png',
+        media: '(prefers-color-scheme: dark)',
+      },
     ],
-    shortcut: '/favicon.ico',
+    // Left apple-touch-icon.png, web-app-manifest-192x192.png, and web-app-manifest-512x512.png
+    // in public/dark/ untouched—these aren't referenced since iOS touch icons and web app
+    // manifests don't support theme-switched variants.
     apple: [
       { url: '/apple-touch-icon.png', sizes: '180x180', type: 'image/png' },
     ],
