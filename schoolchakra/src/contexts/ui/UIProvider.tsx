@@ -1,6 +1,14 @@
 'use client';
 
-import { useState, type ReactNode } from 'react';
+import {
+  Suspense,
+  useCallback,
+  useEffect,
+  useRef,
+  useState,
+  type ReactNode,
+} from 'react';
+import { usePathname, useRouter, useSearchParams } from 'next/navigation';
 import type { ChecklistItem, SuperAdminFlags } from '../../types';
 import { UIContext } from './ui-context';
 
@@ -18,6 +26,50 @@ const initialSuperAdminFlags: SuperAdminFlags = {
   autoFinalize48h: true,
   whatsappAlerts: false,
 };
+
+function BookDemoQuerySync({
+  isPilotModalOpen,
+  openPilotModal,
+}: {
+  isPilotModalOpen: boolean;
+  openPilotModal: () => void;
+}) {
+  const searchParams = useSearchParams();
+  const pathname = usePathname() || '/';
+  const router = useRouter();
+
+  const isDemoQuery =
+    searchParams.get('book')?.trim().toLowerCase() === 'demo';
+  const prevDemoQueryRef = useRef(false);
+  const prevModalOpenRef = useRef(isPilotModalOpen);
+
+  useEffect(() => {
+    const wasDemoQuery = prevDemoQueryRef.current;
+    prevDemoQueryRef.current = isDemoQuery;
+
+    if (isDemoQuery && !wasDemoQuery) {
+      openPilotModal();
+    }
+  }, [isDemoQuery, openPilotModal]);
+
+  useEffect(() => {
+    const wasOpen = prevModalOpenRef.current;
+    prevModalOpenRef.current = isPilotModalOpen;
+
+    // Strip ?book=demo on close so back/repeat clicks work without immediately reopening.
+    if (wasOpen && !isPilotModalOpen && isDemoQuery) {
+      const params = new URLSearchParams(searchParams.toString());
+      params.delete('book');
+      const query = params.toString();
+      const hash = typeof window !== 'undefined' ? window.location.hash : '';
+      router.replace(`${pathname}${query ? `?${query}` : ''}${hash}`, {
+        scroll: false,
+      });
+    }
+  }, [isPilotModalOpen, isDemoQuery, pathname, router, searchParams]);
+
+  return null;
+}
 
 export function UIProvider({ children }: { children: ReactNode }) {
   const [heroDateRange, setHeroDateRange] = useState('Today');
@@ -66,10 +118,10 @@ export function UIProvider({ children }: { children: ReactNode }) {
     setNoticeEdited(true);
   };
 
-  const openPilotModal = () => {
+  const openPilotModal = useCallback(() => {
     setPilotSubmitted(false);
     setIsPilotModalOpen(true);
-  };
+  }, []);
 
   return (
     <UIContext.Provider
@@ -128,6 +180,12 @@ export function UIProvider({ children }: { children: ReactNode }) {
         setPilotSubmitted,
       }}
     >
+      <Suspense fallback={null}>
+        <BookDemoQuerySync
+          isPilotModalOpen={isPilotModalOpen}
+          openPilotModal={openPilotModal}
+        />
+      </Suspense>
       {children}
     </UIContext.Provider>
   );
