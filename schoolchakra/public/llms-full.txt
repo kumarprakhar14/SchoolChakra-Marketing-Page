@@ -1,7 +1,7 @@
 # SchoolChakra — Full Product & Documentation Summary (llms-full.txt)
 
 Canonical Website: https://schoolchakra.com/
-Web Application: https://erp.kumarprakhar.online
+Web Application: https://app.schoolchakra.com
 Target Audience: Indian K-12 Schools (CBSE, ICSE, State Boards, IB/IGCSE)
 
 ## 1. Product Overview

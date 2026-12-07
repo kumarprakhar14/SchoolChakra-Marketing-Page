@@ -11,7 +11,7 @@ export interface NavGroup {
   items?: NavDropdownItem[];
 }
 
-export const OPEN_APP_URL = 'https://erp.kumarprakhar.online';
+export const OPEN_APP_URL = 'https://app.schoolchakra.com';
 
 export const HEADER_NAV_GROUPS: NavGroup[] = [
   {
