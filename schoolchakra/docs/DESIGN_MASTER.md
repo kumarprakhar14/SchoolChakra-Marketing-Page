@@ -142,7 +142,7 @@ selection:bg-blue-600 selection:text-white
 
 ### Right Action Group
 
-- **Quiet "Open App" link (`hidden sm:inline-block`):** `text-xs font-semibold text-slate-500 hover:text-slate-900 transition-colors` — opens `https://erp.kumarprakhar.online` in a new tab
+- **Quiet "Open App" link (`hidden sm:inline-block`):** `text-xs font-semibold text-slate-500 hover:text-slate-900 transition-colors` — opens `https://app.schoolchakra.com` in a new tab
 - **Primary CTA ("Apply for Pilot"):** `Button` component, `size="sm"` (`px-3 py-1.5 text-xs`), `rounded-full`, filled with active theme color, white text, `ArrowRight` (`w-3.5 h-3.5`) right icon, colored ring `0 0 0 2px ${theme.hex}45`, opens Pilot Modal
 
 ---

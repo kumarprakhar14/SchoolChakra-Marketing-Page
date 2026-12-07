@@ -30,7 +30,7 @@
 | **Nav link 2** | `Day-One Workflows` | `#bento` |
 | **Nav link 3** | `Security & Data` | `#architecture` |
 | **Nav link 4** | `Pilot Cohort` | `#pilot` |
-| **Quiet link** | `Open App` | Opens `https://erp.kumarprakhar.online` in a new tab |
+| **Quiet link** | `Open App` | Opens `https://app.schoolchakra.com` in a new tab |
 | **Primary CTA** | `Apply for Pilot` | Opens Pilot Application Modal |
 
 > [!NOTE]

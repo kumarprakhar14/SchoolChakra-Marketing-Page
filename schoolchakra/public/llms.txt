@@ -7,7 +7,7 @@
 - Role Workspaces: School Admin / Principal, Teachers, Accounts & Fees Staff, Students & Parents
 - Core Capabilities: UPI UTR payment proof verification, watermarked QR PDF invoices/receipts, Draft/Lock/48-hour auto-finalizing attendance with <75% threshold alerts, double-booking timetable conflict guard, guided CSV import reconciliation, and one-click CSV/Excel data export
 - Current Offer: Founding School Pilot Program — completely free of cost (pilot tenure is not publicly disclosed, with easy opt-out anytime and zero obligation), including done-for-you CSV migration, custom school logo & brand color theme, and 4-day assisted go-live. No commercial pricing model is published yet.
-- Live Web Application: https://erp.kumarprakhar.online
+- Live Web Application: https://app.schoolchakra.com
 
 ## Core Pages
 - [Home & Overview](https://schoolchakra.com/): Overview of SchoolChakra school ERP for Indian K-12 schools, interactive demo, role workspaces, workflows, governance, and Founding Pilot FAQ.
