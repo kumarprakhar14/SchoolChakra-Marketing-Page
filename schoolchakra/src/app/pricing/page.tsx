@@ -1,14 +1,44 @@
 import type { Metadata } from 'next';
 import { PricingPage } from '../../views/PricingPage';
-import { buildPageMetadata } from '../../seo/metadata';
+import { PRICING_FAQS } from '../../data/pricing';
+import {
+  buildBreadcrumbJsonLd,
+  buildFaqJsonLd,
+  buildPageMetadata,
+  serializeJsonLd,
+} from '../../seo/metadata';
 
 export const metadata: Metadata = buildPageMetadata({
-  title: 'Pricing & Founding Pilot — SchoolChakra School ERP',
+  title: 'School ERP Pricing & Free Founding Pilot | SchoolChakra',
   description:
-    'Join the SchoolChakra Founding School Pilot — free of cost and cancellable anytime. Details for upcoming Free, Starter, Growth, and Enterprise plans are coming soon.',
+    'Join SchoolChakra’s free Founding School Pilot Program with assisted CSV migration, custom branding, and easy opt-out anytime. Standard pricing plans coming soon.',
   canonicalPath: '/pricing',
+  keywords: [
+    'school ERP pricing India',
+    'free school ERP pilot',
+    'SchoolChakra pricing',
+    'affordable school management software India',
+  ],
 });
 
+const PRICING_BREADCRUMB = buildBreadcrumbJsonLd([
+  { name: 'Home', path: '/' },
+  { name: 'Pricing', path: '/pricing' },
+]);
+const PRICING_FAQ_JSON_LD = buildFaqJsonLd(PRICING_FAQS);
+
 export default function Page() {
-  return <PricingPage />;
+  return (
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(PRICING_BREADCRUMB) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(PRICING_FAQ_JSON_LD) }}
+      />
+      <PricingPage />
+    </>
+  );
 }

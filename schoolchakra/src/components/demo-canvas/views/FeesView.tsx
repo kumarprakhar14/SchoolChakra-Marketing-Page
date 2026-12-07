@@ -50,9 +50,9 @@ export const FeesView: React.FC<FeesViewProps> = ({ school, theme }) => {
             <IndianRupee className="w-4 h-4 sm:w-5 sm:h-5" />
           </div>
           <div>
-            <h2 className="text-base sm:text-xl font-bold text-gray-900 tracking-tight">
+            <p className="text-base sm:text-xl font-bold text-gray-900 tracking-tight">
               Accounts & Fees
-            </h2>
+            </p>
             <p className="text-[11px] sm:text-xs text-gray-500 mt-0.5">
               Manage student fee records & transactions
             </p>

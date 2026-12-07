@@ -3,14 +3,17 @@ import { HomePage } from '../views/HomePage';
 import {
   buildPageMetadata,
   DEFAULT_DESCRIPTION,
+  DEFAULT_KEYWORDS,
   DEFAULT_TITLE,
-  HOME_SOFTWARE_JSON_LD,
+  HOME_GRAPH_JSON_LD,
+  serializeJsonLd,
 } from '../seo/metadata';
 
 export const metadata: Metadata = buildPageMetadata({
   title: DEFAULT_TITLE,
   description: DEFAULT_DESCRIPTION,
   canonicalPath: '/',
+  keywords: DEFAULT_KEYWORDS,
 });
 
 export default function Page() {
@@ -19,7 +22,7 @@ export default function Page() {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
-          __html: JSON.stringify(HOME_SOFTWARE_JSON_LD).replace(/</g, '\\u003c'),
+          __html: serializeJsonLd(HOME_GRAPH_JSON_LD),
         }}
       />
       <HomePage />

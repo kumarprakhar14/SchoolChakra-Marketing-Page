@@ -1,14 +1,36 @@
 import type { Metadata } from 'next';
 import { AboutPage } from '../../views/AboutPage';
-import { buildPageMetadata } from '../../seo/metadata';
+import {
+  buildBreadcrumbJsonLd,
+  buildPageMetadata,
+  serializeJsonLd,
+} from '../../seo/metadata';
 
 export const metadata: Metadata = buildPageMetadata({
-  title: 'About SchoolChakra — Purpose & Approach',
+  title: 'About SchoolChakra | Built for Indian K-12 Schools',
   description:
-    'Learn why SchoolChakra exists, our beliefs around clarity and connected school operations, and our practical approach to school management software.',
+    'Learn why SchoolChakra was built alongside 20+ Indian school administrators to replace scattered Excel sheets, paper registers, and chat groups with one ERP.',
   canonicalPath: '/about',
+  keywords: [
+    'about SchoolChakra',
+    'Indian school ERP company',
+    'school management software India',
+  ],
 });
 
+const ABOUT_BREADCRUMB = buildBreadcrumbJsonLd([
+  { name: 'Home', path: '/' },
+  { name: 'About', path: '/about' },
+]);
+
 export default function Page() {
-  return <AboutPage />;
+  return (
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(ABOUT_BREADCRUMB) }}
+      />
+      <AboutPage />
+    </>
+  );
 }

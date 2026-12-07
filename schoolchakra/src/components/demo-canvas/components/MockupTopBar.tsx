@@ -27,7 +27,7 @@ export const MockupTopBar: React.FC<MockupTopBarProps> = ({
   activeTabLabel,
 }) => {
   return (
-    <header className="bg-white border-b border-gray-200 px-3 sm:px-4 py-2 shrink-0 z-30 relative select-none">
+    <div className="bg-white border-b border-gray-200 px-3 sm:px-4 py-2 shrink-0 z-30 relative select-none">
       {/* ═══ MOBILE TOP MENUBAR (< md) ═══ */}
       <div className="flex md:hidden items-center justify-between gap-2 pb-2">
         {/* Left: Hamburger menu toggle + Active screen branding */}
@@ -76,6 +76,8 @@ export const MockupTopBar: React.FC<MockupTopBarProps> = ({
                 style={{
                   backgroundColor: th.dot,
                 }}
+                aria-label={`Set theme: ${th.name}`}
+                aria-pressed={isSelected}
                 title={`Set Theme: ${th.name}`}
               />
             );
@@ -95,6 +97,7 @@ export const MockupTopBar: React.FC<MockupTopBarProps> = ({
               key={school.id}
               type="button"
               onClick={() => onSelectSchool(school)}
+              aria-pressed={isSelected}
               className={`flex items-center gap-1 px-2 py-1 rounded-md text-[11px] font-bold transition-all shrink-0 cursor-pointer ${
                 isSelected
                   ? 'bg-gray-900 text-white shadow-2xs'
@@ -173,6 +176,8 @@ export const MockupTopBar: React.FC<MockupTopBarProps> = ({
                   style={{
                     backgroundColor: th.dot,
                   }}
+                  aria-label={`Set theme: ${th.name}`}
+                  aria-pressed={isSelected}
                   title={`Set Theme: ${th.name}`}
                 />
               );
@@ -180,6 +185,6 @@ export const MockupTopBar: React.FC<MockupTopBarProps> = ({
           </div>
         </div>
       </div>
-    </header>
+    </div>
   );
 };

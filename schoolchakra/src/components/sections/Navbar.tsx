@@ -122,6 +122,9 @@ export function Navbar() {
               src="/App_logo_light.png"
               alt=""
               aria-hidden="true"
+              width={28}
+              height={28}
+              decoding="async"
               className="w-7 h-7 object-contain shrink-0 transition-transform group-hover:scale-105"
             />
             <span className="hidden md:inline-flex items-center">
@@ -289,6 +292,9 @@ export function Navbar() {
                   src="/App_logo_light.png"
                   alt=""
                   aria-hidden="true"
+                  width={24}
+                  height={24}
+                  decoding="async"
                   className="w-6 h-6 object-contain shrink-0"
                 />
                 <Wordmark className="text-xs sm:text-[13px] leading-none" />

@@ -29,9 +29,9 @@ export function Hero() {
   return (
     <section id="top" className="relative z-10 max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-12 pt-10 pb-16 sm:pb-20">
       <div className="max-w-5xl mx-auto text-center">
-        <div className="inline-flex flex-wrap items-center justify-center gap-x-2 gap-y-1 max-w-full px-3 sm:px-3.5 py-1.5 rounded-2xl sm:rounded-full border border-slate-200/90 bg-white shadow-2xs mb-5 sm:mb-6 opacity-60 hover:opacity-100">
+        <div className="inline-flex flex-wrap items-center justify-center gap-x-2 gap-y-1 max-w-full px-3 sm:px-3.5 py-1.5 rounded-2xl sm:rounded-full border border-slate-200/90 bg-white shadow-2xs mb-5 sm:mb-6">
           <span className="w-2 h-2 rounded-full animate-pulse shrink-0" style={{ backgroundColor: theme.hex }} />
-          <span className="text-[11px] sm:text-xs font-bold tracking-wide text-slate-900">
+          <span className="text-[11px] sm:text-xs font-bold tracking-wide text-slate-800">
             Founding School Pilot Open — Rolling Intake
           </span>
           <span className="text-slate-300 hidden sm:inline">|</span>
@@ -80,7 +80,7 @@ export function Hero() {
         </div>
 
         {/* ═══ TRUST BADGES (BELOW PRIMARY CTA & ABOVE DEMO CANVAS) ═══ */}
-        <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs font-medium text-slate-500 mt-5 sm:mt-6 mb-8 sm:mb-10 opacity-60">
+        <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs font-medium text-slate-600 mt-5 sm:mt-6 mb-8 sm:mb-10">
           <span className="flex items-center gap-1.5">
             <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" /> Set up by our team
           </span>

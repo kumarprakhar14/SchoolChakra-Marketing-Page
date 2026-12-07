@@ -1,0 +1,29 @@
+# SchoolChakra
+
+> SchoolChakra is cloud-based school ERP software built specifically for Indian K-12 schools (CBSE, ICSE, State Boards, and IB/IGCSE). It unifies student records, daily attendance, clash-free timetables, homework assignments, targeted notices, and UPI fee management with QR-verifiable PDF receipts across four role-scoped workspaces: School Admin, Teachers, Accounts & Fees, and Students.
+
+## Key Facts
+- Target Market: Indian K-12 schools (CBSE, ICSE, State Boards, IB/IGCSE)
+- Role Workspaces: School Admin / Principal, Teachers, Accounts & Fees Staff, Students & Parents
+- Core Capabilities: UPI UTR payment proof verification, watermarked QR PDF invoices/receipts, Draft/Lock/48-hour auto-finalizing attendance with <75% threshold alerts, double-booking timetable conflict guard, guided CSV import reconciliation, and one-click CSV/Excel data export
+- Current Offer: Founding School Pilot Program — completely free of cost (pilot tenure is not publicly disclosed, with easy opt-out anytime and zero obligation), including done-for-you CSV migration, custom school logo & brand color theme, and 4-day assisted go-live. No commercial pricing model is published yet.
+- Live Web Application: https://erp.kumarprakhar.online
+
+## Core Pages
+- [Home & Overview](https://schoolchakra.com/): Overview of SchoolChakra school ERP for Indian K-12 schools, interactive demo, role workspaces, workflows, governance, and Founding Pilot FAQ.
+- [Features](https://schoolchakra.com/features): Detailed breakdown of all six core modules (User Management, Attendance, Academics & Timetables, Assignments & Notices, Fees & UPI, Reports).
+- [Solutions by Role](https://schoolchakra.com/solutions): Dedicated capabilities for School Administrators, Teachers, Students, and Accounts Teams.
+- [Pricing & Founding Pilot](https://schoolchakra.com/pricing): Details on the free Founding School Pilot Program and upcoming plans ([Machine-readable pricing](https://schoolchakra.com/pricing.md)).
+- [Interactive Demo](https://schoolchakra.com/demo): Live interactive preview across sample CBSE, ICSE, and IB school tenants and brand themes.
+- [Getting Started & Onboarding](https://schoolchakra.com/getting-started): 4-day assisted go-live timeline and CSV migration preparation checklist.
+- [Pilot Program](https://schoolchakra.com/pilot-program): Full pilot participation overview and application form.
+- [Security & Data Ownership](https://schoolchakra.com/security): Multi-tenant school data isolation, role-based access control matrix, and operational safeguards.
+- [Help Center](https://schoolchakra.com/help): 33 step-by-step operational guides across Getting Started, School Admin, Teacher, Student, Accounts, and Common Help.
+- [FAQ](https://schoolchakra.com/faq): Comprehensive searchable answers covering onboarding, ERP IDs, attendance rules, UPI UTR verification, and data portability.
+- [About](https://schoolchakra.com/about): Why SchoolChakra was built alongside 20+ Indian school administrators.
+- [Contact](https://schoolchakra.com/contact): Book a 20-minute walkthrough via Cal.com or connect via WhatsApp (+91 7289949342).
+
+## Machine-Readable Files
+- [Full AI Context (llms-full.txt)](https://schoolchakra.com/llms-full.txt)
+- [Pricing & Pilot Details (pricing.md)](https://schoolchakra.com/pricing.md)
+- [XML Sitemap](https://schoolchakra.com/sitemap.xml)

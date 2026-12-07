@@ -1,6 +1,8 @@
 {
-  "name": "SchoolChakra",
+  "name": "SchoolChakra — School ERP Software",
   "short_name": "SchoolChakra",
+  "description": "Cloud school ERP software in India for CBSE, ICSE & State Board K-12 schools — fees, UPI receipts, attendance, timetables, and notices.",
+  "start_url": "/",
   "icons": [
     {
       "src": "/web-app-manifest-192x192.png",

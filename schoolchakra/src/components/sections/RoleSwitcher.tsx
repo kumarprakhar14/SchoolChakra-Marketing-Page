@@ -494,14 +494,23 @@ export function RoleSwitcher() {
 
         {/* Role Tabs with "I'm a:" label */}
         <div className="flex flex-wrap items-center justify-center gap-2 sm:gap-3 px-1 sm:px-2 mb-8 sm:mb-10">
-          <span className="text-xs sm:text-sm font-medium text-slate-500">I&apos;m a:</span>
-          <div className="inline-flex flex-wrap items-center justify-center gap-1 sm:gap-1.5 p-1 sm:p-1.5 rounded-2xl bg-slate-100/90 border border-slate-200/90 shadow-2xs">
+          <span className="text-xs sm:text-sm font-medium text-slate-600">I&apos;m a:</span>
+          <div
+            role="tablist"
+            aria-label="SchoolChakra role workspaces"
+            className="inline-flex flex-wrap items-center justify-center gap-1 sm:gap-1.5 p-1 sm:p-1.5 rounded-2xl bg-slate-100/90 border border-slate-200/90 shadow-2xs"
+          >
             {ROLE_TABS.map((tab) => {
               const Icon = tab.icon;
               const isActive = activeRole === tab.id;
               return (
                 <button
                   key={tab.id}
+                  id={`role-tab-${tab.id}`}
+                  type="button"
+                  role="tab"
+                  aria-selected={isActive}
+                  aria-controls={`role-panel-${tab.id}`}
                   onClick={() => handleTabClick(tab.id)}
                   className={`flex items-center gap-1.5 sm:gap-2 px-3 sm:px-4 py-1.5 sm:py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all cursor-pointer ${
                     isActive ? 'text-white shadow-sm' : 'text-slate-600 hover:text-slate-900 hover:bg-white/60'
@@ -516,37 +525,49 @@ export function RoleSwitcher() {
           </div>
         </div>
 
-        {/* Single active role panel with tab-swap mockupFadeIn animation */}
-        <div key={activeRoleDef.id} className="animate-fadeIn">
-          <Card variant="elevated" padding="none" className="overflow-hidden">
-            <div className="bg-white rounded-2xl border border-slate-200 p-4 sm:p-6 lg:p-8 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
-              <div className="lg:col-span-5 space-y-5 sm:space-y-6">
-                <div>
-                  <h3 className="text-xl sm:text-2xl font-bold text-slate-900">{activeRoleDef.title}</h3>
-                  <p className="text-sm text-slate-600 mt-2 leading-relaxed">{activeRoleDef.description}</p>
-                </div>
-                <ul className="space-y-3.5 text-sm text-slate-700">
-                  {activeRoleDef.features.map((feature, idx) => (
-                    <li key={idx} className="flex items-start gap-2.5">
-                      <CheckCircle2 className="w-4 h-4 mt-0.5 shrink-0" style={{ color: theme.hex }} />
-                      <span>
-                        <strong>{feature.label}</strong> {feature.description}
-                        {feature.code && (
-                          <code className="font-mono text-xs">{feature.code}</code>
-                        )}
-                        {feature.codeSuffix}
-                      </span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
+        {/* All role panels rendered in initial HTML for crawlability; inactive panels stay hidden */}
+        {ROLES.map((roleDef) => {
+          const isActive = roleDef.id === activeRoleDef.id;
+          return (
+            <div
+              key={roleDef.id}
+              id={`role-panel-${roleDef.id}`}
+              role="tabpanel"
+              aria-labelledby={`role-tab-${roleDef.id}`}
+              hidden={!isActive}
+              className={isActive ? 'animate-fadeIn' : 'hidden'}
+            >
+              <Card variant="elevated" padding="none" className="overflow-hidden">
+                <div className="bg-white rounded-2xl border border-slate-200 p-4 sm:p-6 lg:p-8 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
+                  <div className="lg:col-span-5 space-y-5 sm:space-y-6">
+                    <div>
+                      <h3 className="text-xl sm:text-2xl font-bold text-slate-900">{roleDef.title}</h3>
+                      <p className="text-sm text-slate-600 mt-2 leading-relaxed">{roleDef.description}</p>
+                    </div>
+                    <ul className="space-y-3.5 text-sm text-slate-700">
+                      {roleDef.features.map((feature, idx) => (
+                        <li key={idx} className="flex items-start gap-2.5">
+                          <CheckCircle2 className="w-4 h-4 mt-0.5 shrink-0" style={{ color: theme.hex }} />
+                          <span>
+                            <strong>{feature.label}</strong> {feature.description}
+                            {feature.code && (
+                              <code className="font-mono text-xs">{feature.code}</code>
+                            )}
+                            {feature.codeSuffix}
+                          </span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
 
-              <div className="lg:col-span-7 rounded-2xl bg-gradient-to-b from-slate-50/90 via-slate-50/40 to-white border border-slate-200/80 p-3.5 sm:p-6 shadow-xs">
-                {activeRoleDef.preview()}
-              </div>
+                  <div className="lg:col-span-7 rounded-2xl bg-gradient-to-b from-slate-50/90 via-slate-50/40 to-white border border-slate-200/80 p-3.5 sm:p-6 shadow-xs">
+                    {roleDef.preview()}
+                  </div>
+                </div>
+              </Card>
             </div>
-          </Card>
-        </div>
+          );
+        })}
       </div>
     </section>
   );

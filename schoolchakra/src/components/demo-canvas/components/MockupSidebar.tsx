@@ -78,6 +78,7 @@ export const MockupSidebar: React.FC<MockupSidebarProps> = ({
             type="button"
             onClick={onCloseMobile}
             className="p-1.5 rounded-lg text-gray-400 hover:text-gray-700 hover:bg-black/5 transition-colors cursor-pointer ml-2"
+            aria-label="Close demo navigation"
             title="Close navigation"
           >
             <X className="w-4 h-4" />
@@ -86,13 +87,15 @@ export const MockupSidebar: React.FC<MockupSidebarProps> = ({
       </div>
 
       {/* Nav Items */}
-      <nav className="flex-1 px-3 py-4 space-y-1">
+      <div role="tablist" aria-label="Demo workspace modules" className="flex-1 px-3 py-4 space-y-1">
         {tabs.map((tab) => {
           const active = activeTab === tab.id;
           return (
             <button
               key={tab.id}
               type="button"
+              role="tab"
+              aria-selected={active}
               onClick={() => handleTabClick(tab.id)}
               className={`w-full flex items-center px-3 py-2.5 rounded-xl transition-all duration-200 group relative overflow-hidden text-left cursor-pointer ${
                 active
@@ -144,16 +147,16 @@ export const MockupSidebar: React.FC<MockupSidebarProps> = ({
             </button>
           );
         })}
-      </nav>
+      </div>
     </>
   );
 
   return (
     <>
       {/* ═══ DESKTOP PERMANENT SIDEBAR (md and up) ═══ */}
-      <aside className="hidden md:flex w-56 lg:w-60 bg-white/95 backdrop-blur-xl border-r border-gray-200/70 flex-col shrink-0 shadow-[4px_0_24px_rgba(0,0,0,0.02)]">
+      <div className="hidden md:flex w-56 lg:w-60 bg-white/95 backdrop-blur-xl border-r border-gray-200/70 flex-col shrink-0 shadow-[4px_0_24px_rgba(0,0,0,0.02)]">
         {renderNavContent(false)}
-      </aside>
+      </div>
 
       {/* ═══ MOBILE DRAWER OVERLAY (under md) ═══ */}
       {isOpenMobile && (
@@ -165,9 +168,9 @@ export const MockupSidebar: React.FC<MockupSidebarProps> = ({
           />
 
           {/* Slide-out Drawer */}
-          <aside className="relative z-10 w-64 max-w-[80%] bg-white h-full shadow-2xl flex flex-col animate-slideIn border-r border-gray-200 overflow-y-auto">
+          <div className="relative z-10 w-64 max-w-[80%] bg-white h-full shadow-2xl flex flex-col animate-slideIn border-r border-gray-200 overflow-y-auto">
             {renderNavContent(true)}
-          </aside>
+          </div>
         </div>
       )}
     </>

@@ -99,7 +99,11 @@ export const DemoCanvas: React.FC<DemoCanvasProps> = ({
         />
 
         {/* ═══ CONTENT CANVAS ═══ */}
-        <main className={`flex-1 min-w-0 bg-gray-50/80 relative flex flex-col ${cronVisible ? 'pb-14 sm:pb-12' : ''}`}>
+        <div
+          role="region"
+          aria-label="Interactive SchoolChakra product preview"
+          className={`flex-1 min-w-0 bg-gray-50/80 relative flex flex-col ${cronVisible ? 'pb-14 sm:pb-12' : ''}`}
+        >
           {/* Active Screen View */}
           <div key={`${activeTab}-${currentSchool.id}`} className="p-3 sm:p-5 lg:p-6 animate-fadeIn flex-1 min-w-0">
             {activeTab === 'dashboard' && (
@@ -126,7 +130,7 @@ export const DemoCanvas: React.FC<DemoCanvasProps> = ({
             cronVisible={cronVisible}
             onDismissCron={() => setCronVisible(false)}
           />
-        </main>
+        </div>
       </div>
     </div>
   );

@@ -1,14 +1,44 @@
 import type { Metadata } from 'next';
 import { GettingStartedPage } from '../../views/GettingStartedPage';
-import { buildPageMetadata } from '../../seo/metadata';
+import { GETTING_STARTED_FAQS } from '../../data/onboarding';
+import {
+  buildBreadcrumbJsonLd,
+  buildFaqJsonLd,
+  buildPageMetadata,
+  serializeJsonLd,
+} from '../../seo/metadata';
 
 export const metadata: Metadata = buildPageMetadata({
-  title: 'Getting Started & Onboarding — SchoolChakra',
+  title: 'School ERP Onboarding & 4-Day Migration Guide | SchoolChakra',
   description:
-    'Learn how schools transition from spreadsheets and manual registers to SchoolChakra through guided setup, CSV migration, and staff onboarding.',
+    'Move from Excel and paper registers to SchoolChakra in 4 days with guided CSV data migration, school branding setup, and staff training for Indian schools.',
   canonicalPath: '/getting-started',
+  keywords: [
+    'school ERP onboarding',
+    'school CSV data migration',
+    'Excel to school ERP India',
+    'SchoolChakra getting started',
+  ],
 });
 
+const GS_BREADCRUMB = buildBreadcrumbJsonLd([
+  { name: 'Home', path: '/' },
+  { name: 'Getting Started', path: '/getting-started' },
+]);
+const GS_FAQ_JSON_LD = buildFaqJsonLd(GETTING_STARTED_FAQS);
+
 export default function Page() {
-  return <GettingStartedPage />;
+  return (
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(GS_BREADCRUMB) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(GS_FAQ_JSON_LD) }}
+      />
+      <GettingStartedPage />
+    </>
+  );
 }
