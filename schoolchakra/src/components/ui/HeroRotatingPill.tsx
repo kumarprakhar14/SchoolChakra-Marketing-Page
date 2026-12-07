@@ -29,19 +29,35 @@ export function HeroRotatingPill({
   const [wordWidths, setWordWidths] = useState<number[]>([]);
   const prefersReducedMotion = usePrefersReducedMotion();
 
-  const measureRefs = useRef<(HTMLSpanElement | null)[]>([]);
+  const pillRef = useRef<HTMLSpanElement | null>(null);
 
   // Measure word widths dynamically across responsive breakpoints and font loading
+  // without rendering duplicate text nodes inside the page's H1.
   useEffect(() => {
     const measure = () => {
-      const widths = words.map((_, i) => {
-        const el = measureRefs.current[i];
-        return el ? Math.ceil(el.getBoundingClientRect().width) : 0;
+      const host = pillRef.current;
+      if (!host) return;
+
+      const probeContainer = document.createElement('span');
+      probeContainer.className =
+        'absolute top-0 left-0 -z-50 invisible pointer-events-none select-none font-bold tracking-tight text-3xl sm:text-5xl lg:text-[52px] flex flex-col items-start w-max max-w-none';
+      probeContainer.setAttribute('aria-hidden', 'true');
+
+      const probes = words.map((w) => {
+        const el = document.createElement('span');
+        el.className = 'whitespace-nowrap px-1 shrink-0';
+        el.textContent = w.text;
+        probeContainer.appendChild(el);
+        return el;
       });
+
+      host.appendChild(probeContainer);
+      const widths = probes.map((el) => Math.ceil(el.getBoundingClientRect().width));
+      host.removeChild(probeContainer);
       setWordWidths(widths);
     };
 
-    measure();
+    const rafId = requestAnimationFrame(measure);
 
     // Re-measure once web fonts (Plus Jakarta Sans) are fully loaded
     if (typeof document !== 'undefined' && 'fonts' in document) {
@@ -53,7 +69,10 @@ export function HeroRotatingPill({
     };
 
     window.addEventListener('resize', handleResize);
-    return () => window.removeEventListener('resize', handleResize);
+    return () => {
+      cancelAnimationFrame(rafId);
+      window.removeEventListener('resize', handleResize);
+    };
   }, [words]);
 
   // Handle automatic rotation cycle
@@ -94,6 +113,7 @@ export function HeroRotatingPill({
 
   return (
     <span
+      ref={pillRef}
       className={`inline-flex items-center gap-2.5 sm:gap-3 px-4 sm:px-6 py-0.5 sm:py-1 rounded-full border align-middle text-3xl sm:text-5xl lg:text-[52px] font-bold tracking-tight shadow-2xs transition-colors duration-500 ease-out select-none ${className}`.trim()}
       style={{
         backgroundColor: currentTheme.lightBg,
@@ -140,24 +160,6 @@ export function HeroRotatingPill({
         >
           {currentItem.text}
         </span>
-      </span>
-
-      {/* Invisible measurement elements: using flex-col items-start w-max so words are never compressed horizontally */}
-      <span
-        className="absolute top-0 left-0 -z-50 invisible pointer-events-none select-none font-bold tracking-tight text-3xl sm:text-5xl lg:text-[52px] flex flex-col items-start w-max max-w-none"
-        aria-hidden="true"
-      >
-        {words.map((w, i) => (
-          <span
-            key={i}
-            ref={(el) => {
-              measureRefs.current[i] = el;
-            }}
-            className="whitespace-nowrap px-1 shrink-0"
-          >
-            {w.text}
-          </span>
-        ))}
       </span>
     </span>
   );

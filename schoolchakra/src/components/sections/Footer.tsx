@@ -17,6 +17,10 @@ export function Footer() {
                 src="/App_logo_light.png"
                 alt=""
                 aria-hidden="true"
+                width={28}
+                height={28}
+                loading="lazy"
+                decoding="async"
                 className="w-7 h-7 object-contain shrink-0 transition-transform group-hover:scale-105"
               />
               <Wordmark className="text-base leading-none" />
@@ -33,9 +37,9 @@ export function Footer() {
           <div className="md:col-span-8 grid grid-cols-2 sm:grid-cols-4 gap-6 sm:gap-8">
             {FOOTER_COLUMNS.map((col) => (
               <div key={col.title}>
-                <h3 className="text-[11px] font-mono font-bold uppercase tracking-wider text-slate-500 mb-3">
+                <h2 className="text-[11px] font-mono font-bold uppercase tracking-wider text-slate-600 mb-3">
                   {col.title}
-                </h3>
+                </h2>
                 <ul className="space-y-2 text-xs text-slate-600">
                   {col.links.map((item) => (
                     <li key={item.to}>
@@ -53,8 +57,8 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="pt-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs text-slate-500">
-          <span className="font-mono text-slate-400">© {CURRENT_YEAR} SchoolChakra</span>
+        <div className="pt-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs text-slate-600">
+          <span className="font-mono text-slate-600">© {CURRENT_YEAR} SchoolChakra</span>
           <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-[11px] text-slate-500">
             <span>
               Privacy Policy &amp; Terms of Service pages are pending publication.{' '}

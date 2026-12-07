@@ -289,19 +289,23 @@ export function FaqDirectory() {
                 <div className="space-y-3">
                   {items.map((item) => {
                     const isOpen = openId === item.id;
+                    const triggerId = `faq-trigger-${item.id}`;
+                    const panelId = `faq-panel-${item.id}`;
                     return (
                       <div
                         key={item.id}
                         className="rounded-2xl border border-slate-200 bg-white overflow-hidden transition-all shadow-2xs hover:border-slate-300"
                       >
                         <button
+                          id={triggerId}
                           type="button"
                           onClick={() => toggleItem(item.id)}
                           aria-expanded={isOpen}
+                          aria-controls={panelId}
                           className="w-full flex items-center justify-between gap-4 p-4 sm:p-5 text-left cursor-pointer transition-colors"
                         >
                           <div className="space-y-1.5 pr-2">
-                            <span className="inline-block text-[10px] font-mono font-bold uppercase tracking-wider text-slate-400">
+                            <span className="inline-block text-[10px] font-mono font-bold uppercase tracking-wider text-slate-500">
                               {item.audience}
                             </span>
                             <h3 className="font-bold text-slate-900 text-sm sm:text-base leading-snug">
@@ -315,35 +319,41 @@ export function FaqDirectory() {
                           />
                         </button>
 
-                        {isOpen && (
-                          <div className="px-4 pb-4 sm:px-5 sm:pb-5 pt-3 text-xs sm:text-sm text-slate-600 leading-relaxed border-t border-slate-100 space-y-3 animate-fadeIn">
-                            <p>{item.answer}</p>
+                        <div
+                          id={panelId}
+                          role="region"
+                          aria-labelledby={triggerId}
+                          hidden={!isOpen}
+                          className={`px-4 pb-4 sm:px-5 sm:pb-5 pt-3 text-xs sm:text-sm text-slate-600 leading-relaxed border-t border-slate-100 space-y-3 ${
+                            isOpen ? 'animate-fadeIn' : 'hidden'
+                          }`}
+                        >
+                          <p>{item.answer}</p>
 
-                            {(item.articleRef || item.relatedLink) && (
-                              <div className="pt-2 flex flex-wrap items-center gap-2">
-                                {item.articleRef && (
-                                  <Link
-                                    to={`/help/${item.articleRef.category}/${item.articleRef.slug}`}
-                                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-slate-200 bg-slate-50 hover:bg-white hover:border-slate-300 text-xs font-semibold text-slate-700 hover:text-blue-700 transition-colors"
-                                  >
-                                    <BookOpen className="w-3.5 h-3.5 shrink-0" />
-                                    <span>Read article: {item.articleRef.title}</span>
-                                    <ArrowRight className="w-3 h-3 shrink-0" />
-                                  </Link>
-                                )}
-                                {item.relatedLink && (
-                                  <Link
-                                    to={item.relatedLink.to}
-                                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-slate-200 bg-slate-50 hover:bg-white hover:border-slate-300 text-xs font-semibold text-slate-700 hover:text-blue-700 transition-colors"
-                                  >
-                                    <span>{item.relatedLink.label}</span>
-                                    <ArrowRight className="w-3 h-3 shrink-0" />
-                                  </Link>
-                                )}
-                              </div>
-                            )}
-                          </div>
-                        )}
+                          {(item.articleRef || item.relatedLink) && (
+                            <div className="pt-2 flex flex-wrap items-center gap-2">
+                              {item.articleRef && (
+                                <Link
+                                  to={`/help/${item.articleRef.category}/${item.articleRef.slug}`}
+                                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-slate-200 bg-slate-50 hover:bg-white hover:border-slate-300 text-xs font-semibold text-slate-700 hover:text-blue-700 transition-colors"
+                                >
+                                  <BookOpen className="w-3.5 h-3.5 shrink-0" />
+                                  <span>Read article: {item.articleRef.title}</span>
+                                  <ArrowRight className="w-3 h-3 shrink-0" />
+                                </Link>
+                              )}
+                              {item.relatedLink && (
+                                <Link
+                                  to={item.relatedLink.to}
+                                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-slate-200 bg-slate-50 hover:bg-white hover:border-slate-300 text-xs font-semibold text-slate-700 hover:text-blue-700 transition-colors"
+                                >
+                                  <span>{item.relatedLink.label}</span>
+                                  <ArrowRight className="w-3 h-3 shrink-0" />
+                                </Link>
+                              )}
+                            </div>
+                          )}
+                        </div>
                       </div>
                     );
                   })}

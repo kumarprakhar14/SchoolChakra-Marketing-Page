@@ -1,33 +1,61 @@
 import type { MetadataRoute } from 'next';
 import { SITE_URL } from '../seo/metadata';
+import { CHANGELOG_ENTRIES } from '../data/changelog';
 import { ALL_HELP_ARTICLES, HELP_CATEGORIES } from '../data/help-center';
 
-const LAST_MODIFIED = new Date('2026-11-28T00:00:00.000Z');
+const LAST_MODIFIED = new Date('2026-12-07T00:00:00.000Z');
 
-const PUBLIC_ROUTES = [
+const PRIMARY_COMMERCIAL_ROUTES = [
   '/',
   '/features',
   '/solutions',
   '/pricing',
-  '/security',
-  '/demo',
-  '/getting-started',
   '/pilot-program',
-  '/contact',
+  '/demo',
+] as const;
+
+const SUPPORTING_ROUTES = [
+  '/getting-started',
+  '/security',
   '/about',
-  '/resources',
-  '/changelog',
-  '/help',
+  '/contact',
   '/faq',
+  '/help',
 ] as const;
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const staticEntries: MetadataRoute.Sitemap = PUBLIC_ROUTES.map((route) => ({
+  const primaryEntries: MetadataRoute.Sitemap = PRIMARY_COMMERCIAL_ROUTES.map((route) => ({
     url: `${SITE_URL}${route === '/' ? '/' : route}`,
     lastModified: LAST_MODIFIED,
     changeFrequency: route === '/' ? 'weekly' : 'monthly',
-    priority: route === '/' ? 1 : 0.8,
+    priority: route === '/' ? 1 : 0.9,
   }));
+
+  const supportingEntries: MetadataRoute.Sitemap = SUPPORTING_ROUTES.map((route) => ({
+    url: `${SITE_URL}${route}`,
+    lastModified: LAST_MODIFIED,
+    changeFrequency: 'monthly',
+    priority: 0.8,
+  }));
+
+  const resourceEntries: MetadataRoute.Sitemap = [
+    {
+      url: `${SITE_URL}/resources`,
+      lastModified: LAST_MODIFIED,
+      changeFrequency: 'monthly',
+      priority: 0.6,
+    },
+    ...(CHANGELOG_ENTRIES.length > 0
+      ? [
+          {
+            url: `${SITE_URL}/changelog`,
+            lastModified: LAST_MODIFIED,
+            changeFrequency: 'weekly' as const,
+            priority: 0.6,
+          },
+        ]
+      : []),
+  ];
 
   const helpCategoryEntries: MetadataRoute.Sitemap = HELP_CATEGORIES.map((category) => ({
     url: `${SITE_URL}/help/${category.slug}`,
@@ -43,5 +71,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.7,
   }));
 
-  return [...staticEntries, ...helpCategoryEntries, ...helpArticleEntries];
+  return [
+    ...primaryEntries,
+    ...supportingEntries,
+    ...resourceEntries,
+    ...helpCategoryEntries,
+    ...helpArticleEntries,
+  ];
 }

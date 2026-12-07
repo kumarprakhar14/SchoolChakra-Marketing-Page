@@ -162,10 +162,18 @@ export function DemoRoleExplorer() {
           </div>
         </div>
 
-        {selectedRolePreview === 'admin' && <AdminPreview />}
-        {selectedRolePreview === 'teacher' && <TeacherPreview />}
-        {selectedRolePreview === 'student' && <StudentPreview />}
-        {selectedRolePreview === 'accounts' && <AccountsPreview />}
+        <div hidden={selectedRolePreview !== 'admin'} className={selectedRolePreview === 'admin' ? '' : 'hidden'}>
+          <AdminPreview />
+        </div>
+        <div hidden={selectedRolePreview !== 'teacher'} className={selectedRolePreview === 'teacher' ? '' : 'hidden'}>
+          <TeacherPreview />
+        </div>
+        <div hidden={selectedRolePreview !== 'student'} className={selectedRolePreview === 'student' ? '' : 'hidden'}>
+          <StudentPreview />
+        </div>
+        <div hidden={selectedRolePreview !== 'accounts'} className={selectedRolePreview === 'accounts' ? '' : 'hidden'}>
+          <AccountsPreview />
+        </div>
       </div>
     </>
   );

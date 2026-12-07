@@ -13,6 +13,7 @@ import { Footer } from '../components/sections/Footer';
 import { PilotModal } from '../components/sections/PilotModal';
 import {
   DEFAULT_DESCRIPTION,
+  DEFAULT_KEYWORDS,
   DEFAULT_TITLE,
   SITE_NAME,
   SITE_URL,
@@ -59,6 +60,20 @@ export const metadata: Metadata = {
     template: '%s',
   },
   description: DEFAULT_DESCRIPTION,
+  keywords: DEFAULT_KEYWORDS,
+  applicationName: SITE_NAME,
+  category: 'Education Software',
+  alternates: {
+    types: {
+      'text/plain': [
+        { url: '/llms.txt', title: 'SchoolChakra AI Summary (llms.txt)' },
+        { url: '/llms-full.txt', title: 'SchoolChakra Full AI Context (llms-full.txt)' },
+      ],
+      'text/markdown': [
+        { url: '/pricing.md', title: 'SchoolChakra Pricing & Pilot Markdown' },
+      ],
+    },
+  },
   manifest: '/site.webmanifest',
   icons: {
     icon: [
@@ -120,7 +135,7 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html
-      lang="en"
+      lang="en-IN"
       className={`${plusJakarta.variable} ${instrumentSerif.variable} ${jetbrainsMono.variable} ${montserrat.variable}`}
     >
       <body>

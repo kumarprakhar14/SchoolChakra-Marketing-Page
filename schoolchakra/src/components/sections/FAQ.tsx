@@ -1,34 +1,7 @@
 import { HelpCircle, CheckCircle2, Shield, HeartHandshake } from 'lucide-react';
+import { HOME_FAQ_ITEMS } from '../../data/homeFaq';
 import { Badge } from '../ui';
-import { FAQAccordion, type AccordionItem } from '../shared';
-
-const FAQ_ITEMS: AccordionItem[] = [
-  {
-    question: 'What does the Founding Pilot cost?',
-    answer:
-      'The 30-day pilot is completely free with zero setup fees and no credit card required. Founding partner schools receive done-for-you CSV data migration, custom brand styling, and lock in our founding-partner subscription pricing for life when transitioning to production.',
-  },
-  {
-    question: 'What happens after the 30-day pilot ends?',
-    answer:
-      'At the end of 30 days, your leadership team decides whether SchoolChakra reduced your staff’s administrative load. If you choose to continue, your locked-in founding partner rate activates. If not, we hand you a complete export of all your data in standard CSV/Excel format with zero friction.',
-  },
-  {
-    question: 'Which boards and school structures are supported?',
-    answer:
-      'CBSE, ICSE, State Boards, and IB/IGCSE. SchoolChakra is built specifically for Indian school workflows — supporting term-wise and quarterly fee schedules, UPI UTR verification, 6-day academic timetables with double-booking prevention, and CBSE board attendance thresholds (<75%).',
-  },
-  {
-    question: 'Who owns our school’s data, and can we export it?',
-    answer:
-      'Your school owns 100% of its data. Every record is strictly isolated to your school tenant on every database query. You can export complete student rosters, fee ledgers, and attendance archives to raw CSV or Excel anytime with a single click. There is zero vendor lock-in.',
-  },
-  {
-    question: 'How much effort does onboarding require from our staff?',
-    answer:
-      'Under 20 minutes of initial leadership time. On Day 0, we do a 20-minute kickoff call. On Days 1–2, our engineering team migrates and cleans your legacy Excel sheets. On Day 3, we train your teachers and accounts staff. On Day 4, your school is live.',
-  },
-];
+import { FAQAccordion } from '../shared';
 
 export function FAQ() {
   return (
@@ -66,7 +39,7 @@ export function FAQ() {
         </div>
 
         {/* Accordion List */}
-        <FAQAccordion items={FAQ_ITEMS} defaultOpenIndex={0} className="max-w-3xl mx-auto" />
+        <FAQAccordion items={HOME_FAQ_ITEMS} defaultOpenIndex={0} className="max-w-3xl mx-auto" />
 
         {/* Trust Badges Bar */}
         <div className="max-w-2xl mx-auto mt-10 pt-6 border-t border-slate-200/80 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs text-slate-500">

@@ -1,14 +1,31 @@
 import type { Metadata } from 'next';
 import { ResourcesPage } from '../../views/ResourcesPage';
-import { buildPageMetadata } from '../../seo/metadata';
+import {
+  buildBreadcrumbJsonLd,
+  buildPageMetadata,
+  serializeJsonLd,
+} from '../../seo/metadata';
 
 export const metadata: Metadata = buildPageMetadata({
-  title: 'Educational Resources & Guides — SchoolChakra',
+  title: 'School Administration & ERP Guides | SchoolChakra',
   description:
-    'Explore school administration topics, attendance and fee management guides, and practical resources for schools adopting digital workflows.',
+    'Browse school administration topics, fee management best practices, attendance workflows, and Help Center guides for Indian K-12 schools adopting a school ERP.',
   canonicalPath: '/resources',
 });
 
+const RESOURCES_BREADCRUMB = buildBreadcrumbJsonLd([
+  { name: 'Home', path: '/' },
+  { name: 'Resources', path: '/resources' },
+]);
+
 export default function Page() {
-  return <ResourcesPage />;
+  return (
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(RESOURCES_BREADCRUMB) }}
+      />
+      <ResourcesPage />
+    </>
+  );
 }

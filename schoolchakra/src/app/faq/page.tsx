@@ -1,36 +1,36 @@
 import type { Metadata } from 'next';
 import { FaqPage } from '../../views/FaqPage';
 import { ALL_FAQ_ENTRIES } from '../../data/faq';
-import { buildPageMetadata } from '../../seo/metadata';
+import {
+  buildBreadcrumbJsonLd,
+  buildFaqJsonLd,
+  buildPageMetadata,
+  serializeJsonLd,
+} from '../../seo/metadata';
 
 export const metadata: Metadata = buildPageMetadata({
-  title: 'Frequently Asked Questions (FAQ) — SchoolChakra',
+  title: 'School ERP Software FAQ & Help Answers | SchoolChakra',
   description:
-    'Comprehensive FAQ covering SchoolChakra onboarding, School Admin setup, Teacher attendance and assignments, Student UPI fee payments, Accounts reconciliation, shared tools, and the Pilot Program.',
+    'Answers to common questions about SchoolChakra school ERP: onboarding, CSV migration, 48-hour attendance lock, UPI UTR fee verification, and data ownership.',
   canonicalPath: '/faq',
 });
 
-const FAQ_JSON_LD = {
-  '@context': 'https://schema.org',
-  '@type': 'FAQPage',
-  mainEntity: ALL_FAQ_ENTRIES.map((item) => ({
-    '@type': 'Question',
-    name: item.question,
-    acceptedAnswer: {
-      '@type': 'Answer',
-      text: item.answer,
-    },
-  })),
-};
+const FAQ_BREADCRUMB = buildBreadcrumbJsonLd([
+  { name: 'Home', path: '/' },
+  { name: 'FAQ', path: '/faq' },
+]);
+const FAQ_JSON_LD = buildFaqJsonLd(ALL_FAQ_ENTRIES);
 
 export default function Page() {
   return (
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify(FAQ_JSON_LD).replace(/</g, '\\u003c'),
-        }}
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(FAQ_BREADCRUMB) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(FAQ_JSON_LD) }}
       />
       <FaqPage />
     </>

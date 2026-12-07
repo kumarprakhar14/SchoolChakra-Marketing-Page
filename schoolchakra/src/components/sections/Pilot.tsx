@@ -23,7 +23,7 @@ const PILOT_BENEFITS = [
   'Assisted CSV Student & Fee Migration',
   'Custom School Logo & Brand Theme Setup',
   'Direct Priority Founder & Engineering Support',
-  'Founding-partner pricing, locked for life',
+  'Easy opt-out anytime — zero obligation',
 ];
 
 const TIMELINE_STEPS = [
@@ -89,27 +89,20 @@ export function Pilot() {
           return;
         }
 
-        gsap.set(nodes, { autoAlpha: 0, scale: 0.8 });
-        gsap.set(contents, { autoAlpha: 0, y: 10 });
-        gsap.set(connectors, { scaleY: 0, transformOrigin: 'top center' });
-        if (pulseRing) {
-          gsap.set(pulseRing, { scale: 1, autoAlpha: 0 });
-        }
-
         const tl = gsap.timeline({
           scrollTrigger: {
             trigger: container,
-            start: 'top 82%',
+            start: 'top 85%',
             once: true,
           },
         });
 
         nodes.forEach((node, idx) => {
           const offset = idx === 0 ? 0 : '-=0.06';
-          tl.to(
+          tl.fromTo(
             node,
+            { scale: 0.85 },
             {
-              autoAlpha: 1,
               scale: 1,
               duration: 0.28,
               ease: 'back.out(1.4)',
@@ -118,10 +111,10 @@ export function Pilot() {
           );
 
           if (contents[idx]) {
-            tl.to(
+            tl.fromTo(
               contents[idx],
+              { y: 8 },
               {
-                autoAlpha: 1,
                 y: 0,
                 duration: 0.28,
                 ease: 'power2.out',
@@ -131,8 +124,9 @@ export function Pilot() {
           }
 
           if (connectors[idx]) {
-            tl.to(
+            tl.fromTo(
               connectors[idx],
+              { scaleY: 0, transformOrigin: 'top center' },
               {
                 scaleY: 1,
                 duration: 0.24,

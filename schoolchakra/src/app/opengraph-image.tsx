@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { ImageResponse } from 'next/og';
 
-export const alt = 'SchoolChakra: School ERP for Fees, Attendance & Timetables (India)';
+export const alt = 'School ERP Software in India for K-12 | SchoolChakra';
 export const size = {
   width: 1200,
   height: 630,

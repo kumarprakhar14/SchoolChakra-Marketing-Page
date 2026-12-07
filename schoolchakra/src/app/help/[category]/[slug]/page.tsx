@@ -5,7 +5,11 @@ import {
   getArticle,
   getCategoryMeta,
 } from '../../../../data/help-center';
-import { buildPageMetadata } from '../../../../seo/metadata';
+import {
+  buildHelpArticleJsonLd,
+  buildPageMetadata,
+  serializeJsonLd,
+} from '../../../../seo/metadata';
 import { HelpArticlePage } from '../../../../views/HelpArticlePage';
 
 interface PageProps {
@@ -33,19 +37,31 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   }
 
   return buildPageMetadata({
-    title: `${article.title} — ${categoryMeta.title} | SchoolChakra`,
+    title: `${article.title} | SchoolChakra Help`,
     description: article.summary,
     canonicalPath: `/help/${article.category}/${article.slug}`,
     ogType: 'article',
+    keywords: article.keywords,
   });
 }
 
 export default async function Page({ params }: PageProps) {
   const { category, slug } = await params;
   const article = getArticle(category, slug);
-  if (!article) {
+  const categoryMeta = getCategoryMeta(category);
+  if (!article || !categoryMeta) {
     notFound();
   }
 
-  return <HelpArticlePage article={article} />;
+  const articleJsonLd = buildHelpArticleJsonLd(article, categoryMeta);
+
+  return (
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(articleJsonLd) }}
+      />
+      <HelpArticlePage article={article} />
+    </>
+  );
 }

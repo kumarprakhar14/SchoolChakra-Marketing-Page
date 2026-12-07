@@ -1,0 +1,59 @@
+# SchoolChakra — Full Product & Documentation Summary (llms-full.txt)
+
+Canonical Website: https://schoolchakra.com/
+Web Application: https://erp.kumarprakhar.online
+Target Audience: Indian K-12 Schools (CBSE, ICSE, State Boards, IB/IGCSE)
+
+## 1. Product Overview
+SchoolChakra is a multi-tenant school ERP and school management software platform built specifically for Indian K-12 schools. Built alongside 20+ Indian school administrators, it replaces disconnected paper registers, Excel fee sheets, wall timetables, WhatsApp notice groups, and mismatched user lists with one synchronized system.
+
+Every school operates inside an isolated tenant environment with its own school branding (logo and accent color theme) and school-issued ERP IDs.
+
+## 2. Four Role-Scoped Workspaces
+1. **School Admin / Principal (`SCHOOL_ADMIN`)**
+   - School-wide operational dashboard (enrollment, daily attendance rate, fee collection rate, low-attendance <75% alert list, top 10 best-attending students, fee defaulters with overdue days).
+   - Lifecycle user management (create Teacher, Student, and Accounts profiles; suspend or soft-archive without losing historical attendance or financial records).
+   - Academic structure setup (classes, sections, subjects & codes), academic calendar (Mon–Sat default working days, holidays, vacations, special overrides), and weekly timetable builder with automatic teacher and section double-booking conflict guard.
+   - Guided Setup Mode checklist and bulk CSV data import reconciliation.
+
+2. **Teachers**
+   - Automatically scoped to assigned classes and sections only.
+   - Daily attendance register with "Mark All Present", Temp Draft (with unsaved-changes browser exit guard), Lock (unlockable for fixes), and automatic finalization after 48 hours.
+   - Homework assignment creation with due dates, PDF/worksheet attachments, and downloadable student submissions.
+   - Multi-audience notice broadcasting (selecting all roles normalizes to "Everyone").
+
+3. **Accounts & Fees Staff**
+   - Dedicated financial ledger with automatic sequential invoice numbering and "Added By" staff accountability on every logged payment.
+   - Record cash, online, cheque, and UPI payments.
+   - UPI Payment Proof Queue: inspect student-submitted 12-digit UTR numbers and payment screenshots, then approve or reject with instant invoice status updates.
+   - Generate auto-numbered, watermarked PDF invoices and receipts (`PAID`, `PARTIALLY PAID`, `PENDING`) with school logo and QR verification.
+   - Fee Insights reports: expected vs. collected amounts, payment-method breakdown, and overdue defaulters.
+
+4. **Students & Parents**
+   - Distraction-free portal showing daily attendance status, enrolled subjects, assigned teachers, and live weekly period timetable.
+   - Download teacher assignment attachments and upload homework submissions before due dates.
+   - View fee summary and invoices, submit UPI UTR numbers and payment screenshots, and download official QR-verifiable PDF receipts.
+
+## 3. Operational Safeguards & Data Ownership
+- **Tenant Data Isolation**: Every database record is scoped to the school's tenant ID across permission and data-access layers.
+- **CSV Migration Pipeline**: Guided step-by-step CSV validation catches formatting errors (e.g. `₹12,O00`) and ambiguous matches row-by-row with downloadable failed-row CSV reports.
+- **Zero Vendor Lock-In**: Schools own 100% of their data and can export student rosters, attendance logs, and fee ledgers to CSV/Excel anytime.
+
+## 4. Founding School Pilot Program
+- **Cost**: Completely free of cost (₹0 participation fee, ₹0 setup fee, no credit card required). SchoolChakra does not have a published pricing model yet.
+- **Tenure & Opt-Out**: The pilot tenure is not publicly disclosed; regardless of tenure, the program is completely free of cost and offers easy opt-out at any time with zero obligation and full CSV/Excel data export.
+- **Onboarding**: 4-day assisted go-live (Day 0: 20-min kickoff call; Days 1–2: engineering team migrates legacy Excel/CSV sheets; Day 3: staff training; Day 4: go-live).
+
+## 5. Key Site Routes
+- `/` — Landing page, interactive multi-tenant demo, role switcher, workflows, governance, FAQ, and Founding Pilot.
+- `/features` — Full six-module feature showcase.
+- `/solutions` — Role-by-role workflows and school suitability.
+- `/pricing` — Founding School Pilot offer and upcoming plans (Free, Starter, Growth, Enterprise — coming soon).
+- `/demo` — Interactive product workspace explorer.
+- `/getting-started` — Onboarding steps and preparation checklist.
+- `/pilot-program` — Pilot expectations, voluntary participation terms, and interest form.
+- `/security` — Multi-tenant isolation, RBAC permission matrix, and financial/operational safeguards.
+- `/help` — Help Center with 6 categories and 33 operational guides (`/help/getting-started`, `/help/school-admin`, `/help/teacher`, `/help/student`, `/help/accounts`, `/help/common-help`).
+- `/faq` — Searchable FAQ directory across all 33 Help Center guides and pilot terms.
+- `/about` — Product philosophy and problem background.
+- `/contact` — Enquiry form, Cal.com walkthrough booking, and WhatsApp (+91 7289949342).

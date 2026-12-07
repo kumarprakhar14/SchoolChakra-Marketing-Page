@@ -61,7 +61,7 @@ function CalloutBlock({ note }: { note: CalloutNote }) {
           <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-slate-500">
             {styles.label}
           </span>
-          <h4 className="text-sm font-bold text-slate-900">{note.title}</h4>
+          <h3 className="text-sm font-bold text-slate-900">{note.title}</h3>
         </div>
         <p className="text-xs sm:text-sm text-slate-700 mt-1 leading-relaxed">{note.body}</p>
       </div>
@@ -228,6 +228,8 @@ export function HelpArticleRenderer({ article }: { article: HelpArticle }) {
                     <img
                       src={shot.src}
                       alt={shot.alt}
+                      loading="lazy"
+                      decoding="async"
                       className="w-full h-auto block border-b border-slate-200"
                     />
                     {(shot.caption || (shot.annotations && shot.annotations.length > 0)) && (
@@ -316,9 +318,15 @@ export function HelpArticleRenderer({ article }: { article: HelpArticle }) {
                         </span>
 
                         <div className="pt-0.5">
-                          <h4 className="text-sm sm:text-base font-bold text-slate-900">
-                            Step {sIdx + 1} — {step.title}
-                          </h4>
+                          {group.groupTitle ? (
+                            <h4 className="text-sm sm:text-base font-bold text-slate-900">
+                              Step {sIdx + 1} — {step.title}
+                            </h4>
+                          ) : (
+                            <h3 className="text-sm sm:text-base font-bold text-slate-900">
+                              Step {sIdx + 1} — {step.title}
+                            </h3>
+                          )}
 
                           {step.location && (
                             <p className="text-xs font-mono text-slate-500 mt-1">

@@ -42,9 +42,9 @@ export const DashboardView: React.FC<DashboardViewProps> = ({ school, theme }) =
       {/* Header */}
       <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-2.5 sm:gap-2">
         <div>
-          <h2 className="text-base sm:text-xl font-black text-gray-900 tracking-tight">
+          <p className="text-base sm:text-xl font-black text-gray-900 tracking-tight">
             School Admin Operational Dashboard
-          </h2>
+          </p>
           <p className="text-[11px] sm:text-xs text-gray-400 mt-0.5">
             <span className="font-mono text-gray-500 font-semibold">RBAC: SCHOOL_ADMIN</span> ·
             Real-time attendance & fee status
@@ -143,9 +143,9 @@ export const DashboardView: React.FC<DashboardViewProps> = ({ school, theme }) =
           <div>
             <div className="flex flex-wrap justify-between items-start gap-2 mb-3 sm:mb-4">
               <div>
-                <h3 className="text-xs sm:text-sm font-bold text-slate-900 uppercase tracking-wide">
+                <p className="text-xs sm:text-sm font-bold text-slate-900 uppercase tracking-wide">
                   Attendance Distribution
-                </h3>
+                </p>
                 <p className="text-[11px] sm:text-xs text-slate-500 mt-0.5">
                   Filtered by: {dateRange} • All Classes (I to XII)
                 </p>
@@ -214,9 +214,9 @@ export const DashboardView: React.FC<DashboardViewProps> = ({ school, theme }) =
         <div className="lg:col-span-2 bg-white p-4 sm:p-5 rounded-xl sm:rounded-2xl border border-slate-200/80 shadow-xs flex flex-col justify-between">
           <div>
             <div className="flex justify-between items-center mb-3">
-              <h3 className="text-xs sm:text-sm font-bold text-slate-900">
+              <p className="text-xs sm:text-sm font-bold text-slate-900">
                 Setup Checklist
-              </h3>
+              </p>
               <span
                 className="text-xs font-bold px-2 py-0.5 rounded-md transition-colors"
                 style={{ backgroundColor: theme.bg, color: theme.text }}

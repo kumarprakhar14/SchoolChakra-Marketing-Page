@@ -1,14 +1,38 @@
 import type { Metadata } from 'next';
 import { HelpPage } from '../../views/HelpPage';
-import { buildPageMetadata } from '../../seo/metadata';
+import { HELP_FAQS } from '../../data/help';
+import {
+  buildBreadcrumbJsonLd,
+  buildFaqJsonLd,
+  buildPageMetadata,
+  serializeJsonLd,
+} from '../../seo/metadata';
 
 export const metadata: Metadata = buildPageMetadata({
-  title: 'Help Center & User Guidance — SchoolChakra',
+  title: 'SchoolChakra Help Center & User Guides for Schools',
   description:
-    'Practical guidance for getting started with SchoolChakra and using Administrator, Teacher, Student, and Accounts workspaces.',
+    'Step-by-step SchoolChakra user guides for school administrators, teachers, accounts teams, and students covering attendance, timetables, homework, and UPI fees.',
   canonicalPath: '/help',
 });
 
+const HELP_BREADCRUMB = buildBreadcrumbJsonLd([
+  { name: 'Home', path: '/' },
+  { name: 'Help Center', path: '/help' },
+]);
+const HELP_FAQ_JSON_LD = buildFaqJsonLd(HELP_FAQS);
+
 export default function Page() {
-  return <HelpPage />;
+  return (
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(HELP_BREADCRUMB) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(HELP_FAQ_JSON_LD) }}
+      />
+      <HelpPage />
+    </>
+  );
 }
