@@ -1,5 +1,8 @@
 # SchoolChakra — Interactive Landing Page (Next.js App Router)
 
+
+
+
 A Next.js 16 (App Router) + React 19 + TypeScript + Tailwind CSS v4 marketing site and interactive product preview for SchoolChakra.
 
 ## Getting started
