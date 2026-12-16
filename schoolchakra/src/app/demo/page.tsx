@@ -3,6 +3,8 @@ import { DemoPage } from '../../views/DemoPage';
 import {
   buildBreadcrumbJsonLd,
   buildPageMetadata,
+  combineSEOCategories,
+  ORGANIZATION_JSON_LD,
   serializeJsonLd,
 } from '../../seo/metadata';
 
@@ -11,12 +13,7 @@ export const metadata: Metadata = buildPageMetadata({
   description:
     'Try SchoolChakra’s live interactive school ERP demo—switch between Indian CBSE, ICSE & IB school themes, fee ledgers, bulk CSV import, and role dashboards.',
   canonicalPath: '/demo',
-  keywords: [
-    'school ERP demo',
-    'interactive school management demo',
-    'SchoolChakra live preview',
-    'Indian school ERP demo',
-  ],
+  keywords: combineSEOCategories('commercial', 'schoolERP'),
 });
 
 const DEMO_BREADCRUMB = buildBreadcrumbJsonLd([
@@ -27,6 +24,12 @@ const DEMO_BREADCRUMB = buildBreadcrumbJsonLd([
 export default function Page() {
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: serializeJsonLd(ORGANIZATION_JSON_LD),
+        }}
+      />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: serializeJsonLd(DEMO_BREADCRUMB) }}

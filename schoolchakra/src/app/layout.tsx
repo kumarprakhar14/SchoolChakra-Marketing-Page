@@ -13,7 +13,7 @@ import { Footer } from '../components/sections/Footer';
 import { PilotModal } from '../components/sections/PilotModal';
 import {
   DEFAULT_DESCRIPTION,
-  DEFAULT_KEYWORDS,
+  ALL_SEO_KEYWORDS,
   DEFAULT_TITLE,
   SITE_NAME,
   SITE_URL,
@@ -60,7 +60,7 @@ export const metadata: Metadata = {
     template: '%s',
   },
   description: DEFAULT_DESCRIPTION,
-  keywords: DEFAULT_KEYWORDS,
+  keywords: ALL_SEO_KEYWORDS,
   applicationName: SITE_NAME,
   category: 'Education Software',
   alternates: {

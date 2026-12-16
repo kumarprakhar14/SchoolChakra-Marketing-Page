@@ -3,6 +3,8 @@ import { AboutPage } from '../../views/AboutPage';
 import {
   buildBreadcrumbJsonLd,
   buildPageMetadata,
+  combineSEOCategories,
+  ORGANIZATION_JSON_LD,
   serializeJsonLd,
 } from '../../seo/metadata';
 
@@ -11,11 +13,7 @@ export const metadata: Metadata = buildPageMetadata({
   description:
     'Learn why SchoolChakra was built alongside 20+ Indian school administrators to replace scattered Excel sheets, paper registers, and chat groups with one ERP.',
   canonicalPath: '/about',
-  keywords: [
-    'about SchoolChakra',
-    'Indian school ERP company',
-    'school management software India',
-  ],
+  keywords: combineSEOCategories('brand', 'india'),
 });
 
 const ABOUT_BREADCRUMB = buildBreadcrumbJsonLd([
@@ -26,6 +24,12 @@ const ABOUT_BREADCRUMB = buildBreadcrumbJsonLd([
 export default function Page() {
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: serializeJsonLd(ORGANIZATION_JSON_LD),
+        }}
+      />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: serializeJsonLd(ABOUT_BREADCRUMB) }}

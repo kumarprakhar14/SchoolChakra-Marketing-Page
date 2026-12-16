@@ -5,14 +5,26 @@ import {
   buildBreadcrumbJsonLd,
   buildFaqJsonLd,
   buildPageMetadata,
+  combineSEOCategories,
+  ORGANIZATION_JSON_LD,
   serializeJsonLd,
 } from '../../seo/metadata';
 
 export const metadata: Metadata = buildPageMetadata({
   title: 'SchoolChakra Help Center & User Guides for Schools',
   description:
-    'Step-by-step SchoolChakra user guides for school administrators, teachers, accounts teams, and students covering attendance, timetables, homework, and UPI fees.',
+    'Step-by-step SchoolChakra user guides for admins, teachers, accounts teams, and students covering attendance, timetables, homework, and UPI fees.',
   canonicalPath: '/help',
+  keywords: combineSEOCategories(
+    'schoolERP',
+    'administration',
+    'students',
+    'staff',
+    'fees',
+    'attendance',
+    'academics',
+    'assignments'
+  ),
 });
 
 const HELP_BREADCRUMB = buildBreadcrumbJsonLd([
@@ -24,6 +36,12 @@ const HELP_FAQ_JSON_LD = buildFaqJsonLd(HELP_FAQS);
 export default function Page() {
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: serializeJsonLd(ORGANIZATION_JSON_LD),
+        }}
+      />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: serializeJsonLd(HELP_BREADCRUMB) }}

@@ -27,6 +27,6 @@ SchoolChakra does not have a live commercial pricing model yet. Upcoming standar
 - **Enterprise**: Upcoming (pricing and limits to be announced)
 
 ## How to Apply or Request Guidance
-- Apply online: https://schoolchakra.com/pilot-program
-- Book a 20-minute walkthrough: https://schoolchakra.com/contact
+- Apply online: https://www.schoolchakra.com/pilot-program
+- Book a 20-minute walkthrough: https://www.schoolchakra.com/contact
 - WhatsApp (Founder / Enquiries): +91 7289949342
