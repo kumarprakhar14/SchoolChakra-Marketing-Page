@@ -14,4 +14,5 @@ export { HelpPage } from './HelpPage';
 export { HelpCategoryPage } from './HelpCategoryPage';
 export { HelpArticlePage } from './HelpArticlePage';
 export { FaqPage } from './FaqPage';
+export { PrivacyPolicyPage } from './PrivacyPolicyPage';
 export { NotFoundPage } from './NotFoundPage';

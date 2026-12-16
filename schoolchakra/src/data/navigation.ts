@@ -155,6 +155,7 @@ export const FOOTER_COLUMNS = [
     links: [
       { label: 'About', to: '/about' },
       { label: 'Contact', to: '/contact' },
+      { label: 'Privacy Policy', to: '/privacy-policy' },
     ],
   },
 ] as const;

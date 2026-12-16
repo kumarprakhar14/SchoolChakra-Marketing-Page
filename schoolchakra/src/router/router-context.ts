@@ -16,6 +16,7 @@ export type AppRoute =
   | '/resources'
   | '/changelog'
   | '/help'
+  | '/privacy-policy'
   | '/contact';
 
 export interface RouterContextValue {

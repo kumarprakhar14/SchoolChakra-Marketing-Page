@@ -60,8 +60,12 @@ export function Footer() {
         <div className="pt-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs text-slate-600">
           <span className="font-mono text-slate-600">© {CURRENT_YEAR} SchoolChakra</span>
           <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-[11px] text-slate-500">
+            <Link to="/privacy-policy" className="underline hover:text-slate-800">
+              Privacy Policy (Draft)
+            </Link>
+            <span aria-hidden="true">·</span>
             <span>
-              Privacy Policy &amp; Terms of Service pages are pending publication.{' '}
+              Terms of Service page is pending publication.{' '}
               <Link to="/contact" className="underline hover:text-slate-800">
                 Contact us
               </Link>{' '}
