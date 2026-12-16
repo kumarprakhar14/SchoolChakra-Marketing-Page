@@ -3,7 +3,7 @@ import { HomePage } from '../views/HomePage';
 import {
   buildPageMetadata,
   DEFAULT_DESCRIPTION,
-  DEFAULT_KEYWORDS,
+  ALL_SEO_KEYWORDS,
   DEFAULT_TITLE,
   HOME_GRAPH_JSON_LD,
   serializeJsonLd,
@@ -13,7 +13,7 @@ export const metadata: Metadata = buildPageMetadata({
   title: DEFAULT_TITLE,
   description: DEFAULT_DESCRIPTION,
   canonicalPath: '/',
-  keywords: DEFAULT_KEYWORDS,
+  keywords: ALL_SEO_KEYWORDS,
 });
 
 export default function Page() {

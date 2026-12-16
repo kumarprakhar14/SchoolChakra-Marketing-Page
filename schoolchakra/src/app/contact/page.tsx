@@ -3,19 +3,17 @@ import { ContactPage } from '../../views/ContactPage';
 import {
   buildBreadcrumbJsonLd,
   buildPageMetadata,
+  combineSEOCategories,
+  ORGANIZATION_JSON_LD,
   serializeJsonLd,
 } from '../../seo/metadata';
 
 export const metadata: Metadata = buildPageMetadata({
   title: 'Contact SchoolChakra | Book a School ERP Walkthrough',
   description:
-    'Book a 20-minute SchoolChakra walkthrough, ask about school ERP pricing or CSV migration, or message our team directly on WhatsApp for Indian schools.',
+    'Book a 20-minute SchoolChakra walkthrough, ask about ERP pricing or CSV migration, or message us on WhatsApp.',
   canonicalPath: '/contact',
-  keywords: [
-    'contact SchoolChakra',
-    'book school ERP demo',
-    'school ERP enquiry India',
-  ],
+  keywords: combineSEOCategories('brand', 'commercial'),
 });
 
 const CONTACT_BREADCRUMB = buildBreadcrumbJsonLd([
@@ -26,6 +24,12 @@ const CONTACT_BREADCRUMB = buildBreadcrumbJsonLd([
 export default function Page() {
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: serializeJsonLd(ORGANIZATION_JSON_LD),
+        }}
+      />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: serializeJsonLd(CONTACT_BREADCRUMB) }}

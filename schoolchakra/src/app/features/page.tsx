@@ -3,6 +3,8 @@ import { FeaturesPage } from '../../views/FeaturesPage';
 import {
   buildBreadcrumbJsonLd,
   buildPageMetadata,
+  combineSEOCategories,
+  ORGANIZATION_JSON_LD,
   serializeJsonLd,
 } from '../../seo/metadata';
 
@@ -11,13 +13,13 @@ export const metadata: Metadata = buildPageMetadata({
   description:
     'Explore SchoolChakra school ERP modules for Indian K-12 schools: student records, attendance locking, clash-free timetables, assignments, notices & UPI fees.',
   canonicalPath: '/features',
-  keywords: [
-    'school ERP features',
-    'school management software modules',
-    'school attendance software India',
-    'school fee UPI software',
-    'school timetable software',
-  ],
+  keywords: combineSEOCategories(
+    'schoolERP',
+    'academics',
+    'attendance',
+    'fees',
+    'assignments'
+  ),
 });
 
 const FEATURES_BREADCRUMB = buildBreadcrumbJsonLd([
@@ -28,6 +30,12 @@ const FEATURES_BREADCRUMB = buildBreadcrumbJsonLd([
 export default function Page() {
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: serializeJsonLd(ORGANIZATION_JSON_LD),
+        }}
+      />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: serializeJsonLd(FEATURES_BREADCRUMB) }}

@@ -4,6 +4,9 @@ import { HELP_CATEGORIES, getCategoryMeta } from '../../../data/help-center';
 import {
   buildBreadcrumbJsonLd,
   buildPageMetadata,
+  combineSEOCategories,
+  ORGANIZATION_JSON_LD,
+  SEO_KEYWORDS,
   serializeJsonLd,
 } from '../../../seo/metadata';
 import { HelpCategoryPage } from '../../../views/HelpCategoryPage';
@@ -11,6 +14,15 @@ import { HelpCategoryPage } from '../../../views/HelpCategoryPage';
 interface PageProps {
   params: Promise<{ category: string }>;
 }
+
+const HELP_CATEGORY_KEYWORD_CATEGORIES: Record<string, (keyof typeof SEO_KEYWORDS)[]> = {
+  'getting-started': ['schoolERP', 'administration'],
+  'school-admin': ['administration', 'schoolERP'],
+  teacher: ['staff', 'attendance', 'academics'],
+  student: ['students', 'attendance', 'academics'],
+  accounts: ['fees', 'administration'],
+  'common-help': ['schoolERP', 'administration'],
+};
 
 export function generateStaticParams() {
   return HELP_CATEGORIES.map((category) => ({
@@ -29,10 +41,16 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     });
   }
 
+  const keywordCategories = HELP_CATEGORY_KEYWORD_CATEGORIES[slug] ?? [
+    'schoolERP',
+    'administration',
+  ];
+
   return buildPageMetadata({
     title: `${category.title} — Help Center | SchoolChakra`,
     description: category.description,
     canonicalPath: `/help/${category.slug}`,
+    keywords: combineSEOCategories(...keywordCategories),
   });
 }
 
@@ -51,6 +69,12 @@ export default async function Page({ params }: PageProps) {
 
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: serializeJsonLd(ORGANIZATION_JSON_LD),
+        }}
+      />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: serializeJsonLd(breadcrumbJsonLd) }}
