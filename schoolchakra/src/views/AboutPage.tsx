@@ -69,8 +69,7 @@ export function AboutPage() {
           <>
             A clearer way to{' '}
             <span
-              className="font-normal italic"
-              style={{ fontFamily: 'var(--font-serif)' }}
+              className="font-serif font-normal italic"
             >
               run a school.
             </span>
@@ -111,8 +110,7 @@ export function AboutPage() {
               {PROBLEMS_SOLVED.map((problem) => (
                 <Card key={problem} padding="sm" className="bg-white flex items-start gap-2.5">
                   <CheckCircle2
-                    className="w-4 h-4 shrink-0 mt-0.5"
-                    style={{ color: 'var(--brand-hex, #2563EB)' }}
+                    className="w-4 h-4 shrink-0 mt-0.5 text-brand"
                   />
                   <span className="text-xs sm:text-sm font-medium text-slate-700 leading-snug">
                     {problem}

@@ -12,7 +12,7 @@ import { DemoCanvas } from '../demo-canvas';
 import type { BrandThemeKey } from '../../types';
 
 export function Hero() {
-  const { theme, activeThemeKey, setActiveThemeKey } = useTheme();
+  const { activeThemeKey, setActiveThemeKey } = useTheme();
   const { currentTenant } = useTenant();
   const { openPilotModal } = useUI();
 
@@ -30,15 +30,14 @@ export function Hero() {
     <section id="top" className="relative z-10 max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-12 pt-10 pb-16 sm:pb-20">
       <div className="max-w-5xl mx-auto text-center">
         <div className="inline-flex flex-wrap items-center justify-center gap-x-2 gap-y-1 max-w-full px-3 sm:px-3.5 py-1.5 rounded-2xl sm:rounded-full border border-slate-200/90 bg-white shadow-2xs mb-5 sm:mb-6">
-          <span className="w-2 h-2 rounded-full animate-pulse shrink-0" style={{ backgroundColor: theme.hex }} />
+          <span className="w-2 h-2 rounded-full animate-pulse shrink-0 bg-brand" />
           <span className="text-[11px] sm:text-xs font-bold tracking-wide text-slate-800">
             Founding School Pilot Open — Rolling Intake
           </span>
           <span className="text-slate-300 hidden sm:inline">|</span>
           <Link
             to="/pilot-program"
-            className="text-[11px] sm:text-xs font-bold inline-flex items-center gap-0.5 hover:underline whitespace-nowrap shrink-0"
-            style={{ color: theme.hex }}
+            className="text-[11px] sm:text-xs font-bold text-brand inline-flex items-center gap-0.5 hover:underline whitespace-nowrap shrink-0"
           >
             Read terms <ChevronRight className="w-3 h-3" />
           </Link>
@@ -48,8 +47,7 @@ export function Hero() {
           <span className="block text-slate-900">
             Every role. Every{' '}
             <span
-              className="font-normal italic text-slate-900 px-1 inline-block"
-              style={{ fontFamily: 'var(--font-serif)' }}
+              className="font-serif font-normal italic text-slate-900 px-1 inline-block"
             >
               classroom.
             </span>
@@ -69,11 +67,7 @@ export function Hero() {
             onClick={openPilotModal}
             rightIcon={<ArrowRight className="w-4 h-4 sm:w-5 sm:h-5 transition-transform group-hover:translate-x-0.5" />}
             size="xl"
-            className="group font-bold text-sm sm:text-lg px-6 sm:px-10 py-3.5 sm:py-5 shadow-xl hover:shadow-2xl hover:scale-[1.02] active:scale-[0.98] transition-all duration-200 ring-4 ring-offset-2"
-            style={{
-              backgroundColor: theme.hex,
-              boxShadow: `0 14px 34px -6px ${theme.hex}60`,
-            }}
+            className="group font-bold text-sm sm:text-lg px-6 sm:px-10 py-3.5 sm:py-5 bg-brand shadow-brand-glow hover:shadow-2xl hover:scale-[1.02] active:scale-[0.98] transition-all duration-200 ring-4 ring-offset-2"
           >
             Apply for the Founding Pilot
           </Button>

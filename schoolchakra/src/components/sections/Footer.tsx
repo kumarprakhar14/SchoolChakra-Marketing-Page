@@ -14,7 +14,7 @@ export function Footer() {
           <div className="md:col-span-4 space-y-3">
             <Link to="/" aria-label="SchoolChakra" className="inline-flex items-center gap-2.5 group">
               <img
-                src="/App_logo_light.png"
+                src="/App_logo_light.webp"
                 alt=""
                 aria-hidden="true"
                 width={28}

@@ -197,8 +197,7 @@ export function HelpArticleRenderer({ article }: { article: HelpArticle }) {
               {article.understanding.whatItProvides.map((point) => (
                 <li key={point} className="flex items-start gap-2.5 text-sm text-slate-700 leading-relaxed">
                   <CheckCircle2
-                    className="w-4 h-4 shrink-0 mt-1"
-                    style={{ color: 'var(--brand-hex, #2563EB)' }}
+                    className="w-4 h-4 shrink-0 mt-1 text-brand"
                   />
                   <span>{point}</span>
                 </li>
@@ -242,8 +241,7 @@ export function HelpArticleRenderer({ article }: { article: HelpArticle }) {
                             {shot.annotations.map((ann) => (
                               <li key={ann.number} className="flex items-start gap-2 text-xs text-slate-700">
                                 <span
-                                  className="w-5 h-5 rounded-full text-white font-mono text-[10px] font-bold flex items-center justify-center shrink-0 mt-0.5"
-                                  style={{ backgroundColor: 'var(--brand-hex, #2563EB)' }}
+                                  className="w-5 h-5 rounded-full bg-brand text-white font-mono text-[10px] font-bold flex items-center justify-center shrink-0 mt-0.5"
                                 >
                                   {ann.number}
                                 </span>
@@ -311,8 +309,7 @@ export function HelpArticleRenderer({ article }: { article: HelpArticle }) {
                         className="relative pl-10 pb-4 last:pb-0 border-l border-slate-200 ml-3.5 last:border-l-transparent"
                       >
                         <span
-                          className="absolute -left-3.5 top-0 w-7 h-7 rounded-full text-white font-mono text-xs font-bold flex items-center justify-center shadow-2xs"
-                          style={{ backgroundColor: 'var(--brand-hex, #2563EB)' }}
+                          className="absolute -left-3.5 top-0 w-7 h-7 rounded-full bg-brand text-white font-mono text-xs font-bold flex items-center justify-center shadow-2xs"
                         >
                           {sIdx + 1}
                         </span>

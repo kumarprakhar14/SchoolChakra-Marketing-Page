@@ -25,8 +25,7 @@ export function ChangelogPage() {
           <>
             What&rsquo;s new in{' '}
             <span
-              className="font-normal italic"
-              style={{ fontFamily: 'var(--font-serif)' }}
+              className="font-serif font-normal italic"
             >
               SchoolChakra.
             </span>

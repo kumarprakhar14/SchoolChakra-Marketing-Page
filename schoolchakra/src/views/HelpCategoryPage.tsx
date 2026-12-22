@@ -42,12 +42,7 @@ export function HelpCategoryPage({ category }: HelpCategoryPageProps) {
             <div className="pb-7 border-b border-slate-200/80">
               <div className="flex flex-wrap items-center gap-2.5 mb-3">
                 <div
-                  className="w-9 h-9 rounded-xl flex items-center justify-center border"
-                  style={{
-                    backgroundColor: 'var(--brand-light, #EFF6FF)',
-                    borderColor: 'var(--brand-border, #BFDBFE)',
-                    color: 'var(--brand-hex, #2563EB)',
-                  }}
+                  className="w-9 h-9 rounded-xl flex items-center justify-center border bg-brand-light border-brand-border text-brand"
                 >
                   <Icon className="w-4 h-4" />
                 </div>

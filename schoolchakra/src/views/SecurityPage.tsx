@@ -31,8 +31,7 @@ export function SecurityPage() {
           <>
             Your school&rsquo;s data.{' '}
             <span
-              className="font-normal italic"
-              style={{ fontFamily: 'var(--font-serif)' }}
+              className="font-serif font-normal italic"
             >
               Your school&rsquo;s boundaries.
             </span>
@@ -62,8 +61,7 @@ export function SecurityPage() {
                 ].map((point) => (
                   <li key={point} className="flex items-start gap-2.5">
                     <CheckCircle2
-                      className="w-4 h-4 shrink-0 mt-0.5"
-                      style={{ color: 'var(--brand-hex, #2563EB)' }}
+                      className="w-4 h-4 shrink-0 mt-0.5 text-brand"
                     />
                     <span>{point}</span>
                   </li>
@@ -82,16 +80,12 @@ export function SecurityPage() {
                 </div>
 
                 <div
-                  className="p-4 rounded-2xl border flex items-center justify-between gap-3"
-                  style={{
-                    backgroundColor: 'var(--brand-light, #EFF6FF)',
-                    borderColor: 'var(--brand-border, #BFDBFE)',
-                  }}
+                  className="p-4 rounded-2xl border flex items-center justify-between gap-3 bg-brand-light border-brand-border"
                 >
                   <div className="flex items-center gap-3 min-w-0">
-                    <Database className="w-4 h-4 shrink-0" style={{ color: 'var(--brand-hex, #2563EB)' }} />
+                    <Database className="w-4 h-4 shrink-0 text-brand" />
                     <div className="min-w-0">
-                      <div className="font-mono text-xs font-bold truncate" style={{ color: 'var(--brand-hex, #2563EB)' }}>
+                      <div className="font-mono text-xs font-bold truncate text-brand">
                         Active School Context
                       </div>
                       <div className="text-[11px] text-slate-600">
@@ -186,8 +180,7 @@ export function SecurityPage() {
                   {group.points.map((pt) => (
                     <li key={pt} className="flex items-start gap-2">
                       <CheckCircle2
-                        className="w-4 h-4 shrink-0 mt-0.5"
-                        style={{ color: 'var(--brand-hex, #2563EB)' }}
+                        className="w-4 h-4 shrink-0 mt-0.5 text-brand"
                       />
                       <span>{pt}</span>
                     </li>
@@ -206,7 +199,7 @@ export function SecurityPage() {
             {/* Data Ownership & Portability */}
             <Card className="lg:col-span-6 bg-slate-50/70 p-6 sm:p-7">
               <div className="flex items-center gap-2.5 mb-3">
-                <FileSpreadsheet className="w-4 h-4" style={{ color: 'var(--brand-hex, #2563EB)' }} />
+                <FileSpreadsheet className="w-4 h-4 text-brand" />
                 <span className="text-xs font-mono font-bold uppercase tracking-wider text-slate-500">
                   DATA OWNERSHIP &amp; PORTABILITY
                 </span>
@@ -225,7 +218,7 @@ export function SecurityPage() {
                   'Downloadable records and assignment files.',
                 ].map((item) => (
                   <li key={item} className="flex items-start gap-2">
-                    <Download className="w-4 h-4 shrink-0 mt-0.5" style={{ color: 'var(--brand-hex, #2563EB)' }} />
+                    <Download className="w-4 h-4 shrink-0 mt-0.5 text-brand" />
                     <span>{item}</span>
                   </li>
                 ))}
@@ -235,7 +228,7 @@ export function SecurityPage() {
             {/* Financial Document Integrity */}
             <Card className="lg:col-span-6 bg-slate-50/70 p-6 sm:p-7">
               <div className="flex items-center gap-2.5 mb-3">
-                <QrCode className="w-4 h-4" style={{ color: 'var(--brand-hex, #2563EB)' }} />
+                <QrCode className="w-4 h-4 text-brand" />
                 <span className="text-xs font-mono font-bold uppercase tracking-wider text-slate-500">
                   FINANCIAL DOCUMENT INTEGRITY
                 </span>

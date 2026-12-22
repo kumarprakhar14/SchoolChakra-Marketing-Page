@@ -3,7 +3,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { useTheme } from '../../contexts';
 import { usePrefersReducedMotion } from '../../hooks';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -19,7 +18,6 @@ export function SchoolChakraHub({
   style,
   viewBox = '35 75 570 405',
 }: SchoolChakraHubProps) {
-  const { theme } = useTheme();
   const prefersReducedMotion = usePrefersReducedMotion();
   const svgRef = useRef<SVGSVGElement>(null);
   const [animStatus, setAnimStatus] = useState<'idle' | 'playing' | 'done'>('idle');
@@ -73,10 +71,7 @@ export function SchoolChakraHub({
       viewBox={viewBox}
       role="img"
       aria-label="SchoolChakra replaces scattered school tools"
-      style={{
-        ...((theme?.hex ? { '--sc-primary': theme.hex } : {}) as React.CSSProperties),
-        ...style,
-      }}
+      {...(style ? { style } : {})}
     >
       <title>SchoolChakra replaces scattered school tools</title>
       <desc>
@@ -84,7 +79,7 @@ export function SchoolChakraHub({
         flow into one SchoolChakra dashboard, which then shows attendance, fees, timetable, users and notices in sync.
       </desc>
       <style>{`
-.sc-root{--_p:var(--sc-primary,#2563eb);--_s:var(--sc-surface,#ffffff);--_b:var(--sc-border,#e2e8f0);--_i:var(--sc-ink,#0f172a);--_m:var(--sc-muted,#64748b);--_ok:var(--sc-success,#16a34a);--_dg:var(--sc-danger,#ef4444);display:block;width:100%;height:auto;font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
+.sc-root{--_p:var(--brand-hex,var(--sc-primary,#2563eb));--_s:var(--sc-surface,#ffffff);--_b:var(--sc-border,#e2e8f0);--_i:var(--sc-ink,#0f172a);--_m:var(--sc-muted,#64748b);--_ok:var(--sc-success,#16a34a);--_dg:var(--sc-danger,#ef4444);display:block;width:100%;height:auto;font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
 .sc-panel{fill:var(--_s);stroke:var(--_b)}
 .sc-shadow{filter:drop-shadow(0 10px 24px rgba(15,23,42,.10))}
 .sc-tile,.sc-chip{fill:#eff6ff;stroke:#bfdbfe;stroke-width:1}
@@ -283,7 +278,7 @@ export function SchoolChakraHub({
 <path className="sc-ln sc-lines" d="M320 412 Q357.4 318.5 320 225" />
 <path className="sc-dot sc-dot4" d="M320 412 Q357.4 318.5 320 225" pathLength="100" />
 <rect className="sc-panel sc-shadow" x="150" y="100" width="340" height="250" rx="18" />
-<image href="/App_logo_light.png" x="164" y="111" width="20" height="20" preserveAspectRatio="xMidYMid meet" />
+<image href="/App_logo_light.webp" x="164" y="111" width="20" height="20" preserveAspectRatio="xMidYMid meet" />
 <text className="sc-brand" x="190" y="125">SchoolChakra</text>
 <rect className="sc-chip" x="368" y="110" width="108" height="22" rx="11" />
 <g className="sc-role-0"><circle className="sc-pfill" cx="381" cy="121" r="3" /><text className="sc-role" x="390" y="125">Principal</text></g>
@@ -342,7 +337,7 @@ export function SchoolChakraHub({
 <g className="sc-hl-usr"><rect className="sc-glow" x="163" y="247" width="153" height="72" rx="11" /><rect className="sc-hl" x="164" y="248" width="151" height="70" rx="10" /></g>
 <g className="sc-hl-not"><rect className="sc-glow" x="323" y="247" width="154" height="72" rx="11" /><rect className="sc-hl" x="324" y="248" width="152" height="70" rx="10" /></g>
 <circle className="sc-okfill" cx="168" cy="334" r="3" />
-<text className="sc-sm" x="177" y="338" style={{ fontWeight: '600' }}>All modules in sync · one source of truth</text>
+<text className="sc-sm" x="177" y="338" fontWeight="600">All modules in sync · one source of truth</text>
 <g className="sc-chk"><circle className="sc-okfill" cx="462" cy="334" r="7" /><path d="M458.5 334.3l2.6 2.6 4.6-5" fill="none" stroke="#fff" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" /></g>
 <rect className="sc-pulse" x="150" y="100" width="340" height="250" rx="18" />
 <g transform="translate(88 128)"><g className="sc-fly0"><g className="sc-dr0"><rect x="-34" y="-30" width="68" height="56" rx="4" fill="#fffbeb" stroke="#d6c9a0" /><rect x="-34" y="-30" width="8" height="56" rx="3" fill="#e5d9b0" /><rect x="-19" y="-24" width="38" height="3" rx="1.5" fill="#cbb98a" /><line x1="-20" y1="-14.0" x2="30" y2="-14.0" stroke="#e2d8bb" strokeWidth=".8" /><path d="M-18.2 -15.0l1.6 1.8 3-3.6" fill="none" stroke="#2563eb" strokeWidth="1.1" strokeLinecap="round" strokeLinejoin="round" /><path d="M-8.7 -15.0l1.6 1.8 3-3.6" fill="none" stroke="#2563eb" strokeWidth="1.1" strokeLinecap="round" strokeLinejoin="round" /><path d="M0.8 -15.0l1.6 1.8 3-3.6" fill="none" stroke="#2563eb" strokeWidth="1.1" strokeLinecap="round" strokeLinejoin="round" /><circle cx="12.5" cy="-15.0" r="3.4" fill="none" stroke="#ef4444" strokeWidth="1" /><path d="M10.7 -16.8l3.6 3.6" stroke="#ef4444" strokeWidth=".9" /><path d="M19.8 -15.0l1.6 1.8 3-3.6" fill="none" stroke="#2563eb" strokeWidth="1.1" strokeLinecap="round" strokeLinejoin="round" /><line x1="-20" y1="-5.5" x2="30" y2="-5.5" stroke="#e2d8bb" strokeWidth=".8" /><path d="M-8.7 -6.5l1.6 1.8 3-3.6" fill="none" stroke="#2563eb" strokeWidth="1.1" strokeLinecap="round" strokeLinejoin="round" /><path d="M0.8 -6.5l1.6 1.8 3-3.6" fill="none" stroke="#2563eb" strokeWidth="1.1" strokeLinecap="round" strokeLinejoin="round" /><path d="M10.3 -6.5l1.6 1.8 3-3.6" fill="none" stroke="#2563eb" strokeWidth="1.1" strokeLinecap="round" strokeLinejoin="round" /><path d="M19.8 -6.5l1.6 1.8 3-3.6" fill="none" stroke="#2563eb" strokeWidth="1.1" strokeLinecap="round" strokeLinejoin="round" /><line x1="-20" y1="3.0" x2="30" y2="3.0" stroke="#e2d8bb" strokeWidth=".8" /><circle cx="-16.0" cy="2.0" r="3.4" fill="none" stroke="#ef4444" strokeWidth="1" /><path d="M-17.8 0.2l3.6 3.6" stroke="#ef4444" strokeWidth=".9" /><path d="M-8.7 2.0l1.6 1.8 3-3.6" fill="none" stroke="#2563eb" strokeWidth="1.1" strokeLinecap="round" strokeLinejoin="round" /><path d="M10.3 2.0l1.6 1.8 3-3.6" fill="none" stroke="#2563eb" strokeWidth="1.1" strokeLinecap="round" strokeLinejoin="round" /><path d="M19.8 2.0l1.6 1.8 3-3.6" fill="none" stroke="#2563eb" strokeWidth="1.1" strokeLinecap="round" strokeLinejoin="round" /><line x1="-20" y1="11.5" x2="30" y2="11.5" stroke="#e2d8bb" strokeWidth=".8" /><path d="M-18.2 10.5l1.6 1.8 3-3.6" fill="none" stroke="#2563eb" strokeWidth="1.1" strokeLinecap="round" strokeLinejoin="round" /><path d="M-8.7 10.5l1.6 1.8 3-3.6" fill="none" stroke="#2563eb" strokeWidth="1.1" strokeLinecap="round" strokeLinejoin="round" /><circle cx="3.0" cy="10.5" r="3.4" fill="none" stroke="#ef4444" strokeWidth="1" /><path d="M1.2 8.7l3.6 3.6" stroke="#ef4444" strokeWidth=".9" /><path d="M10.3 10.5l1.6 1.8 3-3.6" fill="none" stroke="#2563eb" strokeWidth="1.1" strokeLinecap="round" strokeLinejoin="round" /><line x1="-20" y1="20.0" x2="30" y2="20.0" stroke="#e2d8bb" strokeWidth=".8" /><path d="M-18.2 19.0l1.6 1.8 3-3.6" fill="none" stroke="#2563eb" strokeWidth="1.1" strokeLinecap="round" strokeLinejoin="round" /><path d="M-8.7 19.0l1.6 1.8 3-3.6" fill="none" stroke="#2563eb" strokeWidth="1.1" strokeLinecap="round" strokeLinejoin="round" /><path d="M0.8 19.0l1.6 1.8 3-3.6" fill="none" stroke="#2563eb" strokeWidth="1.1" strokeLinecap="round" strokeLinejoin="round" /><path d="M10.3 19.0l1.6 1.8 3-3.6" fill="none" stroke="#2563eb" strokeWidth="1.1" strokeLinecap="round" strokeLinejoin="round" /><circle cx="22.0" cy="19.0" r="3.4" fill="none" stroke="#ef4444" strokeWidth="1" /><path d="M20.2 17.2l3.6 3.6" stroke="#ef4444" strokeWidth=".9" /><text className="sc-tag" x="0" y="44">Paper registers</text></g></g></g>

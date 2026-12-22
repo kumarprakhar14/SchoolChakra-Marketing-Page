@@ -3,7 +3,6 @@
 import { useState } from 'react';
 import { ChevronDown, ChevronRight, Home, Menu, X } from 'lucide-react';
 import { Link } from '../../router';
-import { useTheme } from '../../contexts';
 import {
   HELP_CATEGORIES,
   getArticlesByCategory,
@@ -18,7 +17,6 @@ interface HelpSidebarNavProps {
 }
 
 export function HelpSidebarNav({ currentCategory, currentSlug }: HelpSidebarNavProps) {
-  const { theme } = useTheme();
   const [mobileOpen, setMobileOpen] = useState(false);
 
   const categoryMeta = getCategoryMeta(currentCategory);
@@ -72,8 +70,7 @@ export function HelpSidebarNav({ currentCategory, currentSlug }: HelpSidebarNavP
               >
                 <span className="flex items-center gap-2 min-w-0">
                   <Icon
-                    className="w-3.5 h-3.5 shrink-0"
-                    style={active ? { color: theme.hex } : undefined}
+                    className={`w-3.5 h-3.5 shrink-0 ${active ? 'text-brand' : ''}`}
                   />
                   <span className="truncate">{cat.shortTitle}</span>
                 </span>
@@ -129,12 +126,9 @@ export function HelpSidebarNav({ currentCategory, currentSlug }: HelpSidebarNavP
                               aria-current={isActiveArticle ? 'page' : undefined}
                               className={`block px-2.5 py-1.5 rounded-lg text-xs leading-snug transition-colors ${
                                 isActiveArticle
-                                  ? 'font-bold bg-slate-100/90 text-slate-900 border-l-2 -ml-[11px] pl-[19px]'
+                                  ? 'font-bold bg-slate-100/90 text-brand border-l-2 border-brand -ml-[11px] pl-[19px]'
                                   : 'text-slate-600 hover:text-slate-900 hover:bg-slate-50'
                               }`}
-                              style={
-                                isActiveArticle ? { borderLeftColor: theme.hex, color: theme.hex } : undefined
-                              }
                             >
                               {item.title}
                             </Link>

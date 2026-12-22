@@ -10,7 +10,6 @@ import {
   RefreshCw,
   ShieldCheck,
 } from 'lucide-react';
-import { useTheme } from '../../contexts';
 import { useTenant } from '../../contexts';
 import { useUI } from '../../contexts';
 import { Badge } from '../ui';
@@ -185,7 +184,6 @@ function CsvStripCard() {
 }
 
 function InvoiceCard() {
-  const { theme } = useTheme();
   const { currentTenant } = useTenant();
   const { invoiceStatus, setInvoiceStatus } = useUI();
 
@@ -231,7 +229,7 @@ function InvoiceCard() {
 
         <div className="relative z-10 flex items-start justify-between border-b border-slate-200/80 pb-3">
           <div className="flex items-center gap-2.5">
-            <div className="w-7 h-7 rounded-md flex items-center justify-center text-white font-bold text-xs" style={{ backgroundColor: theme.hex }}>
+            <div className="w-7 h-7 rounded-md bg-brand flex items-center justify-center text-white font-bold text-xs">
               SC
             </div>
             <div>
@@ -274,7 +272,6 @@ function InvoiceCard() {
 }
 
 function AttendanceCard() {
-  const { theme } = useTheme();
   const { bentoAttState, setBentoAttState, presentCount, setPresentCount } = useUI();
 
   return (
@@ -312,9 +309,8 @@ function AttendanceCard() {
                 key={st.id}
                 onClick={() => setBentoAttState(st.id)}
                 className={`p-2 sm:p-2.5 rounded-xl border text-[11px] sm:text-xs font-semibold flex flex-col items-center text-center gap-1 transition-all cursor-pointer ${
-                  active ? 'text-white border-transparent shadow-2xs' : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-100'
+                  active ? 'bg-brand text-white border-transparent shadow-2xs' : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-100'
                 }`}
-                style={active ? { backgroundColor: theme.hex } : {}}
               >
                 <Icon className="w-4 h-4" />
                 <span>{st.label}</span>
@@ -365,7 +361,7 @@ export function BentoGrid() {
           </Badge>
           <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-slate-900 mt-3">
             Three jobs that eat your office&rsquo;s week,{' '}
-            <span className="font-normal italic" style={{ fontFamily: 'var(--font-serif)' }}>
+            <span className="font-serif font-normal italic">
               done in minutes.
             </span>
           </h2>

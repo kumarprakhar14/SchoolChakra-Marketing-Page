@@ -3,7 +3,6 @@
 import { useMemo, useState, type ReactNode } from 'react';
 import { ArrowRight, Search, X } from 'lucide-react';
 import { Link } from '../../router';
-import { useTheme } from '../../contexts';
 import {
   HELP_CATEGORIES,
   searchHelpArticles,
@@ -54,7 +53,6 @@ export function HelpSearchBar({
   compact = false,
   placeholder = 'Search by task, module, or question (e.g., How do I mark attendance?)',
 }: HelpSearchBarProps) {
-  const { theme } = useTheme();
   const [query, setQuery] = useState('');
   const [selectedRole, setSelectedRole] = useState<HelpCategorySlug | 'all'>(initialCategory);
 
@@ -75,12 +73,9 @@ export function HelpSearchBar({
           onChange={(e) => setQuery(e.target.value)}
           placeholder={placeholder}
           aria-label="Search SchoolChakra Help Center"
-          className={`w-full pl-11 sm:pl-12 pr-10 rounded-2xl border border-slate-200 bg-white text-slate-900 placeholder:text-slate-400 shadow-xs focus:outline-none focus:ring-2 focus:border-transparent transition-shadow ${
+          className={`w-full pl-11 sm:pl-12 pr-10 rounded-2xl border border-slate-200 bg-white text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:border-transparent transition-shadow ${
             compact ? 'py-2.5 text-xs sm:text-sm' : 'py-3.5 sm:py-4 text-sm sm:text-base'
-          }`}
-          style={{
-            boxShadow: hasQuery ? '0 10px 30px -12px rgba(15, 23, 42, 0.12)' : undefined,
-          }}
+          } ${hasQuery ? 'shadow-[0_10px_30px_-12px_rgba(15,23,42,0.12)]' : 'shadow-xs'}`}
         />
         {hasQuery && (
           <button
@@ -101,10 +96,9 @@ export function HelpSearchBar({
           onClick={() => setSelectedRole('all')}
           className={`px-3 py-1 rounded-full text-xs font-semibold border transition-colors cursor-pointer ${
             selectedRole === 'all'
-              ? 'text-white border-transparent'
+              ? 'bg-brand text-white border-transparent'
               : 'bg-white text-slate-600 border-slate-200 hover:text-slate-900 hover:border-slate-300'
           }`}
-          style={selectedRole === 'all' ? { backgroundColor: theme.hex } : undefined}
         >
           All Guides
         </button>
@@ -117,10 +111,9 @@ export function HelpSearchBar({
               onClick={() => setSelectedRole(cat.slug)}
               className={`px-3 py-1 rounded-full text-xs font-semibold border transition-colors cursor-pointer ${
                 active
-                  ? 'text-white border-transparent'
+                  ? 'bg-brand text-white border-transparent'
                   : 'bg-white text-slate-600 border-slate-200 hover:text-slate-900 hover:border-slate-300'
               }`}
-              style={active ? { backgroundColor: theme.hex } : undefined}
             >
               {cat.shortTitle}
             </button>
@@ -165,8 +158,7 @@ export function HelpSearchBar({
               <button
                 type="button"
                 onClick={() => setSelectedRole('all')}
-                className="font-semibold hover:underline cursor-pointer"
-                style={{ color: theme.hex }}
+                className="font-semibold text-brand hover:underline cursor-pointer"
               >
                 Search all roles
               </button>

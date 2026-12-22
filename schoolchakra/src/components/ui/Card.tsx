@@ -1,4 +1,4 @@
-import type { CSSProperties, HTMLAttributes } from 'react';
+import type { HTMLAttributes } from 'react';
 
 interface CardProps extends HTMLAttributes<HTMLDivElement> {
   variant?: 'default' | 'elevated' | 'outlined' | 'glass';
@@ -21,7 +21,7 @@ export function Card({
     default: 'bg-white border border-slate-200',
     elevated: 'bg-white border border-slate-200 shadow-[0_25px_60px_-15px_rgba(15,23,42,0.12)]',
     outlined: 'bg-white border-2 border-slate-200',
-    glass: 'bg-white/95 backdrop-blur-md border border-slate-200/90 shadow-lg',
+    glass: 'glass-brand-surface backdrop-blur-md border shadow-lg',
   };
 
   const paddingStyles = {
@@ -33,21 +33,10 @@ export function Card({
 
   const hoverStyles = hover ? 'hover:shadow-lg hover:border-slate-300' : '';
 
-  const variantClass = variantStyles[variant];
-  const paddingClass = paddingStyles[padding];
-
-  let backgroundStyle: CSSProperties = {};
-  let borderStyle: CSSProperties = {};
-
-  if (variant === 'glass') {
-    backgroundStyle = { backgroundColor: '#ffffffF2' };
-    borderStyle = { borderColor: 'var(--brand-border, #BFDBFE)' };
-  }
-
   return (
     <div
-      className={`${baseStyles} ${variantClass} ${paddingClass} ${hoverStyles} ${className}`}
-      style={{ ...backgroundStyle, ...borderStyle, ...style }}
+      className={`${baseStyles} ${variantStyles[variant]} ${paddingStyles[padding]} ${hoverStyles} ${className}`}
+      {...(style ? { style } : {})}
       {...props}
     >
       {children}

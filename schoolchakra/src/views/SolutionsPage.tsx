@@ -52,8 +52,7 @@ export function SolutionsPage() {
           <>
             One school. Different responsibilities.{' '}
             <span
-              className="font-normal italic"
-              style={{ fontFamily: 'var(--font-serif)' }}
+              className="font-serif font-normal italic"
             >
               One connected system.
             </span>
@@ -70,7 +69,7 @@ export function SolutionsPage() {
                   href={`#${role.id}`}
                   className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-slate-200 bg-white hover:border-slate-300 text-xs sm:text-sm font-semibold text-slate-700 hover:text-slate-900 shadow-2xs transition-colors"
                 >
-                  <Icon className="w-3.5 h-3.5" style={{ color: 'var(--brand-hex, #2563EB)' }} />
+                  <Icon className="w-3.5 h-3.5 text-brand" />
                   <span>{role.roleName}</span>
                 </a>
               );
@@ -108,8 +107,7 @@ export function SolutionsPage() {
                     {role.capabilities.map((cap) => (
                       <li key={cap} className="flex items-start gap-2.5 text-xs sm:text-sm text-slate-700">
                         <CheckCircle2
-                          className="w-4 h-4 shrink-0 mt-0.5"
-                          style={{ color: 'var(--brand-hex, #2563EB)' }}
+                          className="w-4 h-4 shrink-0 mt-0.5 text-brand"
                         />
                         <span>{cap}</span>
                       </li>
@@ -141,8 +139,7 @@ export function SolutionsPage() {
               <Card key={step.time} className="bg-white flex flex-col justify-between">
                 <div>
                   <span
-                    className="text-[11px] font-mono font-bold uppercase tracking-wider"
-                    style={{ color: 'var(--brand-hex, #2563EB)' }}
+                    className="text-[11px] font-mono font-bold uppercase tracking-wider text-brand"
                   >
                     {step.time}
                   </span>

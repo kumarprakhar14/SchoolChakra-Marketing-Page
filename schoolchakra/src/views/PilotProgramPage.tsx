@@ -40,8 +40,7 @@ export function PilotProgramPage() {
           <>
             Be Part of SchoolChakra&rsquo;s{' '}
             <span
-              className="font-normal italic"
-              style={{ fontFamily: 'var(--font-serif)' }}
+              className="font-serif font-normal italic"
             >
               Journey
             </span>
@@ -74,8 +73,7 @@ export function PilotProgramPage() {
             <Card key={fact.label} className="bg-white p-5 text-left">
               <div className="flex items-center gap-2 mb-1.5">
                 <CheckCircle2
-                  className="w-4 h-4 shrink-0"
-                  style={{ color: 'var(--brand-hex, #2563EB)' }}
+                  className="w-4 h-4 shrink-0 text-brand"
                 />
                 <strong className="text-sm font-bold text-slate-900">{fact.label}</strong>
               </div>
@@ -114,8 +112,7 @@ export function PilotProgramPage() {
                   {PILOT_PARTICIPANT_ACTIVITIES.map((activity) => (
                     <li key={activity} className="flex items-start gap-2.5 text-xs sm:text-sm text-slate-700">
                       <CheckCircle2
-                        className="w-4 h-4 shrink-0 mt-0.5"
-                        style={{ color: 'var(--brand-hex, #2563EB)' }}
+                        className="w-4 h-4 shrink-0 mt-0.5 text-brand"
                       />
                       <span>{activity}</span>
                     </li>
@@ -141,8 +138,7 @@ export function PilotProgramPage() {
               <Card key={reason.number} className="bg-slate-50/70 p-6 flex flex-col justify-between">
                 <div>
                   <span
-                    className="text-xs font-mono font-bold tracking-wider"
-                    style={{ color: 'var(--brand-hex, #2563EB)' }}
+                    className="text-xs font-mono font-bold tracking-wider text-brand"
                   >
                     {reason.number}
                   </span>
@@ -215,8 +211,7 @@ export function PilotProgramPage() {
                 <div>
                   <div className="flex items-center justify-between gap-2 mb-3">
                     <span
-                      className="w-7 h-7 rounded-full text-white font-mono text-xs font-bold flex items-center justify-center"
-                      style={{ backgroundColor: 'var(--brand-hex, #2563EB)' }}
+                      className="w-7 h-7 rounded-full text-white font-mono text-xs font-bold flex items-center justify-center bg-brand"
                     >
                       {item.step}
                     </span>
@@ -238,8 +233,7 @@ export function PilotProgramPage() {
         <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-12">
           <Card
             variant="elevated"
-            className="p-6 sm:p-10 bg-white ring-2"
-            style={{ borderColor: 'var(--brand-hex, #2563EB)' }}
+            className="p-6 sm:p-10 bg-white ring-2 border-brand"
           >
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
               <div className="lg:col-span-6 space-y-4">
@@ -292,8 +286,7 @@ export function PilotProgramPage() {
                   {OPT_OUT_POINTS.map((point) => (
                     <li key={point} className="flex items-start gap-2.5 text-xs sm:text-sm text-slate-700">
                       <CheckCircle2
-                        className="w-4 h-4 shrink-0 mt-0.5"
-                        style={{ color: 'var(--brand-hex, #2563EB)' }}
+                        className="w-4 h-4 shrink-0 mt-0.5 text-brand"
                       />
                       <span>{point}</span>
                     </li>
@@ -334,8 +327,7 @@ export function PilotProgramPage() {
               {ELIGIBLE_SCHOOL_NEEDS.map((need) => (
                 <Card key={need} padding="sm" className="bg-white flex items-start gap-2.5 p-4">
                   <CheckCircle2
-                    className="w-4 h-4 shrink-0 mt-0.5"
-                    style={{ color: 'var(--brand-hex, #2563EB)' }}
+                    className="w-4 h-4 shrink-0 mt-0.5 text-brand"
                   />
                   <span className="text-xs sm:text-sm font-medium text-slate-700 leading-snug">
                     {need}
@@ -373,11 +365,7 @@ export function PilotProgramPage() {
         <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-12">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
             <div
-              className="lg:col-span-5 rounded-3xl p-7 sm:p-9 text-white shadow-xl transition-all duration-700"
-              style={{
-                background:
-                  'radial-gradient(circle at top left, var(--brand-glow, #2563EBD9) 0%, transparent 65%), linear-gradient(140deg, #1E293B 0%, #0B0F19 100%)',
-              }}
+              className="lg:col-span-5 rounded-3xl p-7 sm:p-9 text-white shadow-xl transition-all duration-700 bg-cta-surface"
             >
               <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 backdrop-blur-xs text-[11px] font-mono uppercase tracking-wider mb-4">
                 <Sparkles className="w-3.5 h-3.5" />

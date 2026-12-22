@@ -22,8 +22,7 @@ export function PricingPage() {
           <>
             Simple plans. A clearer way to{' '}
             <span
-              className="font-normal italic"
-              style={{ fontFamily: 'var(--font-serif)' }}
+              className="font-serif font-normal italic"
             >
               manage your school.
             </span>
@@ -38,8 +37,7 @@ export function PricingPage() {
           {/* Founding Pilot Program Card */}
           <Card
             variant="elevated"
-            className="p-6 sm:p-8 lg:p-10 ring-2 bg-white"
-            style={{ borderColor: 'var(--brand-hex, #2563EB)' }}
+            className="p-6 sm:p-8 lg:p-10 ring-2 bg-white border-brand"
           >
             <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
               <div className="max-w-2xl space-y-3">
@@ -155,11 +153,7 @@ export function PricingPage() {
 
                     {/* Soft Cloud-Like Foreground Veil */}
                     <div
-                      className="absolute -inset-2 z-10 flex flex-col items-center justify-center text-center px-4 backdrop-blur-[2px]"
-                      style={{
-                        background:
-                          'radial-gradient(circle at 25% 28%, rgba(255,255,255,0.96) 0%, rgba(255,255,255,0.68) 45%, transparent 72%), radial-gradient(circle at 78% 35%, rgba(248,250,252,0.95) 0%, rgba(255,255,255,0.65) 48%, transparent 74%), radial-gradient(circle at 50% 62%, rgba(255,255,255,0.98) 0%, rgba(248,250,252,0.88) 55%, rgba(255,255,255,0.72) 100%)',
-                      }}
+                      className="absolute -inset-2 z-10 flex flex-col items-center justify-center text-center px-4 backdrop-blur-[2px] bg-pricing-frosted"
                     >
                       <div className="inline-flex flex-col items-center gap-2 px-4 py-3 rounded-2xl bg-white/90 border border-slate-200/90 shadow-[0_10px_30px_-10px_rgba(15,23,42,0.12)]">
                         <div className="w-8 h-8 rounded-full bg-slate-100 border border-slate-200/80 flex items-center justify-center text-slate-500">

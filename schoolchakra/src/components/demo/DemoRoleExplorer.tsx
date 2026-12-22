@@ -6,7 +6,6 @@ import {
   CreditCard,
   GraduationCap,
 } from 'lucide-react';
-import { useTheme } from '../../contexts';
 import { Link } from '../../router';
 import type { DemoTabId } from '../demo-canvas';
 import {
@@ -57,7 +56,6 @@ const EXPLORE_ROLES: Array<{
 ];
 
 export function DemoRoleExplorer() {
-  const { theme } = useTheme();
   const { setCanvasTab, selectedRolePreview, setSelectedRolePreview } = useDemoWorkspace();
 
   const handleRoleCardClick = (role: (typeof EXPLORE_ROLES)[number]) => {
@@ -82,15 +80,13 @@ export function DemoRoleExplorer() {
             <Card
               key={role.id}
               className={`bg-white flex flex-col justify-between transition-all ${
-                isSelected ? 'ring-2' : ''
+                isSelected ? 'ring-2 border-brand' : ''
               }`}
-              style={isSelected ? { borderColor: theme.hex } : undefined}
             >
               <div>
                 <div className="flex items-center justify-between gap-2 mb-3">
                   <div
-                    className="w-8 h-8 rounded-xl flex items-center justify-center"
-                    style={{ backgroundColor: theme.lightBg, color: theme.hex }}
+                    className="w-8 h-8 rounded-xl bg-brand-light text-brand flex items-center justify-center"
                   >
                     <Icon className="w-4 h-4" />
                   </div>
@@ -108,8 +104,7 @@ export function DemoRoleExplorer() {
                 <button
                   type="button"
                   onClick={() => handleRoleCardClick(role)}
-                  className="text-xs font-semibold hover:underline cursor-pointer"
-                  style={{ color: theme.hex }}
+                  className="text-xs font-semibold text-brand hover:underline cursor-pointer"
                 >
                   {role.canvasTab ? 'Open in Demo Canvas ↑' : 'View Workspace Preview ↓'}
                 </button>
@@ -147,14 +142,9 @@ export function DemoRoleExplorer() {
                 onClick={() => setSelectedRolePreview(r.id)}
                 className={`px-3 py-1.5 rounded-lg text-xs font-semibold border cursor-pointer transition-colors ${
                   selectedRolePreview === r.id
-                    ? 'text-white border-transparent'
+                    ? 'bg-brand text-white border-transparent'
                     : 'bg-slate-50 text-slate-600 border-slate-200 hover:bg-slate-100'
                 }`}
-                style={
-                  selectedRolePreview === r.id
-                    ? { backgroundColor: theme.hex }
-                    : undefined
-                }
               >
                 {r.name}
               </button>

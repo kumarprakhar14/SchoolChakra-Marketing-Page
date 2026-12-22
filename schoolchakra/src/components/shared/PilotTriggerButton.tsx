@@ -13,7 +13,7 @@ interface PilotTriggerButtonProps
 export function PilotTriggerButton({
   children,
   useBrandBg = false,
-  style,
+  className = '',
   ...props
 }: PilotTriggerButtonProps) {
   const { openPilotModal } = useUI();
@@ -22,11 +22,7 @@ export function PilotTriggerButton({
     <Button
       type="button"
       onClick={openPilotModal}
-      style={
-        useBrandBg
-          ? { backgroundColor: 'var(--brand-hex, #2563EB)', ...style }
-          : style
-      }
+      className={`${useBrandBg ? 'bg-brand' : ''} ${className}`.trim()}
       {...props}
     >
       {children}
@@ -41,8 +37,7 @@ export function PilotFooterTrigger() {
     <button
       type="button"
       onClick={openPilotModal}
-      className="text-xs font-semibold hover:underline cursor-pointer"
-      style={{ color: 'var(--brand-hex, #2563EB)' }}
+      className="text-xs font-semibold text-brand hover:underline cursor-pointer"
     >
       Apply for the Founding Pilot →
     </button>

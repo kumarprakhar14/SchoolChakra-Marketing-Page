@@ -1,4 +1,4 @@
-import type { CSSProperties, HTMLAttributes, ReactNode } from 'react';
+import type { HTMLAttributes, ReactNode } from 'react';
 
 interface BadgeProps extends HTMLAttributes<HTMLSpanElement> {
   variant?: 'default' | 'success' | 'warning' | 'danger' | 'info' | 'theme' | 'outline';
@@ -34,36 +34,17 @@ export function Badge({
     warning: 'bg-amber-50 text-amber-700 border border-amber-200',
     danger: 'bg-rose-50 text-rose-700 border border-rose-200',
     info: 'bg-blue-50 text-blue-700 border border-blue-200',
-    theme: `bg-white text-slate-900 border-slate-300 shadow-2xs`,
+    theme: 'bg-brand-light border border-brand-border text-brand shadow-2xs',
     outline: 'bg-transparent border-slate-300 text-slate-700 hover:bg-slate-50',
   };
 
-  const sizeClass = sizeStyles[size];
-  const variantClass = variantStyles[variant];
-
-  let backgroundStyle: CSSProperties = {};
-  let borderStyle: CSSProperties = {};
-
-  if (variant === 'theme') {
-    backgroundStyle = { backgroundColor: 'var(--brand-light, #EFF6FF)' };
-    borderStyle = {
-      borderColor: 'var(--brand-border, #BFDBFE)',
-      color: 'var(--brand-hex, #2563EB)',
-    };
-  }
-
   return (
     <span
-      className={`${baseStyles} ${sizeClass} ${variantClass} ${className}`}
-      style={{ ...backgroundStyle, ...borderStyle, ...style }}
+      className={`${baseStyles} ${sizeStyles[size]} ${variantStyles[variant]} ${className}`}
+      {...(style ? { style } : {})}
       {...props}
     >
-      {dot && (
-        <span
-          className="w-1.5 h-1.5 rounded-full"
-          style={{ backgroundColor: 'var(--brand-hex, #2563EB)' }}
-        />
-      )}
+      {dot && <span className="w-1.5 h-1.5 rounded-full bg-brand" />}
       {leftIcon && <span className="flex-shrink-0">{leftIcon}</span>}
       {children}
     </span>

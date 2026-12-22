@@ -1,4 +1,4 @@
-import type { ButtonHTMLAttributes, CSSProperties, ReactNode } from 'react';
+import type { ButtonHTMLAttributes, ReactNode } from 'react';
 
 interface PillProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   active?: boolean;
@@ -32,44 +32,32 @@ export function Pill({
     lg: 'px-5 py-2.5 text-base',
   };
 
-  const colorMap = {
-    theme: {
-      hex: 'var(--brand-hex, #2563EB)',
-      light: 'var(--brand-light, #EFF6FF)',
-      border: 'var(--brand-border, #BFDBFE)',
-      ring: 'var(--brand-ring, #2563EB45)',
-    },
-    slate: { hex: '#64748B', light: '#F1F5F9', border: '#E2E8F0', ring: '#64748B45' },
-    emerald: { hex: '#059669', light: '#ECFDF5', border: '#A7F3D0', ring: '#05966945' },
-    blue: { hex: '#2563EB', light: '#EFF6FF', border: '#BFDBFE', ring: '#2563EB45' },
-    amber: { hex: '#D97706', light: '#FFF8E1', border: '#FDE68A', ring: '#D9770645' },
-    rose: { hex: '#E11D48', light: '#FFF1F2', border: '#FECDD3', ring: '#E11D4845' },
-    violet: { hex: '#7C3AED', light: '#F5F3FF', border: '#DDD6FE', ring: '#7C3AED45' },
+  const activeStyles = {
+    theme: 'bg-brand text-white border-transparent shadow-brand-ring',
+    slate: 'bg-slate-500 text-white border-transparent btn-ring-slate',
+    emerald: 'bg-emerald-600 text-white border-transparent btn-ring-success',
+    blue: 'bg-blue-600 text-white border-transparent btn-ring-blue',
+    amber: 'bg-amber-600 text-white border-transparent btn-ring-amber',
+    rose: 'bg-rose-600 text-white border-transparent btn-ring-danger',
+    violet: 'bg-violet-600 text-white border-transparent btn-ring-violet',
   };
 
-  const selectedColor = colorMap[color];
-  const sizeClass = sizeStyles[size];
+  const inactiveStyles = {
+    theme: 'bg-brand-light border-brand-border text-brand',
+    slate: 'bg-slate-100 border-slate-200 text-slate-600',
+    emerald: 'bg-emerald-50 border-emerald-200 text-emerald-600',
+    blue: 'bg-blue-50 border-blue-200 text-blue-600',
+    amber: 'bg-amber-50 border-amber-200 text-amber-600',
+    rose: 'bg-rose-50 border-rose-200 text-rose-600',
+    violet: 'bg-violet-50 border-violet-200 text-violet-600',
+  };
 
-  let backgroundStyle: CSSProperties = {};
-  let borderStyle: CSSProperties = {};
-  let colorStyle: CSSProperties = {};
-  let ringStyle: CSSProperties = {};
-
-  if (active) {
-    backgroundStyle = { backgroundColor: selectedColor.hex };
-    colorStyle = { color: '#ffffff' };
-    borderStyle = { borderColor: 'transparent' };
-    ringStyle = { boxShadow: `0 0 0 2px ${selectedColor.ring}` };
-  } else {
-    backgroundStyle = { backgroundColor: selectedColor.light };
-    borderStyle = { borderColor: selectedColor.border };
-    colorStyle = { color: selectedColor.hex };
-  }
+  const stateClass = active ? activeStyles[color] : inactiveStyles[color];
 
   return (
     <button
-      className={`${baseStyles} ${sizeClass} ${className}`}
-      style={{ ...backgroundStyle, ...borderStyle, ...colorStyle, ...ringStyle, ...style }}
+      className={`${baseStyles} ${sizeStyles[size]} ${stateClass} ${className}`}
+      {...(style ? { style } : {})}
       onClick={onClick}
       {...props}
     >
@@ -95,16 +83,7 @@ export function SegmentedControl({
   className = '',
   color = 'theme',
 }: SegmentedControlProps) {
-  const colorMap = {
-    theme: {
-      hex: 'var(--brand-hex, #2563EB)',
-      light: 'var(--brand-light, #EFF6FF)',
-      border: 'var(--brand-border, #BFDBFE)',
-    },
-    slate: { hex: '#64748B', light: '#F1F5F9', border: '#E2E8F0' },
-  };
-
-  const selectedColor = colorMap[color];
+  const activeBgClass = color === 'slate' ? 'bg-slate-500' : 'bg-brand';
 
   return (
     <div
@@ -118,10 +97,9 @@ export function SegmentedControl({
           onClick={() => onChange(option.value)}
           className={`flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-semibold transition-all cursor-pointer ${
             value === option.value
-              ? 'text-white shadow-sm'
+              ? `${activeBgClass} text-white shadow-sm`
               : 'text-slate-600 hover:text-slate-900 hover:bg-white/60'
           }`}
-          style={value === option.value ? { backgroundColor: selectedColor.hex } : {}}
           role="radio"
           aria-checked={value === option.value}
         >

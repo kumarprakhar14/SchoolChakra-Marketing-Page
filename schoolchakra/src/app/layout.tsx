@@ -142,11 +142,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <AppProviders>
           <div className="min-h-screen bg-white text-slate-900 antialiased relative overflow-x-clip flex flex-col">
             <div
-              className="pointer-events-none absolute top-0 inset-x-0 h-[720px] transition-colors duration-700"
-              style={{
-                background:
-                  'radial-gradient(65% 55% at 50% 0%, var(--brand-light, #EFF6FF) 0%, rgba(255, 255, 255, 0) 100%)',
-              }}
+              className="pointer-events-none absolute top-0 inset-x-0 h-[720px] bg-page-top-glow transition-colors duration-700"
             />
 
             <Navbar />

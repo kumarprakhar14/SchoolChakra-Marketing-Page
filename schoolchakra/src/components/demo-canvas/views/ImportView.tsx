@@ -14,7 +14,7 @@ interface ImportViewProps {
   theme: DemoTheme;
 }
 
-export const ImportView: React.FC<ImportViewProps> = ({ theme }) => {
+export const ImportView: React.FC<ImportViewProps> = () => {
   const [activeTab, setActiveTab] = useState<'students' | 'teachers' | 'fees'>('students');
   const [isDragging, setIsDragging] = useState(false);
   const [uploadedFile, setUploadedFile] = useState<string | null>(null);
@@ -36,12 +36,7 @@ export const ImportView: React.FC<ImportViewProps> = ({ theme }) => {
       {/* Header */}
       <div className="flex items-center min-w-0">
         <div
-          className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl flex items-center justify-center mr-3 shadow-2xs border transition-colors shrink-0"
-          style={{
-            backgroundColor: theme.bg,
-            color: theme.primary,
-            borderColor: theme.border,
-          }}
+          className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl flex items-center justify-center mr-3 shadow-2xs border transition-colors shrink-0 demo-bg-soft demo-text-primary demo-border-soft"
         >
           <FileSpreadsheet className="w-4 h-4 sm:w-5 sm:h-5" />
         </div>
@@ -69,10 +64,9 @@ export const ImportView: React.FC<ImportViewProps> = ({ theme }) => {
               }}
               className={`flex-1 py-1.5 sm:py-2.5 px-3 rounded-lg sm:rounded-xl text-xs sm:text-sm font-semibold transition-all cursor-pointer whitespace-nowrap text-center ${
                 isActive
-                  ? 'bg-white shadow-2xs ring-1 ring-black/5'
+                  ? 'bg-white shadow-2xs ring-1 ring-black/5 demo-text-dark'
                   : 'text-gray-500 hover:text-gray-700 hover:bg-gray-200/50'
               }`}
-              style={isActive ? { color: theme.text } : undefined}
             >
               {tab.label}
             </button>
@@ -84,10 +78,7 @@ export const ImportView: React.FC<ImportViewProps> = ({ theme }) => {
       <div className="bg-white rounded-2xl sm:rounded-3xl shadow-xs border border-gray-100 overflow-hidden relative">
         {/* Top colored accent line */}
         <div
-          className="absolute top-0 left-0 w-full h-1"
-          style={{
-            background: `linear-gradient(to right, ${theme.primary}, ${theme.text})`,
-          }}
+          className="absolute top-0 left-0 w-full h-1 demo-bg-gradient"
         />
 
         <div className="p-4 sm:p-6 lg:p-8">
@@ -102,12 +93,7 @@ export const ImportView: React.FC<ImportViewProps> = ({ theme }) => {
             </div>
             <button
               type="button"
-              className="w-full sm:w-auto flex items-center justify-center px-3 sm:px-4 py-1.5 sm:py-2 rounded-xl font-medium text-xs sm:text-sm border transition-all cursor-pointer shadow-2xs hover:shadow-xs"
-              style={{
-                backgroundColor: theme.bg,
-                color: theme.text,
-                borderColor: theme.border,
-              }}
+              className="w-full sm:w-auto flex items-center justify-center px-3 sm:px-4 py-1.5 sm:py-2 rounded-xl font-medium text-xs sm:text-sm border transition-all cursor-pointer shadow-2xs hover:shadow-xs demo-bg-soft demo-text-dark demo-border-soft"
             >
               <Download className="w-3.5 h-3.5 sm:w-4 sm:h-4 mr-1.5" />
               <span>Download Template</span>
@@ -164,12 +150,11 @@ export const ImportView: React.FC<ImportViewProps> = ({ theme }) => {
             <button
               type="button"
               disabled={!uploadedFile}
-              className={`w-full sm:w-auto flex items-center justify-center px-4 sm:px-5 py-2 sm:py-2.5 text-white rounded-xl shadow-xs font-medium text-xs sm:text-sm transition-all ${
+              className={`w-full sm:w-auto flex items-center justify-center px-4 sm:px-5 py-2 sm:py-2.5 text-white rounded-xl shadow-xs font-medium text-xs sm:text-sm transition-all demo-bg-primary ${
                 uploadedFile
                   ? 'cursor-pointer hover:shadow-md'
                   : 'opacity-50 cursor-not-allowed'
               }`}
-              style={{ backgroundColor: theme.primary }}
             >
               <UploadCloud className="w-4 h-4 mr-2" />
               Start Import
