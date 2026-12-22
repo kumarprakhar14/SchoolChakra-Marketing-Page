@@ -10,7 +10,7 @@ This guide documents all shared UI elements that appear across multiple non-Supe
 ## 1. Login Screen (`/login`) & Session Entry
 
 ### Visible UI Elements
-- **Brand Header:** Displays `/App_logo_light.png`, `"Welcome to"` heading with `/Logo_primary-removebg.png` logo, and subtitle `"Please sign in to your account"`.
+- **Brand Header:** Displays `/App_logo_light.webp`, `"Welcome to"` heading with `/Logo_primary-removebg.png` logo, and subtitle `"Please sign in to your account"`.
 - **Active Development Notice Banner (Dismissible):** Blue info box (`showGratitude`, open by default) thanking users and advising them to report bugs using `"Report an Issue"` in the navigation sidebar. Has an `X` close button.
 - **Sign-In Card:**
   - **ERP ID** (`input[type="text"]`, required, placeholder `e.g. STU001`).
