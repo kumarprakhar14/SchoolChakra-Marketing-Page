@@ -110,10 +110,14 @@ export const THEMES: DemoTheme[] = [
 ];
 
 export const TABS: DemoTab[] = [
-  { id: 'dashboard', label: 'Operational Overview', icon: 'chart' },
+  { id: 'dashboard', label: 'Dashboard', icon: 'chart' },
   { id: 'users', label: 'Users', icon: 'users' },
-  { id: 'import', label: 'Data Import', icon: 'upload' },
   { id: 'fees', label: 'Fee & UPI Ledger', icon: 'dollar' },
+  { id: 'import', label: 'Data Import', icon: 'upload' },
+  { id: 'academic-calendar', label: 'Academic Calendar', icon: 'calendar', disabled: true },
+  { id: 'academics', label: 'Academics', icon: 'book', disabled: true },
+  { id: 'timetable', label: 'Time Table', icon: 'timetable', disabled: true },
+  { id: 'reports', label: 'Reports', icon: 'reports', disabled: true },
 ];
 
 export const INITIAL_CHECKLIST: DemoChecklistItem[] = [

@@ -29,10 +29,13 @@ export interface DemoTheme {
   btnGrad: string;
 }
 
+export type DemoDisabledTabId = 'academic-calendar' | 'academics' | 'timetable' | 'reports';
+
 export interface DemoTab {
-  id: DemoTabId;
+  id: DemoTabId | DemoDisabledTabId;
   label: string;
-  icon: 'chart' | 'users' | 'upload' | 'dollar';
+  icon: 'chart' | 'users' | 'upload' | 'dollar' | 'calendar' | 'book' | 'timetable' | 'reports';
+  disabled?: boolean;
 }
 
 export type UserRole = 'ADMIN' | 'TEACHER' | 'STUDENT' | 'ACCOUNTS';

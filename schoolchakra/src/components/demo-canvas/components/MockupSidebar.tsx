@@ -3,7 +3,11 @@ import {
   LayoutDashboard,
   Users,
   Upload,
+  Calendar,
+  BookOpen,
+  CalendarDays,
   IndianRupee,
+  TrendingUp,
   X,
 } from 'lucide-react';
 import type { DemoSchool, DemoTheme, DemoTab, DemoTabId } from '../types';
@@ -26,7 +30,7 @@ export const MockupSidebar: React.FC<MockupSidebarProps> = ({
   isOpenMobile = false,
   onCloseMobile,
 }) => {
-  const getTabIcon = (iconName: string) => {
+  const getTabIcon = (iconName: DemoTab['icon']) => {
     switch (iconName) {
       case 'chart':
         return <LayoutDashboard className="w-5 h-5" />;
@@ -34,15 +38,24 @@ export const MockupSidebar: React.FC<MockupSidebarProps> = ({
         return <Users className="w-5 h-5" />;
       case 'upload':
         return <Upload className="w-5 h-5" />;
+      case 'calendar':
+        return <Calendar className="w-5 h-5" />;
+      case 'book':
+        return <BookOpen className="w-5 h-5" />;
+      case 'timetable':
+        return <CalendarDays className="w-5 h-5" />;
       case 'dollar':
         return <IndianRupee className="w-5 h-5" />;
+      case 'reports':
+        return <TrendingUp className="w-5 h-5" />;
       default:
         return <LayoutDashboard className="w-5 h-5" />;
     }
   };
 
-  const handleTabClick = (tabId: DemoTabId) => {
-    onSelectTab(tabId);
+  const handleTabClick = (tab: DemoTab) => {
+    if (tab.disabled) return;
+    onSelectTab(tab.id as DemoTabId);
     if (onCloseMobile) {
       onCloseMobile();
     }
@@ -82,18 +95,25 @@ export const MockupSidebar: React.FC<MockupSidebarProps> = ({
       {/* Nav Items */}
       <div role="tablist" aria-label="Demo workspace modules" className="flex-1 px-3 py-4 space-y-1">
         {tabs.map((tab) => {
-          const active = activeTab === tab.id;
+          const isDisabled = Boolean(tab.disabled);
+          const active = !isDisabled && activeTab === tab.id;
           return (
             <button
               key={tab.id}
               type="button"
               role="tab"
               aria-selected={active}
-              onClick={() => handleTabClick(tab.id)}
-              className={`w-full flex items-center px-3 py-2.5 rounded-xl transition-all duration-200 group relative overflow-hidden text-left cursor-pointer ${
-                active
-                  ? 'font-medium shadow-xs demo-text-dark demo-bg-soft'
-                  : 'text-gray-500 hover:text-gray-800 hover:bg-gray-50'
+              aria-disabled={isDisabled || undefined}
+              disabled={isDisabled}
+              tabIndex={isDisabled ? -1 : undefined}
+              title={isDisabled ? 'Not available in interactive preview' : undefined}
+              onClick={() => handleTabClick(tab)}
+              className={`w-full flex items-center px-3 py-2.5 rounded-xl transition-all duration-200 group relative overflow-hidden text-left ${
+                isDisabled
+                  ? 'text-gray-400 opacity-55 cursor-not-allowed select-none'
+                  : active
+                    ? 'font-medium shadow-xs demo-text-dark demo-bg-soft cursor-pointer'
+                    : 'text-gray-500 hover:text-gray-800 hover:bg-gray-50 cursor-pointer'
               }`}
             >
               {/* Active Left Indicator Bar */}
@@ -106,7 +126,11 @@ export const MockupSidebar: React.FC<MockupSidebarProps> = ({
               {/* Icon */}
               <span
                 className={`mr-3 transition-transform duration-300 ${
-                  active ? 'scale-110 demo-text-primary' : 'group-hover:scale-110'
+                  isDisabled
+                    ? ''
+                    : active
+                      ? 'scale-110 demo-text-primary'
+                      : 'group-hover:scale-110'
                 }`}
               >
                 {getTabIcon(tab.icon)}
