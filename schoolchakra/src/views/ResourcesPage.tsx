@@ -14,8 +14,7 @@ export function ResourcesPage() {
           <>
             Practical insights for better{' '}
             <span
-              className="font-normal italic"
-              style={{ fontFamily: 'var(--font-serif)' }}
+              className="font-serif font-normal italic"
             >
               school operations.
             </span>

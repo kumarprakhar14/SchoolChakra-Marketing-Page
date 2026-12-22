@@ -25,11 +25,7 @@ export function PageHero({
   return (
     <section className="relative z-10 w-full pt-10 sm:pt-12 pb-14 sm:pb-16">
       <div
-        className="pointer-events-none absolute top-0 inset-x-0 h-[520px] transition-colors duration-700"
-        style={{
-          background:
-            'radial-gradient(65% 55% at 50% 0%, var(--brand-light, #EFF6FF) 0%, rgba(255, 255, 255, 0) 100%)',
-        }}
+        className="pointer-events-none absolute top-0 inset-x-0 h-[520px] bg-page-top-glow transition-colors duration-700"
       />
 
       <div className="relative z-10 max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-12">

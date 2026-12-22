@@ -27,8 +27,7 @@ function renderInlineText(text: string): ReactNode[] {
           href={token}
           target="_blank"
           rel="noopener noreferrer"
-          className="font-medium underline underline-offset-2 hover:opacity-80 transition-opacity"
-          style={{ color: 'var(--brand-hex, #2563EB)' }}
+          className="font-medium underline underline-offset-2 hover:opacity-80 transition-opacity text-brand"
         >
           {token}
         </a>
@@ -70,8 +69,7 @@ function PolicyBlocks({ blocks }: { blocks: PolicyBlock[] }) {
             {block.items.map((item, itemIdx) => (
               <li key={itemIdx} className="flex items-start gap-3 leading-[1.7]">
                 <span
-                  className="w-1.5 h-1.5 rounded-full shrink-0 mt-2.5"
-                  style={{ backgroundColor: 'var(--brand-hex, #2563EB)' }}
+                  className="w-1.5 h-1.5 rounded-full shrink-0 mt-2.5 bg-brand"
                 />
                 <span>{renderInlineText(item)}</span>
               </li>
@@ -147,8 +145,7 @@ export function PrivacyPolicyPage() {
           <>
             SchoolChakra{' '}
             <span
-              className="font-normal italic"
-              style={{ fontFamily: 'var(--font-serif)' }}
+              className="font-serif font-normal italic"
             >
               Privacy Policy
             </span>
@@ -174,8 +171,7 @@ export function PrivacyPolicyPage() {
           <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900">
             Your information.{' '}
             <span
-              className="font-normal italic"
-              style={{ fontFamily: 'var(--font-serif)' }}
+              className="font-serif font-normal italic"
             >
               Our responsibility.
             </span>
@@ -193,8 +189,7 @@ export function PrivacyPolicyPage() {
           <div>
             <header className="pb-6 border-b border-slate-300/80">
               <p
-                className="font-mono text-[11px] font-semibold uppercase tracking-[0.14em]"
-                style={{ color: 'var(--brand-hex, #2563EB)' }}
+                className="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-brand"
               >
                 PART 1 • SHORT VERSION
               </p>
@@ -214,8 +209,7 @@ export function PrivacyPolicyPage() {
                 >
                   <div className="flex items-baseline gap-3">
                     <span
-                      className="font-mono text-xs font-semibold tabular-nums shrink-0"
-                      style={{ color: 'var(--brand-hex, #2563EB)' }}
+                      className="font-mono text-xs font-semibold tabular-nums shrink-0 text-brand"
                     >
                       {String(idx + 1).padStart(2, '0')}
                     </span>
@@ -257,8 +251,7 @@ export function PrivacyPolicyPage() {
                       className="group flex items-baseline gap-2.5 py-2 border-b border-slate-200/60 text-[13px] text-slate-700 hover:text-slate-950 transition-colors"
                     >
                       <span
-                        className="font-mono text-[11px] font-semibold tabular-nums shrink-0"
-                        style={{ color: 'var(--brand-hex, #2563EB)' }}
+                        className="font-mono text-[11px] font-semibold tabular-nums shrink-0 text-brand"
                       >
                         {section.number.padStart(2, '0')}
                       </span>
@@ -287,8 +280,7 @@ export function PrivacyPolicyPage() {
                 <div className="flex items-start justify-between gap-4 mb-5">
                   <div>
                     <span
-                      className="block font-mono text-[11px] font-bold uppercase tracking-wider mb-1"
-                      style={{ color: 'var(--brand-hex, #2563EB)' }}
+                      className="block font-mono text-[11px] font-bold uppercase tracking-wider mb-1 text-brand"
                     >
                       Section {section.number.padStart(2, '0')}
                     </span>
@@ -322,8 +314,7 @@ export function PrivacyPolicyPage() {
                         >
                           <h3 className="text-base sm:text-[17px] font-bold text-slate-900 mb-3 flex items-baseline gap-2">
                             <span
-                              className="font-mono text-xs sm:text-sm font-bold shrink-0"
-                              style={{ color: 'var(--brand-hex, #2563EB)' }}
+                              className="font-mono text-xs sm:text-sm font-bold shrink-0 text-brand"
                             >
                               {sub.number}
                             </span>

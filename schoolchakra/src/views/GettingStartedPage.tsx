@@ -36,8 +36,7 @@ export function GettingStartedPage() {
           <>
             Getting started shouldn&rsquo;t be{' '}
             <span
-              className="font-normal italic"
-              style={{ fontFamily: 'var(--font-serif)' }}
+              className="font-serif font-normal italic"
             >
               another project.
             </span>
@@ -76,8 +75,7 @@ export function GettingStartedPage() {
                 <div>
                   <div className="flex items-center justify-between gap-2 mb-3">
                     <span
-                      className="w-8 h-8 rounded-full text-white font-mono text-xs font-bold flex items-center justify-center"
-                      style={{ backgroundColor: 'var(--brand-hex, #2563EB)' }}
+                      className="w-8 h-8 rounded-full text-white font-mono text-xs font-bold flex items-center justify-center bg-brand"
                     >
                       {item.step}
                     </span>
@@ -126,8 +124,7 @@ export function GettingStartedPage() {
                     className="p-3.5 rounded-xl bg-white border border-slate-200/80 flex items-start gap-2.5"
                   >
                     <CheckCircle2
-                      className="w-4 h-4 shrink-0 mt-0.5"
-                      style={{ color: 'var(--brand-hex, #2563EB)' }}
+                      className="w-4 h-4 shrink-0 mt-0.5 text-brand"
                     />
                     <div>
                       <div className="text-xs sm:text-sm font-bold text-slate-900">{entry.item}</div>

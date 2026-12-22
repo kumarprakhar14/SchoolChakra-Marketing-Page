@@ -30,11 +30,7 @@ export function CTASection({
     <section className={`relative z-10 w-full ${bgClass} py-16 sm:py-20`}>
       <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-12">
         <div
-          className="rounded-3xl p-6 sm:p-10 lg:p-12 text-white shadow-2xl relative overflow-hidden transition-all duration-700"
-          style={{
-            background:
-              'radial-gradient(circle at top left, var(--brand-glow, #2563EBD9) 0%, transparent 65%), linear-gradient(140deg, #1E293B 0%, #0B0F19 100%)',
-          }}
+          className="rounded-3xl p-6 sm:p-10 lg:p-12 text-white shadow-2xl relative overflow-hidden transition-all duration-700 bg-cta-surface"
         >
           <div className="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
             <div className="max-w-2xl space-y-3">
@@ -63,11 +59,7 @@ export function CTASection({
               ) : (
                 <Link
                   to={primaryAction.to}
-                  className="inline-flex items-center justify-center gap-2 font-semibold rounded-full px-6 py-3 text-base text-white shadow-sm hover:opacity-95 transition-all"
-                  style={{
-                    backgroundColor: 'var(--brand-hex, #2563EB)',
-                    boxShadow: '0 0 0 2px var(--brand-ring, #2563EB45)',
-                  }}
+                  className="inline-flex items-center justify-center gap-2 font-semibold rounded-full px-6 py-3 text-base text-white bg-brand shadow-brand-ring hover:opacity-95 transition-all"
                 >
                   <span>{primaryLabel}</span>
                   <ArrowRight className="w-4 h-4" />

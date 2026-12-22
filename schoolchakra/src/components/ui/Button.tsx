@@ -1,4 +1,4 @@
-import type { ButtonHTMLAttributes, CSSProperties, ReactNode } from 'react';
+import type { ButtonHTMLAttributes, ReactNode } from 'react';
 
 interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   variant?: 'primary' | 'secondary' | 'outline' | 'ghost' | 'danger' | 'success';
@@ -32,12 +32,12 @@ export function Button({
   `;
 
   const variantStyles = {
-    primary: `text-white shadow-sm hover:opacity-95`,
-    secondary: `text-white shadow-sm hover:opacity-95`,
-    outline: `border transition-all`,
-    ghost: `text-slate-600 hover:text-slate-900 hover:bg-white/60`,
-    danger: `bg-rose-600 text-white hover:bg-rose-700`,
-    success: `bg-emerald-600 text-white hover:bg-emerald-700`,
+    primary: 'bg-brand text-white shadow-sm hover:opacity-95 shadow-brand-ring',
+    secondary: 'bg-brand text-white shadow-sm hover:opacity-95 shadow-brand-ring',
+    outline: 'bg-brand-light border border-brand-border text-brand shadow-brand-ring transition-all',
+    ghost: 'bg-brand-light border-brand-border text-brand hover:opacity-90',
+    danger: 'bg-rose-600 text-white hover:bg-rose-700 btn-ring-danger',
+    success: 'bg-emerald-600 text-white hover:bg-emerald-700 btn-ring-success',
   };
 
   const sizeStyles = {
@@ -47,42 +47,12 @@ export function Button({
     xl: 'px-8 py-4 text-lg',
   };
 
-  const variantClass = variantStyles[variant];
-  const sizeClass = sizeStyles[size];
   const widthClass = fullWidth ? 'w-full' : '';
-
-  let backgroundStyle: CSSProperties = {};
-  let borderStyle: CSSProperties = {};
-  let ringStyle: CSSProperties = {};
-
-  if (variant === 'primary' || variant === 'secondary') {
-    backgroundStyle = { backgroundColor: 'var(--brand-hex, #2563EB)' };
-    ringStyle = { boxShadow: '0 0 0 2px var(--brand-ring, #2563EB45)' };
-  } else if (variant === 'outline') {
-    backgroundStyle = { backgroundColor: 'var(--brand-light, #EFF6FF)' };
-    borderStyle = {
-      borderColor: 'var(--brand-border, #BFDBFE)',
-      color: 'var(--brand-hex, #2563EB)',
-    };
-    ringStyle = { boxShadow: '0 0 0 2px var(--brand-ring, #2563EB45)' };
-  } else if (variant === 'ghost') {
-    backgroundStyle = { backgroundColor: 'var(--brand-light, #EFF6FF)' };
-    borderStyle = {
-      borderColor: 'var(--brand-border, #BFDBFE)',
-      color: 'var(--brand-hex, #2563EB)',
-    };
-  } else if (variant === 'danger') {
-    backgroundStyle = { backgroundColor: '#E11D48' };
-    ringStyle = { boxShadow: '0 0 0 2px #E11D4845' };
-  } else if (variant === 'success') {
-    backgroundStyle = { backgroundColor: '#059669' };
-    ringStyle = { boxShadow: '0 0 0 2px #05966945' };
-  }
 
   return (
     <button
-      className={`${baseStyles} ${variantClass} ${sizeClass} ${widthClass} ${className}`}
-      style={{ ...backgroundStyle, ...borderStyle, ...ringStyle, ...style }}
+      className={`${baseStyles} ${variantStyles[variant]} ${sizeStyles[size]} ${widthClass} ${className}`}
+      {...(style ? { style } : {})}
       disabled={disabled || loading}
       {...props}
     >

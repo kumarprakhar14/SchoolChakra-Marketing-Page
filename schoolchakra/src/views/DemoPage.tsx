@@ -21,8 +21,7 @@ export function DemoPage() {
           <>
             See how your school could work with{' '}
             <span
-              className="font-normal italic"
-              style={{ fontFamily: 'var(--font-serif)' }}
+              className="font-serif font-normal italic"
             >
               SchoolChakra.
             </span>

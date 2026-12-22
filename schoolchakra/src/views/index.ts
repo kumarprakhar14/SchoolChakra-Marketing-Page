@@ -9,6 +9,7 @@ export { PilotProgramPage } from './PilotProgramPage';
 export { ContactPage } from './ContactPage';
 export { AboutPage } from './AboutPage';
 export { ResourcesPage } from './ResourcesPage';
+export { ResourceArticlePage } from './ResourceArticlePage';
 export { ChangelogPage } from './ChangelogPage';
 export { HelpPage } from './HelpPage';
 export { HelpCategoryPage } from './HelpCategoryPage';

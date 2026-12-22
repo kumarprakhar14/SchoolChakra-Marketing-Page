@@ -70,7 +70,7 @@ export const DemoCanvas: React.FC<DemoCanvasProps> = ({
 
   return (
     <div
-      className={`relative w-full rounded-2xl sm:rounded-3xl border border-gray-200/90 bg-white shadow-[0_25px_60px_-15px_rgba(15,23,42,0.12)] overflow-hidden flex flex-col min-h-[580px] sm:min-h-[640px] text-slate-800 ${className}`}
+      className={`demo-theme-${currentTheme.id} relative w-full rounded-2xl sm:rounded-3xl border border-gray-200/90 bg-white shadow-[0_25px_60px_-15px_rgba(15,23,42,0.12)] overflow-hidden flex flex-col min-h-[580px] sm:min-h-[640px] text-slate-800 ${className}`}
     >
       {/* ═══ TOP BAR (Responsive Desktop & Mobile Menubar) ═══ */}
       <MockupTopBar

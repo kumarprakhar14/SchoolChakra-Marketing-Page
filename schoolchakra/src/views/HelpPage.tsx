@@ -74,8 +74,7 @@ export function HelpPage() {
           <>
             How can we{' '}
             <span
-              className="font-normal italic"
-              style={{ fontFamily: 'var(--font-serif)' }}
+              className="font-serif font-normal italic"
             >
               help you?
             </span>
@@ -113,12 +112,7 @@ export function HelpPage() {
                   <div>
                     <div className="flex items-center justify-between gap-2 mb-4">
                       <div
-                        className="w-10 h-10 rounded-xl flex items-center justify-center border"
-                        style={{
-                          backgroundColor: 'var(--brand-light, #EFF6FF)',
-                          borderColor: 'var(--brand-border, #BFDBFE)',
-                          color: 'var(--brand-hex, #2563EB)',
-                        }}
+                        className="w-10 h-10 rounded-xl flex items-center justify-center border bg-brand-light border-brand-border text-brand"
                       >
                         <Icon className="w-5 h-5" />
                       </div>
@@ -150,8 +144,7 @@ export function HelpPage() {
                   <div className="mt-5 pt-3 border-t border-slate-100">
                     <Link
                       to={`/help/${slug}`}
-                      className="inline-flex items-center gap-1.5 text-xs font-bold hover:underline"
-                      style={{ color: 'var(--brand-hex, #2563EB)' }}
+                      className="inline-flex items-center gap-1.5 text-xs font-bold hover:underline text-brand"
                     >
                       <span>Open {category.shortTitle} Guide</span>
                       <ArrowRight className="w-3.5 h-3.5" />
@@ -181,8 +174,7 @@ export function HelpPage() {
                 </div>
                 <Link
                   to="/help/getting-started"
-                  className="text-xs font-semibold hover:underline shrink-0"
-                  style={{ color: 'var(--brand-hex, #2563EB)' }}
+                  className="text-xs font-semibold hover:underline shrink-0 text-brand"
                 >
                   View all
                 </Link>
@@ -197,8 +189,7 @@ export function HelpPage() {
                   >
                     <div className="flex items-start gap-3.5 min-w-0">
                       <span
-                        className="text-xs font-mono font-bold shrink-0 mt-0.5"
-                        style={{ color: 'var(--brand-hex, #2563EB)' }}
+                        className="text-xs font-mono font-bold shrink-0 mt-0.5 text-brand"
                       >
                         0{idx + 1}
                       </span>
@@ -230,8 +221,7 @@ export function HelpPage() {
                 </div>
                 <Link
                   to="/help/common-help"
-                  className="text-xs font-semibold hover:underline shrink-0"
-                  style={{ color: 'var(--brand-hex, #2563EB)' }}
+                  className="text-xs font-semibold hover:underline shrink-0 text-brand"
                 >
                   View all
                 </Link>

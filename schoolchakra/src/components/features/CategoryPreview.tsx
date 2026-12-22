@@ -13,12 +13,10 @@ import {
   TrendingUp,
   Users,
 } from 'lucide-react';
-import { useTheme } from '../../contexts';
 import type { FeatureCategory } from '../../data/features';
 import { Badge } from '../ui';
 
 export function CategoryPreview({ type }: { type: FeatureCategory['previewType'] }) {
-  const { theme } = useTheme();
   const [attMode, setAttMode] = useState<'draft' | 'locked' | 'finalized'>('locked');
   const [noticeRole, setNoticeRole] = useState<'All' | 'Teachers' | 'Students'>('Teachers');
 
@@ -33,7 +31,7 @@ export function CategoryPreview({ type }: { type: FeatureCategory['previewType']
       <div className="rounded-2xl border border-slate-200 bg-white p-4 sm:p-5 shadow-2xs">
         <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-100">
           <div className="flex items-center gap-2">
-            <Users className="w-4 h-4" style={{ color: theme.hex }} />
+            <Users className="w-4 h-4 text-brand" />
             <span className="text-xs font-bold text-slate-900">School User Directory</span>
           </div>
           <Badge variant="outline" size="xs">ERP ID Scoped</Badge>
@@ -65,7 +63,7 @@ export function CategoryPreview({ type }: { type: FeatureCategory['previewType']
       <div className="rounded-2xl border border-slate-200 bg-white p-4 sm:p-5 shadow-2xs space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-100">
           <div className="flex items-center gap-2">
-            <ClipboardCheck className="w-4 h-4" style={{ color: theme.hex }} />
+            <ClipboardCheck className="w-4 h-4 text-brand" />
             <span className="text-xs font-bold text-slate-900">Daily Register • Class 10-A</span>
           </div>
           <Badge variant="warning" size="xs">48h Auto-Finalize</Badge>
@@ -84,9 +82,8 @@ export function CategoryPreview({ type }: { type: FeatureCategory['previewType']
                 type="button"
                 onClick={() => setAttMode(item.id as 'draft' | 'locked' | 'finalized')}
                 className={`py-2 px-2.5 rounded-xl text-xs font-semibold border transition-all cursor-pointer ${
-                  active ? 'text-white border-transparent shadow-xs' : 'bg-slate-50 text-slate-600 border-slate-200 hover:bg-slate-100'
+                  active ? 'bg-brand text-white border-transparent shadow-xs' : 'bg-slate-50 text-slate-600 border-slate-200 hover:bg-slate-100'
                 }`}
-                style={active ? { backgroundColor: theme.hex } : undefined}
               >
                 {item.label}
               </button>
@@ -117,7 +114,7 @@ export function CategoryPreview({ type }: { type: FeatureCategory['previewType']
       <div className="rounded-2xl border border-slate-200 bg-white p-4 sm:p-5 shadow-2xs space-y-3.5">
         <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-100">
           <div className="flex items-center gap-2">
-            <Calendar className="w-4 h-4" style={{ color: theme.hex }} />
+            <Calendar className="w-4 h-4 text-brand" />
             <span className="text-xs font-bold text-slate-900">Timetable &amp; Academic Calendar</span>
           </div>
           <Badge variant="success" size="xs">0 Clashes</Badge>
@@ -149,7 +146,7 @@ export function CategoryPreview({ type }: { type: FeatureCategory['previewType']
       <div className="rounded-2xl border border-slate-200 bg-white p-4 sm:p-5 shadow-2xs space-y-3.5">
         <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-100">
           <div className="flex items-center gap-2">
-            <BookOpen className="w-4 h-4" style={{ color: theme.hex }} />
+            <BookOpen className="w-4 h-4 text-brand" />
             <span className="text-xs font-bold text-slate-900">Assignments &amp; Targeted Notices</span>
           </div>
           <Badge variant="outline" size="xs">Edited Indicator</Badge>
@@ -166,7 +163,7 @@ export function CategoryPreview({ type }: { type: FeatureCategory['previewType']
         <div className="p-3 rounded-xl border border-slate-200 bg-white space-y-2 text-xs">
           <div className="flex items-center justify-between gap-2">
             <span className="inline-flex items-center gap-1.5 font-bold text-slate-900">
-              <Bell className="w-3.5 h-3.5" style={{ color: theme.hex }} />
+              <Bell className="w-3.5 h-3.5 text-brand" />
               Role-Scoped Notice Visibility
             </span>
             <span className="text-[10px] font-mono text-slate-500">Edited</span>
@@ -179,10 +176,9 @@ export function CategoryPreview({ type }: { type: FeatureCategory['previewType']
                 onClick={() => setNoticeRole(r)}
                 className={`px-2.5 py-1 rounded-lg text-[11px] font-semibold border cursor-pointer transition-colors ${
                   noticeRole === r
-                    ? 'text-white border-transparent'
+                    ? 'bg-brand text-white border-transparent'
                     : 'bg-slate-50 text-slate-600 border-slate-200'
                 }`}
-                style={noticeRole === r ? { backgroundColor: theme.hex } : undefined}
               >
                 {r}
               </button>
@@ -201,7 +197,7 @@ export function CategoryPreview({ type }: { type: FeatureCategory['previewType']
       <div className="rounded-2xl border border-slate-200 bg-white p-4 sm:p-5 shadow-2xs space-y-3.5">
         <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-100">
           <div className="flex items-center gap-2">
-            <IndianRupee className="w-4 h-4" style={{ color: theme.hex }} />
+            <IndianRupee className="w-4 h-4 text-brand" />
             <span className="text-xs font-bold text-slate-900">Fee Ledger &amp; QR Receipt</span>
           </div>
           <Badge variant="success" size="xs">UTR Verified</Badge>
@@ -232,7 +228,7 @@ export function CategoryPreview({ type }: { type: FeatureCategory['previewType']
     <div className="rounded-2xl border border-slate-200 bg-white p-4 sm:p-5 shadow-2xs space-y-3.5">
       <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-100">
         <div className="flex items-center gap-2">
-          <TrendingUp className="w-4 h-4" style={{ color: theme.hex }} />
+          <TrendingUp className="w-4 h-4 text-brand" />
           <span className="text-xs font-bold text-slate-900">Operational Summaries</span>
         </div>
         <Badge variant="theme" size="xs">Attendance &amp; Fees</Badge>

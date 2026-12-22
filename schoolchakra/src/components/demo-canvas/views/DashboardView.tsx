@@ -10,7 +10,7 @@ interface DashboardViewProps {
   theme: DemoTheme;
 }
 
-export const DashboardView: React.FC<DashboardViewProps> = ({ school, theme }) => {
+export const DashboardView: React.FC<DashboardViewProps> = ({ school }) => {
   const [dateRange, setDateRange] = useState<'Today' | 'This Week' | 'This Month'>('Today');
   const [checklist, setChecklist] = useState<DemoChecklistItem[]>(INITIAL_CHECKLIST);
   const [barsLoaded, setBarsLoaded] = useState(false);
@@ -59,16 +59,8 @@ export const DashboardView: React.FC<DashboardViewProps> = ({ school, theme }) =
                 type="button"
                 onClick={() => setDateRange(range)}
                 className={`px-2 sm:px-3 py-1.5 text-[11px] sm:text-xs font-bold rounded-md transition-all cursor-pointer text-center ${
-                  isSelected ? 'shadow-2xs' : 'text-gray-500 hover:bg-gray-50 font-medium'
+                  isSelected ? 'shadow-2xs demo-bg-soft demo-text-dark' : 'text-gray-500 hover:bg-gray-50 font-medium'
                 }`}
-                style={
-                  isSelected
-                    ? {
-                        backgroundColor: theme.bg,
-                        color: theme.text,
-                      }
-                    : undefined
-                }
               >
                 {range}
               </button>
@@ -88,8 +80,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({ school, theme }) =
             {school.students.toLocaleString('en-IN')}
           </div>
           <div
-            className="text-xs font-semibold mt-1 transition-colors truncate"
-            style={{ color: theme.primary }}
+            className="text-xs font-semibold mt-1 transition-colors truncate demo-text-primary"
           >
             100% ERP Assigned
           </div>
@@ -117,8 +108,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({ school, theme }) =
             {fmtCurrency(school.feesCollected)}
           </div>
           <div
-            className="text-xs font-semibold mt-1 transition-colors truncate"
-            style={{ color: theme.primary }}
+            className="text-xs font-semibold mt-1 transition-colors truncate demo-text-primary"
           >
             {feePercentage}% collected
           </div>
@@ -152,12 +142,10 @@ export const DashboardView: React.FC<DashboardViewProps> = ({ school, theme }) =
               </div>
               <div className="flex items-center gap-1.5 sm:gap-2">
                 <span
-                  className="flex items-center gap-1.5 text-[11px] sm:text-xs font-bold px-2.5 py-0.5 rounded-md transition-colors"
-                  style={{ backgroundColor: theme.bg, color: theme.text }}
+                  className="flex items-center gap-1.5 text-[11px] sm:text-xs font-bold px-2.5 py-0.5 rounded-md transition-colors demo-bg-soft demo-text-dark"
                 >
                   <span
-                    className="w-1.5 h-1.5 rounded-full"
-                    style={{ backgroundColor: theme.primary }}
+                    className="w-1.5 h-1.5 rounded-full demo-bg-primary"
                   />{' '}
                   ReportEngine
                 </span>
@@ -179,15 +167,9 @@ export const DashboardView: React.FC<DashboardViewProps> = ({ school, theme }) =
                     </span>
                     <div className="w-full bg-slate-100/90 rounded-lg h-20 sm:h-24 flex items-end overflow-hidden p-0.5">
                       <div
-                        className="w-full rounded-md bar-animate transition-all duration-300"
-                        style={{
-                          height: barsLoaded ? `${targetPct}%` : '0%',
-                          background: isHighlight
-                            ? theme.primary
-                            : `linear-gradient(to top, ${theme.primary}CC, ${theme.primary}77)`,
-                          boxShadow: isHighlight ? `0 2px 8px -2px ${theme.primary}80` : undefined,
-                          minHeight: '6px',
-                        }}
+                        className={`w-full rounded-md bar-animate transition-all duration-300 ${
+                          isHighlight ? 'demo-bar-highlight' : 'demo-bar-fill'
+                        } ${barsLoaded ? `demo-bar-h-${targetPct}` : 'demo-bar-h-0'}`}
                       />
                     </div>
                     <span className="text-[11px] sm:text-xs font-bold text-slate-500">{day}</span>
@@ -202,8 +184,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({ school, theme }) =
               Best-Attending & Defaulters Table Ready
             </span>
             <span
-              className="text-[11px] sm:text-xs font-bold font-mono transition-colors"
-              style={{ color: theme.text }}
+              className="text-[11px] sm:text-xs font-bold font-mono transition-colors demo-text-dark"
             >
               UPI Verified: 72%
             </span>
@@ -218,8 +199,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({ school, theme }) =
                 Setup Checklist
               </p>
               <span
-                className="text-xs font-bold px-2 py-0.5 rounded-md transition-colors"
-                style={{ backgroundColor: theme.bg, color: theme.text }}
+                className="text-xs font-bold px-2 py-0.5 rounded-md transition-colors demo-bg-soft demo-text-dark"
               >
                 {doneCount}/{checklist.length} Done
               </span>
@@ -235,27 +215,19 @@ export const DashboardView: React.FC<DashboardViewProps> = ({ school, theme }) =
                 >
                   <div
                     className={`w-4 h-4 sm:w-5 sm:h-5 rounded-md flex items-center justify-center shrink-0 mt-0.5 transition-all ${
-                      item.done ? 'shadow-2xs' : 'border border-slate-300 bg-white group-hover:border-slate-400'
-                    }`}
-                    style={
                       item.done
-                        ? {
-                            backgroundColor: theme.bg,
-                            color: theme.primary,
-                            border: `1px solid ${theme.border}`,
-                          }
-                        : undefined
-                    }
+                        ? 'shadow-2xs demo-bg-soft demo-text-primary border demo-border-soft'
+                        : 'border border-slate-300 bg-white group-hover:border-slate-400'
+                    }`}
                   >
                     {item.done && <Check className="w-3 h-3 stroke-[3]" />}
                   </div>
                   <span
                     className={`text-xs leading-snug transition-colors ${
                       item.done
-                        ? 'font-semibold line-through'
+                        ? 'font-semibold line-through demo-text-dark'
                         : 'font-medium text-slate-700 group-hover:text-slate-900'
                     }`}
-                    style={item.done ? { color: theme.text } : undefined}
                   >
                     {item.title}
                   </span>
@@ -269,8 +241,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({ school, theme }) =
               Tap any task to test state
             </span>
             <span
-              className="text-[11px] sm:text-xs font-bold font-mono transition-colors"
-              style={{ color: theme.text }}
+              className="text-[11px] sm:text-xs font-bold font-mono transition-colors demo-text-dark"
             >
               Day-1 Ready
             </span>

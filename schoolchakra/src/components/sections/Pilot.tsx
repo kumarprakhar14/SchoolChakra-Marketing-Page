@@ -12,7 +12,6 @@ import {
 } from 'lucide-react';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { useTheme } from '../../contexts';
 import { useUI } from '../../contexts';
 import { Link } from '../../router';
 import { Button } from '../ui';
@@ -59,7 +58,6 @@ const TIMELINE_STEPS = [
 ];
 
 export function Pilot() {
-  const { theme } = useTheme();
   const { openPilotModal } = useUI();
   const timelineRef = useRef<HTMLDivElement>(null);
 
@@ -167,10 +165,7 @@ export function Pilot() {
     <section id="pilot" className="relative z-10 w-full bg-white py-16 sm:py-20">
       <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-12">
         <div
-          className="rounded-3xl p-5 sm:p-10 lg:p-12 text-white shadow-2xl relative overflow-hidden transition-all duration-700"
-          style={{
-            background: `radial-gradient(circle at top left, ${theme.hex}D9 0%, transparent 65%), linear-gradient(140deg, #1E293B 0%, #0B0F19 100%)`,
-          }}
+          className="rounded-3xl p-5 sm:p-10 lg:p-12 text-white shadow-2xl relative overflow-hidden transition-all duration-700 bg-cta-surface"
         >
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center relative z-10">
             <div className="lg:col-span-7 space-y-5">
@@ -180,8 +175,7 @@ export function Pilot() {
               <h2 className="text-3xl sm:text-5xl font-extrabold tracking-tight leading-tight">
                 Bring SchoolChakra to your campus with{' '}
                 <span
-                  className="font-normal italic underline decoration-white/40"
-                  style={{ fontFamily: 'var(--font-serif)' }}
+                  className="font-serif font-normal italic underline decoration-white/40"
                 >
                   done-for-you
                 </span>{' '}
@@ -219,12 +213,9 @@ export function Pilot() {
                       {/* Vertical connector aligned centrally between consecutive nodes */}
                       {idx < TIMELINE_STEPS.length - 1 && (
                         <div
-                          className="pilot-connector absolute left-4 -translate-x-1/2 top-4 -bottom-4 w-0.5 rounded-full"
-                          style={{
-                            background: isBeforeFinal
-                              ? `linear-gradient(to bottom, ${theme.hex}55, #05966999)`
-                              : `${theme.hex}40`,
-                          }}
+                          className={`pilot-connector absolute left-4 -translate-x-1/2 top-4 -bottom-4 w-0.5 rounded-full ${
+                            isBeforeFinal ? 'pilot-connector-golive' : 'pilot-connector-brand'
+                          }`}
                         />
                       )}
 
@@ -238,9 +229,8 @@ export function Pilot() {
                         )}
                         <div
                           className={`pilot-node w-8 h-8 rounded-full text-white flex items-center justify-center shadow-xs transition-colors duration-200 ${
-                            isFinal ? 'bg-emerald-600 ring-4 ring-emerald-500/15' : ''
+                            isFinal ? 'bg-emerald-600 ring-4 ring-emerald-500/15' : 'bg-brand'
                           }`}
-                          style={isFinal ? undefined : { backgroundColor: theme.hex }}
                         >
                           <Icon className="w-4 h-4" strokeWidth={isFinal ? 2.5 : 2} />
                         </div>
@@ -285,7 +275,6 @@ export function Pilot() {
                 size="lg"
                 className="text-sm sm:text-base px-4 sm:px-6"
                 rightIcon={<ArrowRight className="w-4 h-4 shrink-0" />}
-                style={{ backgroundColor: theme.hex }}
               >
                 Apply for the Founding Pilot
               </Button>

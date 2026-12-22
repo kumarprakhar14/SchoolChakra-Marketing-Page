@@ -263,7 +263,6 @@ export function PilotModal() {
                       <ArrowRight className="w-4 h-4" />
                     )
                   }
-                  style={{ backgroundColor: theme.hex }}
                 >
                   {isSubmitting ? 'Sending…' : 'Request my free walkthrough'}
                 </Button>
@@ -317,7 +316,6 @@ export function PilotModal() {
                 fullWidth
                 size="lg"
                 className="text-sm sm:text-base px-4 sm:px-6"
-                style={{ backgroundColor: theme.hex }}
               >
                 {isCalOpening && <Loader2 className="w-4 h-4 animate-spin mr-2 shrink-0" />}
                 Pick a time for your 20-minute walkthrough

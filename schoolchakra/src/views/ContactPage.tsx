@@ -26,8 +26,7 @@ export function ContactPage() {
           <>
             Let&rsquo;s talk about{' '}
             <span
-              className="font-normal italic"
-              style={{ fontFamily: 'var(--font-serif)' }}
+              className="font-serif font-normal italic"
             >
               your school.
             </span>
@@ -72,8 +71,7 @@ export function ContactPage() {
                       href={whatsappUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 text-xs font-semibold hover:underline"
-                      style={{ color: 'var(--brand-hex, #2563EB)' }}
+                      className="inline-flex items-center gap-1.5 text-xs font-semibold hover:underline text-brand"
                     >
                       <span>Message on WhatsApp</span>
                       <ExternalLink className="w-3.5 h-3.5" />
@@ -89,8 +87,7 @@ export function ContactPage() {
                       href={OPEN_APP_URL}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 text-xs font-semibold hover:underline"
-                      style={{ color: 'var(--brand-hex, #2563EB)' }}
+                      className="inline-flex items-center gap-1.5 text-xs font-semibold hover:underline text-brand"
                     >
                       <span>Open SchoolChakra App</span>
                       <ExternalLink className="w-3.5 h-3.5" />

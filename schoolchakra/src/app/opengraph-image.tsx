@@ -10,7 +10,7 @@ export const size = {
 export const contentType = 'image/png';
 
 const publicDir = join(process.cwd(), 'public');
-const appLogoDataUri = `data:image/png;base64,${readFileSync(join(publicDir, 'App_logo_light.png')).toString('base64')}`;
+const appLogoDataUri = `data:image/png;base64,${readFileSync(join(publicDir, 'App_logo_light.webp')).toString('base64')}`;
 const wordmarkDataUri = `data:image/png;base64,${readFileSync(join(publicDir, 'Wordmark.png')).toString('base64')}`;
 
 export default function OpenGraphImage() {

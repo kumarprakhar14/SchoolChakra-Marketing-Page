@@ -19,9 +19,18 @@
 - [Pilot Program](https://schoolchakra.com/pilot-program): Full pilot participation overview and application form.
 - [Security & Data Ownership](https://schoolchakra.com/security): Multi-tenant school data isolation, role-based access control matrix, and operational safeguards.
 - [Help Center](https://schoolchakra.com/help): 33 step-by-step operational guides across Getting Started, School Admin, Teacher, Student, Accounts, and Common Help.
+- [Resources & Guides](https://schoolchakra.com/resources): Practical editorial guides on school fee reconciliation, digital attendance, Excel-to-ERP migration, student record digitization, academic year readiness, and choosing a school ERP.
 - [FAQ](https://schoolchakra.com/faq): Comprehensive searchable answers covering onboarding, ERP IDs, attendance rules, UPI UTR verification, and data portability.
 - [About](https://schoolchakra.com/about): Why SchoolChakra was built alongside 20+ Indian school administrators.
 - [Contact](https://schoolchakra.com/contact): Book a 20-minute walkthrough via Cal.com or connect via WhatsApp (+91 7289949342).
+
+## Resource Guides
+- [How to Reduce Errors in School Fee Management](https://schoolchakra.com/resources/reduce-errors-school-fee-management): Structured digital invoices, payment mode separation, 12-digit UPI UTR verification, and 1-tap PDF receipts.
+- [Why Attendance Records Need More Than a Spreadsheet](https://schoolchakra.com/resources/attendance-records-beyond-spreadsheets): Draft-and-lock workflows, automatic working-day sync with Academic Calendar, and real-time below-75% attendance alerts.
+- [Moving from Excel to a School Management System](https://schoolchakra.com/resources/excel-to-school-management-system): Step-by-step school ERP migration guide covering core datasets, cleanup, class/calendar setup, and bulk CSV/Excel imports.
+- [A Practical Checklist for Digitizing Student Records](https://schoolchakra.com/resources/checklist-digitizing-student-records): Standardizing unique ERP/admission IDs, class-section mappings, 10-digit parent mobile numbers, YYYY-MM-DD dates, and 10-row test imports.
+- [Preparing Your School for a New Academic Year](https://schoolchakra.com/resources/preparing-school-new-academic-year): 5-step readiness plan for student promotions, subject-teacher mapping, academic calendars, clash-free weekly timetables, and fee rules.
+- [What to Consider Before Choosing a School ERP](https://schoolchakra.com/resources/considerations-choosing-school-erp): Buyer guide for principals covering role separation, mobile usability for teachers, data ownership/exports, and dashboard clarity.
 
 ## Machine-Readable Files
 - [Full AI Context (llms-full.txt)](https://schoolchakra.com/llms-full.txt)

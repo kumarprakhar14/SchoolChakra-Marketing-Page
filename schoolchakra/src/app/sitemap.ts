@@ -2,6 +2,7 @@ import type { MetadataRoute } from 'next';
 import { SITE_URL } from '../seo/metadata';
 import { CHANGELOG_ENTRIES } from '../data/changelog';
 import { ALL_HELP_ARTICLES, HELP_CATEGORIES } from '../data/help-center';
+import { PUBLISHED_RESOURCES } from '../data/resources';
 
 const LAST_MODIFIED = new Date('2026-12-07T00:00:00.000Z');
 
@@ -44,8 +45,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
       url: `${SITE_URL}/resources`,
       lastModified: LAST_MODIFIED,
       changeFrequency: 'monthly',
-      priority: 0.6,
+      priority: 0.7,
     },
+    ...PUBLISHED_RESOURCES.map((article) => ({
+      url: `${SITE_URL}/resources/${article.slug}`,
+      lastModified: LAST_MODIFIED,
+      changeFrequency: 'monthly' as const,
+      priority: 0.7,
+    })),
     ...(CHANGELOG_ENTRIES.length > 0
       ? [
           {

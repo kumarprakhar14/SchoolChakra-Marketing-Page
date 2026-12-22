@@ -20,7 +20,6 @@ interface MockupSidebarProps {
 
 export const MockupSidebar: React.FC<MockupSidebarProps> = ({
   school,
-  theme,
   activeTab,
   tabs,
   onSelectTab,
@@ -53,17 +52,11 @@ export const MockupSidebar: React.FC<MockupSidebarProps> = ({
     <>
       {/* School Header */}
       <div
-        className="h-14 flex items-center justify-between px-4 sm:px-5 border-b border-gray-100 transition-colors shrink-0"
-        style={{
-          background: `linear-gradient(to right, ${theme.bg}, transparent)`,
-        }}
+        className="h-14 flex items-center justify-between px-4 sm:px-5 border-b border-gray-100 demo-header-wash transition-colors shrink-0"
       >
         <div className="flex items-center min-w-0">
           <div
-            className="w-8 h-8 rounded-lg flex items-center justify-center text-white font-bold text-sm shadow-md shrink-0 transition-all"
-            style={{
-              background: `linear-gradient(135deg, ${theme.primary}, ${theme.text})`,
-            }}
+            className="w-8 h-8 rounded-lg flex items-center justify-center text-white font-bold text-sm shadow-md shrink-0 transition-all demo-bg-gradient"
           >
             {school.short}
           </div>
@@ -99,32 +92,22 @@ export const MockupSidebar: React.FC<MockupSidebarProps> = ({
               onClick={() => handleTabClick(tab.id)}
               className={`w-full flex items-center px-3 py-2.5 rounded-xl transition-all duration-200 group relative overflow-hidden text-left cursor-pointer ${
                 active
-                  ? 'font-medium shadow-xs'
+                  ? 'font-medium shadow-xs demo-text-dark demo-bg-soft'
                   : 'text-gray-500 hover:text-gray-800 hover:bg-gray-50'
               }`}
-              style={
-                active
-                  ? {
-                      color: theme.text,
-                      backgroundColor: theme.bg,
-                    }
-                  : undefined
-              }
             >
               {/* Active Left Indicator Bar */}
               {active && (
                 <div
-                  className="absolute left-0 top-0 bottom-0 w-1 rounded-r-md"
-                  style={{ backgroundColor: theme.primary }}
+                  className="absolute left-0 top-0 bottom-0 w-1 rounded-r-md demo-bg-primary"
                 />
               )}
 
               {/* Icon */}
               <span
                 className={`mr-3 transition-transform duration-300 ${
-                  active ? 'scale-110' : 'group-hover:scale-110'
+                  active ? 'scale-110 demo-text-primary' : 'group-hover:scale-110'
                 }`}
-                style={active ? { color: theme.primary } : undefined}
               >
                 {getTabIcon(tab.icon)}
               </span>
@@ -135,11 +118,7 @@ export const MockupSidebar: React.FC<MockupSidebarProps> = ({
               {/* Badges */}
               {tab.id === 'fees' && (
                 <span
-                  className="ml-auto text-[10px] font-bold px-1.5 py-0.5 rounded-md shrink-0 transition-colors"
-                  style={{
-                    backgroundColor: theme.bg,
-                    color: theme.text,
-                  }}
+                  className="ml-auto text-[10px] font-bold px-1.5 py-0.5 rounded-md shrink-0 transition-colors demo-bg-soft demo-text-dark"
                 >
                   94.2%
                 </span>

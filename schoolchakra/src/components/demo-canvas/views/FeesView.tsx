@@ -10,7 +10,7 @@ interface FeesViewProps {
   theme: DemoTheme;
 }
 
-export const FeesView: React.FC<FeesViewProps> = ({ school, theme }) => {
+export const FeesView: React.FC<FeesViewProps> = ({ school }) => {
   const [fees] = useState<DemoFeeRecord[]>(INITIAL_FEES);
   const [activeSubTab, setActiveSubTab] = useState<'summary' | 'history' | 'verification'>(
     'summary'
@@ -215,11 +215,7 @@ export const FeesView: React.FC<FeesViewProps> = ({ school, theme }) => {
                         {f.status === 'NO_FEES' ? (
                           <button
                             type="button"
-                            className="text-xs font-medium px-3 py-1.5 rounded-lg transition-colors cursor-pointer"
-                            style={{
-                              backgroundColor: theme.bg,
-                              color: theme.text,
-                            }}
+                            className="text-xs font-medium px-3 py-1.5 rounded-lg transition-colors cursor-pointer demo-bg-soft demo-text-dark"
                           >
                             Create Invoice
                           </button>

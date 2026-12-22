@@ -15,8 +15,7 @@ export function FeaturesPage() {
           <>
             Everything your school needs.{' '}
             <span
-              className="font-normal italic"
-              style={{ fontFamily: 'var(--font-serif)' }}
+              className="font-serif font-normal italic"
             >
               All in one place.
             </span>
@@ -51,8 +50,7 @@ export function FeaturesPage() {
             </div>
             <Link
               to="/demo"
-              className="text-xs font-semibold hover:underline"
-              style={{ color: 'var(--brand-hex, #2563EB)' }}
+              className="text-xs font-semibold hover:underline text-brand"
             >
               Open interactive workspace →
             </Link>
@@ -105,8 +103,7 @@ export function FeaturesPage() {
                       <Card key={item.title} padding="sm" className="bg-white">
                         <div className="flex items-start gap-2.5">
                           <CheckCircle2
-                            className="w-4 h-4 shrink-0 mt-0.5"
-                            style={{ color: 'var(--brand-hex, #2563EB)' }}
+                            className="w-4 h-4 shrink-0 mt-0.5 text-brand"
                           />
                           <div>
                             <h3 className="text-xs sm:text-sm font-bold text-slate-900">
@@ -149,8 +146,7 @@ export function FeaturesPage() {
                 <div>
                   <div className="flex items-center justify-between gap-2 mb-3">
                     <span
-                      className="w-7 h-7 rounded-full text-white font-mono text-xs font-bold flex items-center justify-center"
-                      style={{ backgroundColor: 'var(--brand-hex, #2563EB)' }}
+                      className="w-7 h-7 rounded-full text-white font-mono text-xs font-bold flex items-center justify-center bg-brand"
                     >
                       {item.step}
                     </span>

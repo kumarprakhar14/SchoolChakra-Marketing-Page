@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { ENV } from '../config/env';
 import type { AccordionItem } from '../components/shared';
 import type { HelpArticle, HelpCategoryMeta } from '../data/help-center';
+import type { ResourceItem } from '../data/resources';
 import { HOME_FAQ_ITEMS } from '../data/homeFaq';
 
 export const SITE_URL = ENV.siteUrl.replace(/\/+$/, '');
@@ -199,6 +200,15 @@ export interface BuildMetadataOptions {
   ogType?: 'website' | 'article';
   noIndex?: boolean;
   keywords?: string[];
+  articleMeta?: {
+    section: string;
+    tags?: string[];
+    authors?: string[];
+  };
+  ogImage?: {
+    url: string;
+    alt: string;
+  };
 }
 
 export function buildPageMetadata({
@@ -208,6 +218,8 @@ export function buildPageMetadata({
   ogType = 'website',
   noIndex = false,
   keywords,
+  articleMeta,
+  ogImage,
 }: BuildMetadataOptions): Metadata {
   const normalizedPath = canonicalPath
     ? canonicalPath === '/'
@@ -215,11 +227,16 @@ export function buildPageMetadata({
       : canonicalPath.replace(/\/+$/, '')
     : undefined;
   const canonicalUrl = normalizedPath ? `${SITE_URL}${normalizedPath}` : undefined;
+  const imageUrl = ogImage?.url ?? '/opengraph-image';
+  const imageAlt = ogImage?.alt ?? title;
 
   return {
     title,
     description,
     ...(keywords && keywords.length > 0 ? { keywords } : {}),
+    ...(articleMeta?.authors && articleMeta.authors.length > 0
+      ? { authors: articleMeta.authors.map((name) => ({ name, url: SITE_URL })) }
+      : {}),
     alternates: {
       ...(normalizedPath ? { canonical: canonicalUrl } : {}),
       types: {
@@ -239,12 +256,23 @@ export function buildPageMetadata({
       siteName: SITE_NAME,
       type: ogType,
       locale: 'en_IN',
+      ...(ogType === 'article' && articleMeta
+        ? {
+            section: articleMeta.section,
+            ...(articleMeta.tags && articleMeta.tags.length > 0
+              ? { tags: articleMeta.tags }
+              : {}),
+            ...(articleMeta.authors && articleMeta.authors.length > 0
+              ? { authors: articleMeta.authors }
+              : {}),
+          }
+        : {}),
       images: [
         {
-          url: '/opengraph-image',
+          url: imageUrl,
           width: 1200,
           height: 630,
-          alt: title,
+          alt: imageAlt,
         },
       ],
     },
@@ -252,7 +280,7 @@ export function buildPageMetadata({
       card: 'summary_large_image',
       title,
       description,
-      images: ['/opengraph-image'],
+      images: [imageUrl],
     },
     robots: noIndex
       ? { index: false, follow: false }
@@ -439,6 +467,195 @@ export function buildHelpArticleJsonLd(
             item: `${SITE_URL}/help/${categoryMeta.slug}`,
           },
           { '@type': 'ListItem', position: 4, name: article.title, item: url },
+        ],
+      },
+    ],
+  };
+}
+
+function countResourceWords(article: ResourceItem): number {
+  const chunks: string[] = [article.title, ...article.intro];
+  for (const section of article.sections) {
+    chunks.push(section.heading);
+    for (const block of section.blocks) {
+      if (block.type === 'paragraph') {
+        chunks.push(block.text);
+      } else if (block.type === 'bullets' || block.type === 'ordered') {
+        for (const item of block.items) {
+          if (item.lead) chunks.push(item.lead);
+          chunks.push(item.text);
+        }
+      } else if (block.type === 'checklist') {
+        chunks.push(...block.items);
+      } else if (block.type === 'table') {
+        chunks.push(...block.headers);
+        for (const row of block.rows) chunks.push(...row);
+      }
+    }
+  }
+  for (const faq of article.faqs) {
+    chunks.push(faq.question, faq.answer);
+  }
+  return chunks
+    .join(' ')
+    .replace(/[`*_#]/g, '')
+    .trim()
+    .split(/\s+/)
+    .filter(Boolean).length;
+}
+
+function summarizeSectionForHowTo(blocks: ResourceItem['sections'][number]['blocks']): string {
+  const parts: string[] = [];
+  for (const block of blocks) {
+    if (block.type === 'paragraph') {
+      parts.push(block.text);
+    } else if (block.type === 'bullets' || block.type === 'ordered') {
+      for (const item of block.items) {
+        parts.push(item.lead ? `${item.lead} ${item.text}` : item.text);
+      }
+    }
+  }
+  return parts.join(' ').replace(/`/g, '').trim();
+}
+
+export function buildResourcesCollectionJsonLd(articles: readonly ResourceItem[]) {
+  const url = `${SITE_URL}/resources`;
+  return {
+    '@context': 'https://schema.org',
+    '@graph': [
+      ORGANIZATION_JSON_LD,
+      {
+        '@type': 'CollectionPage',
+        '@id': `${url}#collection`,
+        name: 'School Administration & ERP Guides | SchoolChakra',
+        description:
+          'Practical editorial guides for Indian K-12 schools on fee management, attendance workflows, Excel-to-ERP migration, student record digitization, academic year planning, and choosing a school ERP.',
+        url,
+        inLanguage: 'en-IN',
+        publisher: {
+          '@id': `${SITE_URL}/#organization`,
+        },
+        mainEntity: {
+          '@type': 'ItemList',
+          numberOfItems: articles.length,
+          itemListElement: articles.map((article, idx) => ({
+            '@type': 'ListItem',
+            position: idx + 1,
+            name: article.title,
+            description: article.seoDescription,
+            url: `${SITE_URL}/resources/${article.slug}`,
+          })),
+        },
+      },
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_URL}/` },
+          { '@type': 'ListItem', position: 2, name: 'Resources', item: url },
+        ],
+      },
+    ],
+  };
+}
+
+export function buildResourceArticleJsonLd(article: ResourceItem) {
+  const url = `${SITE_URL}/resources/${article.slug}`;
+  const ogImageUrl = `${SITE_URL}/resources/${article.slug}/opengraph-image`;
+  const wordCount = countResourceWords(article);
+
+  const howToSteps = article.isHowTo
+    ? article.sections
+        .filter((section) => /^(Step\s+\d+:|\d+\.)\s*/i.test(section.heading))
+        .map((section, idx) => ({
+          '@type': 'HowToStep',
+          position: idx + 1,
+          name: section.heading.replace(/^(Step\s+\d+:|\d+\.)\s*/i, ''),
+          text: summarizeSectionForHowTo(section.blocks),
+          url: `${url}#${section.id}`,
+        }))
+        .filter((step) => step.text.length > 0)
+    : [];
+
+  return {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'Article',
+        '@id': `${url}#article`,
+        headline: article.title,
+        alternativeHeadline: article.seoTitle,
+        description: article.seoDescription,
+        image: {
+          '@type': 'ImageObject',
+          url: ogImageUrl,
+          width: 1200,
+          height: 630,
+        },
+        url,
+        inLanguage: 'en-IN',
+        keywords: article.keywords.join(', '),
+        articleSection: article.category,
+        wordCount,
+        timeRequired: `PT${article.readingMinutes}M`,
+        about: article.about.map((name) => ({
+          '@type': 'Thing',
+          name,
+        })),
+        audience: {
+          '@type': 'Audience',
+          audienceType: 'Indian K-12 School Principals, Administrators, Teachers, and Accounts Teams',
+        },
+        speakable: {
+          '@type': 'SpeakableSpecification',
+          cssSelector: ['h1', '#article-intro'],
+        },
+        ...(article.publishedAt ? { datePublished: article.publishedAt } : {}),
+        author: {
+          '@id': `${SITE_URL}/#organization`,
+        },
+        publisher: {
+          '@id': `${SITE_URL}/#organization`,
+        },
+        mainEntityOfPage: {
+          '@type': 'WebPage',
+          '@id': url,
+        },
+      },
+      ...(howToSteps.length > 0
+        ? [
+            {
+              '@type': 'HowTo',
+              '@id': `${url}#howto`,
+              name: article.title,
+              description: article.seoDescription,
+              totalTime: `PT${article.readingMinutes}M`,
+              inLanguage: 'en-IN',
+              step: howToSteps,
+            },
+          ]
+        : []),
+      ...(article.faqs.length > 0
+        ? [
+            {
+              '@type': 'FAQPage',
+              '@id': `${url}#faq`,
+              mainEntity: article.faqs.map((faq) => ({
+                '@type': 'Question',
+                name: faq.question,
+                acceptedAnswer: {
+                  '@type': 'Answer',
+                  text: faq.answer.replace(/`/g, ''),
+                },
+              })),
+            },
+          ]
+        : []),
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_URL}/` },
+          { '@type': 'ListItem', position: 2, name: 'Resources', item: `${SITE_URL}/resources` },
+          { '@type': 'ListItem', position: 3, name: article.title, item: url },
         ],
       },
     ],

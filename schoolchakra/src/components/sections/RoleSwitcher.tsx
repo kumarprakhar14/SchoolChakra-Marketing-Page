@@ -14,7 +14,6 @@ import {
   Check,
   Download,
 } from 'lucide-react';
-import { useTheme } from '../../contexts';
 import { useUI } from '../../contexts';
 import { useNoticeAudience } from '../../hooks';
 import { Button, Badge, Card } from '../ui';
@@ -145,7 +144,6 @@ export function AdminPreview() {
 }
 
 export function TeacherPreview() {
-  const { theme } = useTheme();
   const { roleAttendanceState, setRoleAttendanceState } = useUI();
   const {
     audiences: noticeAudiences,
@@ -252,9 +250,8 @@ export function TeacherPreview() {
                 key={aud}
                 onClick={() => toggleAudience(aud)}
                 className={`text-[11px] font-medium px-2.5 py-1 rounded-lg border transition-all cursor-pointer ${
-                  active ? 'text-white border-transparent font-semibold shadow-2xs' : 'bg-slate-50 text-slate-600 border-slate-200 hover:bg-slate-100'
+                  active ? 'bg-brand text-white border-transparent font-semibold shadow-2xs' : 'bg-slate-50 text-slate-600 border-slate-200 hover:bg-slate-100'
                 }`}
-                style={active ? { backgroundColor: theme.hex } : {}}
               >
                 {aud}
               </button>
@@ -264,7 +261,7 @@ export function TeacherPreview() {
 
         <div className="mt-3 pt-2.5 border-t border-slate-100 text-[11px] font-mono text-slate-600">
           Target:{' '}
-          <strong style={{ color: theme.hex }}>
+          <strong className="text-brand">
             {isEveryoneSelected ? 'EVERYONE (Normalized)' : noticeAudiences.join(' + ')}
           </strong>
         </div>
@@ -320,8 +317,6 @@ export function AccountsPreview() {
 }
 
 export function StudentPreview() {
-  const { theme } = useTheme();
-
   return (
     <div className="space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200/80 pb-3">
@@ -352,7 +347,7 @@ export function StudentPreview() {
           </div>
           <div className="mt-4 pt-3 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2">
             <span className="text-[11px] font-mono text-slate-500 flex items-center gap-1.5"><Download className="w-3.5 h-3.5 shrink-0" />Worksheet.pdf</span>
-            <Button size="sm" style={{ backgroundColor: theme.hex }}>Upload Solution</Button>
+            <Button size="sm">Upload Solution</Button>
           </div>
         </div>
       </div>
@@ -461,7 +456,6 @@ const ROLES: RoleDefinition[] = [
 ];
 
 export function RoleSwitcher() {
-  const { theme } = useTheme();
   const { activeRole, setActiveRole } = useUI();
 
   const handleTabClick = (roleId: string) => {
@@ -483,7 +477,7 @@ export function RoleSwitcher() {
           </Badge>
           <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight text-slate-900 mt-2">
             One platform. 4 specialized{' '}
-            <span className="font-normal italic" style={{ fontFamily: 'var(--font-serif)' }}>
+            <span className="font-serif font-normal italic">
               workspaces.
             </span>
           </h2>
@@ -513,9 +507,8 @@ export function RoleSwitcher() {
                   aria-controls={`role-panel-${tab.id}`}
                   onClick={() => handleTabClick(tab.id)}
                   className={`flex items-center gap-1.5 sm:gap-2 px-3 sm:px-4 py-1.5 sm:py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all cursor-pointer ${
-                    isActive ? 'text-white shadow-sm' : 'text-slate-600 hover:text-slate-900 hover:bg-white/60'
+                    isActive ? 'bg-brand text-white shadow-sm' : 'text-slate-600 hover:text-slate-900 hover:bg-white/60'
                   }`}
-                  style={isActive ? { backgroundColor: theme.hex } : {}}
                 >
                   <Icon className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
                   <span>{tab.label}</span>
@@ -547,7 +540,7 @@ export function RoleSwitcher() {
                     <ul className="space-y-3.5 text-sm text-slate-700">
                       {roleDef.features.map((feature, idx) => (
                         <li key={idx} className="flex items-start gap-2.5">
-                          <CheckCircle2 className="w-4 h-4 mt-0.5 shrink-0" style={{ color: theme.hex }} />
+                          <CheckCircle2 className="w-4 h-4 mt-0.5 shrink-0 text-brand" />
                           <span>
                             <strong>{feature.label}</strong> {feature.description}
                             {feature.code && (

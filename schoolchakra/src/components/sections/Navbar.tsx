@@ -2,15 +2,13 @@
 
 import { useEffect, useRef, useState } from 'react';
 import { ArrowRight, ChevronDown, Menu, X } from 'lucide-react';
-import { useTheme, useUI } from '../../contexts';
-import { BRAND_THEMES } from '../../constants';
+import { useUI } from '../../contexts';
 import { HEADER_NAV_GROUPS, OPEN_APP_URL } from '../../data/navigation';
 import { Link, useRouter } from '../../router';
 import { Button } from '../ui';
 import { Wordmark } from '../Wordmark';
 
 export function Navbar() {
-  const { activeThemeKey, theme } = useTheme();
   const { openPilotModal } = useUI();
   const { pathname } = useRouter();
 
@@ -119,7 +117,7 @@ export function Navbar() {
 
           <Link to="/" aria-label="SchoolChakra" className="flex items-center gap-2 group shrink-0">
             <img
-              src="/App_logo_light.png"
+              src="/App_logo_light.webp"
               alt=""
               aria-hidden="true"
               width={28}
@@ -230,8 +228,7 @@ export function Navbar() {
                           >
                             <div className="flex items-center justify-between gap-2">
                               <span
-                                className="text-xs font-bold"
-                                style={itemActive ? { color: theme.hex } : { color: '#0F172A' }}
+                                className={`text-xs font-bold ${itemActive ? 'text-brand' : 'text-slate-900'}`}
                               >
                                 {item.label}
                               </span>
@@ -266,7 +263,6 @@ export function Navbar() {
             rightIcon={<ArrowRight className="w-3.5 h-3.5" />}
             size="sm"
             className="px-2.5 sm:px-3 text-[11px] sm:text-xs"
-            style={{ backgroundColor: BRAND_THEMES[activeThemeKey].hex }}
           >
             Apply for Pilot
           </Button>
@@ -289,7 +285,7 @@ export function Navbar() {
                 className="flex items-center gap-2 min-w-0"
               >
                 <img
-                  src="/App_logo_light.png"
+                  src="/App_logo_light.webp"
                   alt=""
                   aria-hidden="true"
                   width={24}
@@ -368,7 +364,6 @@ export function Navbar() {
                   openPilotModal();
                 }}
                 rightIcon={<ArrowRight className="w-4 h-4" />}
-                style={{ backgroundColor: theme.hex }}
               >
                 Apply for Founding Pilot
               </Button>

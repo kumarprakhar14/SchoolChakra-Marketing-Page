@@ -1,0 +1,1 @@
+- The DPA should give schools notice of, and a chance to object to, new sub-processors.

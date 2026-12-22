@@ -163,7 +163,7 @@
 <path class="sc-ln sc-lines" d="M320 412 Q357.4 318.5 320 225" />
 <path class="sc-dot sc-dot4" d="M320 412 Q357.4 318.5 320 225" pathLength="100" />
 <rect class="sc-panel sc-shadow" x="150" y="100" width="340" height="250" rx="18" />
-<image href="/App_logo_light.png" x="164" y="111" width="20" height="20" preserveAspectRatio="xMidYMid meet" />
+<image href="/App_logo_light.webp" x="164" y="111" width="20" height="20" preserveAspectRatio="xMidYMid meet" />
 <text class="sc-brand" x="190" y="125">SchoolChakra</text>
 <rect class="sc-chip" x="368" y="110" width="108" height="22" rx="11" />
 <g class="sc-role-0"><circle class="sc-pfill" cx="381" cy="121" r="3" /><text class="sc-role" x="390" y="125">Principal</text></g>

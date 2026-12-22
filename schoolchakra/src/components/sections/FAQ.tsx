@@ -13,7 +13,7 @@ export function FAQ() {
           </Badge>
           <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight text-slate-900 mt-2.5">
             Everything leadership asks before{' '}
-            <span className="font-normal italic" style={{ fontFamily: 'var(--font-serif)' }}>
+            <span className="font-serif font-normal italic">
               joining the pilot.
             </span>
           </h2>
@@ -25,8 +25,7 @@ export function FAQ() {
         {/* Founder Trust Callout */}
         <div className="max-w-3xl mx-auto mb-10 p-5 sm:p-6 rounded-2xl bg-white border border-slate-200 shadow-2xs flex items-start gap-4">
           <div
-            className="w-10 h-10 rounded-xl flex items-center justify-center text-white shrink-0 mt-0.5"
-            style={{ backgroundColor: 'var(--brand-hex, #2563EB)' }}
+            className="w-10 h-10 rounded-xl bg-brand flex items-center justify-center text-white shrink-0 mt-0.5"
           >
             <HeartHandshake className="w-5 h-5" />
           </div>

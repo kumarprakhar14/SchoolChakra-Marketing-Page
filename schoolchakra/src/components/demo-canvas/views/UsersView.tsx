@@ -10,7 +10,7 @@ interface UsersViewProps {
   theme: DemoTheme;
 }
 
-export const UsersView: React.FC<UsersViewProps> = ({ school, theme }) => {
+export const UsersView: React.FC<UsersViewProps> = ({ school }) => {
   const [users, setUsers] = useState<DemoUser[]>(INITIAL_USERS);
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedRole, setSelectedRole] = useState<string>('ALL');
@@ -41,12 +41,7 @@ export const UsersView: React.FC<UsersViewProps> = ({ school, theme }) => {
       <div className="flex flex-wrap justify-between items-center gap-2.5">
         <div className="flex items-center min-w-0">
           <div
-            className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl flex items-center justify-center mr-3 shadow-2xs border transition-colors shrink-0"
-            style={{
-              backgroundColor: theme.bg,
-              color: theme.primary,
-              borderColor: theme.border,
-            }}
+            className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl flex items-center justify-center mr-3 shadow-2xs border transition-colors shrink-0 demo-bg-soft demo-text-primary demo-border-soft"
           >
             <Users className="w-4 h-4 sm:w-5 sm:h-5" />
           </div>
@@ -62,10 +57,7 @@ export const UsersView: React.FC<UsersViewProps> = ({ school, theme }) => {
 
         <button
           type="button"
-          className="flex items-center px-3 sm:px-4 py-1.5 sm:py-2 text-white rounded-xl shadow-xs hover:shadow-md transition-all font-medium text-xs sm:text-sm cursor-pointer ml-auto sm:ml-0"
-          style={{
-            background: `linear-gradient(to right, ${theme.primary}, ${theme.text})`,
-          }}
+          className="flex items-center px-3 sm:px-4 py-1.5 sm:py-2 text-white rounded-xl shadow-xs hover:shadow-md transition-all font-medium text-xs sm:text-sm cursor-pointer ml-auto sm:ml-0 demo-bg-gradient"
         >
           <UserPlus className="w-4 h-4 mr-1.5" />
           Add User

@@ -30,8 +30,7 @@ export default function RouteError({
         <button
           type="button"
           onClick={reset}
-          className="px-6 py-2.5 rounded-full text-sm font-semibold text-white cursor-pointer transition-opacity hover:opacity-95"
-          style={{ backgroundColor: 'var(--brand-hex, #2563EB)' }}
+          className="px-6 py-2.5 rounded-full text-sm font-semibold text-white bg-brand cursor-pointer transition-opacity hover:opacity-95"
         >
           Try again
         </button>

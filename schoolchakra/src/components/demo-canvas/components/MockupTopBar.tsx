@@ -44,10 +44,7 @@ export const MockupTopBar: React.FC<MockupTopBarProps> = ({
 
           <div className="flex items-center gap-2 min-w-0">
             <div
-              className="w-6 h-6 rounded-md flex items-center justify-center text-white font-bold text-[11px] shadow-xs shrink-0"
-              style={{
-                background: `linear-gradient(135deg, ${currentTheme.primary}, ${currentTheme.text})`,
-              }}
+              className="w-6 h-6 rounded-md flex items-center justify-center text-white font-bold text-[11px] shadow-xs shrink-0 demo-bg-gradient"
             >
               {currentSchool.short}
             </div>
@@ -68,14 +65,11 @@ export const MockupTopBar: React.FC<MockupTopBarProps> = ({
                 key={th.id}
                 type="button"
                 onClick={() => onSelectTheme(th)}
-                className={`w-3.5 h-3.5 rounded-full transition-all cursor-pointer ${
+                className={`w-3.5 h-3.5 rounded-full transition-all cursor-pointer swatch-${th.id} ${
                   isSelected
                     ? 'scale-125 ring-2 ring-offset-1 ring-slate-400'
                     : 'opacity-65 hover:opacity-100'
                 }`}
-                style={{
-                  backgroundColor: th.dot,
-                }}
                 aria-label={`Set theme: ${th.name}`}
                 aria-pressed={isSelected}
                 title={`Set Theme: ${th.name}`}
@@ -105,8 +99,7 @@ export const MockupTopBar: React.FC<MockupTopBarProps> = ({
               }`}
             >
               <span
-                className="w-1.5 h-1.5 rounded-full inline-block shrink-0"
-                style={{ backgroundColor: school.dot }}
+                className={`w-1.5 h-1.5 rounded-full inline-block shrink-0 school-dot-${school.id}`}
               />
               <span className="truncate">{school.name}</span>
             </button>
@@ -146,8 +139,7 @@ export const MockupTopBar: React.FC<MockupTopBarProps> = ({
                 }`}
               >
                 <span
-                  className="w-2 h-2 rounded-full inline-block shrink-0"
-                  style={{ backgroundColor: school.dot }}
+                  className={`w-2 h-2 rounded-full inline-block shrink-0 school-dot-${school.id}`}
                 />
                 <span className="truncate">{school.name}</span>
               </button>
@@ -168,14 +160,11 @@ export const MockupTopBar: React.FC<MockupTopBarProps> = ({
                   key={th.id}
                   type="button"
                   onClick={() => onSelectTheme(th)}
-                  className={`w-4 h-4 rounded-full transition-transform cursor-pointer shrink-0 ${
+                  className={`w-4 h-4 rounded-full transition-transform cursor-pointer shrink-0 swatch-${th.id} ${
                     isSelected
                       ? 'scale-125 ring-2 ring-offset-1 ring-slate-400 shadow-xs'
                       : 'opacity-65 hover:opacity-100 hover:scale-110'
                   }`}
-                  style={{
-                    backgroundColor: th.dot,
-                  }}
                   aria-label={`Set theme: ${th.name}`}
                   aria-pressed={isSelected}
                   title={`Set Theme: ${th.name}`}

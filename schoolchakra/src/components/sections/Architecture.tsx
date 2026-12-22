@@ -35,18 +35,12 @@ export function Architecture() {
               <div className="flex items-center justify-between gap-1.5">
                 <span className="inline-flex items-center gap-1 text-[10px] font-mono font-bold tracking-wider text-slate-600 truncate">
                   <ShieldCheck
-                    className="w-3.5 h-3.5 shrink-0 transition-transform duration-200 group-hover:scale-105"
-                    style={{ color: 'var(--brand-hex, #2563EB)' }}
+                    className="w-3.5 h-3.5 shrink-0 text-brand transition-transform duration-200 group-hover:scale-105"
                   />
                   ISOLATED
                 </span>
                 <span
-                  className="text-[9px] font-mono font-semibold px-1.5 py-0.5 rounded border shrink-0 transition-colors"
-                  style={{
-                    backgroundColor: 'var(--brand-light, #EFF6FF)',
-                    borderColor: 'var(--brand-border, #BFDBFE)',
-                    color: 'var(--brand-hex, #2563EB)',
-                  }}
+                  className="text-[9px] font-mono font-semibold px-1.5 py-0.5 rounded border border-brand-border bg-brand-light text-brand shrink-0 transition-colors"
                 >
                   ROW-LEVEL
                 </span>
@@ -54,27 +48,20 @@ export function Architecture() {
 
               <div className="space-y-1.5">
                 <div
-                  className="flex items-center justify-between gap-1.5 px-2 py-1 rounded-lg border transition-transform duration-200 group-hover:translate-x-0.5"
-                  style={{
-                    backgroundColor: 'var(--brand-light, #EFF6FF)',
-                    borderColor: 'var(--brand-border, #BFDBFE)',
-                  }}
+                  className="flex items-center justify-between gap-1.5 px-2 py-1 rounded-lg border border-brand-border bg-brand-light transition-transform duration-200 group-hover:translate-x-0.5"
                 >
                   <span className="inline-flex items-center gap-1.5 min-w-0">
                     <Database
-                      className="w-3 h-3 shrink-0"
-                      style={{ color: 'var(--brand-hex, #2563EB)' }}
+                      className="w-3 h-3 shrink-0 text-brand"
                     />
                     <span
-                      className="font-mono text-[10px] font-bold truncate"
-                      style={{ color: 'var(--brand-hex, #2563EB)' }}
+                      className="font-mono text-[10px] font-bold truncate text-brand"
                     >
                       SCH-DPA-01
                     </span>
                   </span>
                   <span
-                    className="font-mono text-[9px] font-semibold shrink-0"
-                    style={{ color: 'var(--brand-hex, #2563EB)' }}
+                    className="font-mono text-[9px] font-semibold shrink-0 text-brand"
                   >
                     SCOPED
                   </span>
@@ -131,11 +118,7 @@ export function Architecture() {
                       <div key={colIdx} className="flex justify-center">
                         {allowed ? (
                           <span
-                            className="w-4 h-4 rounded flex items-center justify-center transition-transform duration-200 group-hover:scale-105"
-                            style={{
-                              backgroundColor: 'var(--brand-light, #EFF6FF)',
-                              color: 'var(--brand-hex, #2563EB)',
-                            }}
+                            className="w-4 h-4 rounded bg-brand-light text-brand flex items-center justify-center transition-transform duration-200 group-hover:scale-105"
                           >
                             <Check className="w-2.5 h-2.5" strokeWidth={2.75} />
                           </span>
@@ -178,12 +161,7 @@ export function Architecture() {
                 </div>
                 <ArrowRight className="w-3.5 h-3.5 text-slate-400 shrink-0 transition-transform duration-200 group-hover:translate-x-0.5" />
                 <div
-                  className="flex items-center gap-1.5 px-2 py-1.5 rounded-lg border min-w-0 flex-1 transition-colors"
-                  style={{
-                    backgroundColor: 'var(--brand-light, #EFF6FF)',
-                    borderColor: 'var(--brand-border, #BFDBFE)',
-                    color: 'var(--brand-hex, #2563EB)',
-                  }}
+                  className="flex items-center gap-1.5 px-2 py-1.5 rounded-lg border border-brand-border bg-brand-light text-brand min-w-0 flex-1 transition-colors"
                 >
                   <Database className="w-3.5 h-3.5 shrink-0" />
                   <span className="font-mono text-[10px] font-bold truncate">
@@ -220,12 +198,7 @@ export function Architecture() {
                   FULL EXPORT
                 </span>
                 <span
-                  className="text-[9px] font-mono font-semibold px-1.5 py-0.5 rounded border shrink-0 transition-colors"
-                  style={{
-                    backgroundColor: 'var(--brand-light, #EFF6FF)',
-                    borderColor: 'var(--brand-border, #BFDBFE)',
-                    color: 'var(--brand-hex, #2563EB)',
-                  }}
+                  className="text-[9px] font-mono font-semibold px-1.5 py-0.5 rounded border border-brand-border bg-brand-light text-brand shrink-0 transition-colors"
                 >
                   1-CLICK
                 </span>
@@ -241,20 +214,14 @@ export function Architecture() {
                 </div>
 
                 <div
-                  className="p-2 rounded-lg border flex flex-col gap-0.5 transition-transform duration-200 group-hover:-translate-y-0.5"
-                  style={{
-                    backgroundColor: 'var(--brand-light, #EFF6FF)',
-                    borderColor: 'var(--brand-border, #BFDBFE)',
-                  }}
+                  className="p-2 rounded-lg border border-brand-border bg-brand-light flex flex-col gap-0.5 transition-transform duration-200 group-hover:-translate-y-0.5"
                 >
                   <div className="flex items-center gap-1">
                     <FileSpreadsheet
-                      className="w-3.5 h-3.5 shrink-0"
-                      style={{ color: 'var(--brand-hex, #2563EB)' }}
+                      className="w-3.5 h-3.5 shrink-0 text-brand"
                     />
                     <span
-                      className="font-mono text-[10px] font-bold"
-                      style={{ color: 'var(--brand-hex, #2563EB)' }}
+                      className="font-mono text-[10px] font-bold text-brand"
                     >
                       .XLSX
                     </span>
@@ -266,8 +233,7 @@ export function Architecture() {
               <div className="flex items-center justify-between gap-1.5 px-2 py-1.5 rounded-lg bg-slate-50 border border-slate-200/80 text-[10px]">
                 <span className="inline-flex items-center gap-1.5 font-medium text-slate-700 truncate">
                   <Download
-                    className="w-3 h-3 shrink-0 transition-transform duration-200 group-hover:translate-y-0.5"
-                    style={{ color: 'var(--brand-hex, #2563EB)' }}
+                    className="w-3 h-3 shrink-0 text-brand transition-transform duration-200 group-hover:translate-y-0.5"
                   />
                   Ready to export
                 </span>

@@ -1,7 +1,6 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { useTheme } from '../../contexts';
 
 export interface TocHeading {
   id: string;
@@ -14,7 +13,6 @@ interface HelpTableOfContentsProps {
 }
 
 export function HelpTableOfContents({ headings }: HelpTableOfContentsProps) {
-  const { theme } = useTheme();
   const [activeId, setActiveId] = useState<string>(headings[0]?.id || '');
 
   useEffect(() => {
@@ -68,10 +66,9 @@ export function HelpTableOfContents({ headings }: HelpTableOfContentsProps) {
                     item.level === 3 ? 'pl-5' : 'pl-3'
                   } ${
                     isActive
-                      ? 'font-semibold text-slate-900'
+                      ? 'font-semibold text-brand border-brand'
                       : 'border-transparent text-slate-500 hover:text-slate-900'
                   }`}
-                  style={isActive ? { borderLeftColor: theme.hex, color: theme.hex } : undefined}
                 >
                   {item.label}
                 </a>

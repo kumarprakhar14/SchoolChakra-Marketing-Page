@@ -132,14 +132,9 @@ export function FaqDirectory() {
             aria-pressed={selectedCategory === 'all'}
             className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold border transition-all cursor-pointer ${
               selectedCategory === 'all'
-                ? 'text-white border-transparent shadow-2xs'
+                ? 'bg-brand text-white border-transparent shadow-2xs'
                 : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-white hover:border-slate-300'
             }`}
-            style={
-              selectedCategory === 'all'
-                ? { backgroundColor: 'var(--brand-hex, #2563EB)' }
-                : undefined
-            }
           >
             <span>All Topics</span>
             <span
@@ -162,12 +157,9 @@ export function FaqDirectory() {
                 aria-pressed={active}
                 className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold border transition-all cursor-pointer ${
                   active
-                    ? 'text-white border-transparent shadow-2xs'
+                    ? 'bg-brand text-white border-transparent shadow-2xs'
                     : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-white hover:border-slate-300'
                 }`}
-                style={
-                  active ? { backgroundColor: 'var(--brand-hex, #2563EB)' } : undefined
-                }
               >
                 <Icon className="w-3.5 h-3.5 shrink-0" />
                 <span>{cat.shortTitle}</span>
@@ -209,8 +201,7 @@ export function FaqDirectory() {
             <button
               type="button"
               onClick={resetFilters}
-              className="font-semibold hover:underline cursor-pointer"
-              style={{ color: 'var(--brand-hex, #2563EB)' }}
+              className="font-semibold text-brand hover:underline cursor-pointer"
             >
               Reset filters
             </button>
@@ -249,12 +240,7 @@ export function FaqDirectory() {
                 <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-4 pb-3 border-b border-slate-200/80">
                   <div className="flex items-start gap-3">
                     <div
-                      className="w-9 h-9 rounded-xl flex items-center justify-center border shrink-0 mt-0.5"
-                      style={{
-                        backgroundColor: 'var(--brand-light, #EFF6FF)',
-                        borderColor: 'var(--brand-border, #BFDBFE)',
-                        color: 'var(--brand-hex, #2563EB)',
-                      }}
+                      className="w-9 h-9 rounded-xl bg-brand-light border border-brand-border text-brand flex items-center justify-center shrink-0 mt-0.5"
                     >
                       <Icon className="w-4 h-4" />
                     </div>
@@ -276,8 +262,7 @@ export function FaqDirectory() {
                   {meta.guideLink && (
                     <Link
                       to={meta.guideLink.to}
-                      className="inline-flex items-center gap-1.5 text-xs font-bold hover:underline shrink-0"
-                      style={{ color: 'var(--brand-hex, #2563EB)' }}
+                      className="inline-flex items-center gap-1.5 text-xs font-bold text-brand hover:underline shrink-0"
                     >
                       <span>{meta.guideLink.label}</span>
                       <ArrowRight className="w-3.5 h-3.5" />

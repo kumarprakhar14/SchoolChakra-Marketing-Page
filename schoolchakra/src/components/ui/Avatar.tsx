@@ -67,13 +67,12 @@ export function Avatar({
   };
 
   const initials = fallback ? getInitials(fallback) : '?';
-
-  const backgroundStyle = src ? {} : { backgroundColor: 'var(--brand-hex, #2563EB)' };
+  const bgClass = src ? '' : 'bg-brand';
 
   return (
     <div
-      className={`relative inline-flex items-center justify-center overflow-hidden ${sizeClass} ${shapeClass} ${className}`}
-      style={{ ...backgroundStyle, ...style }}
+      className={`relative inline-flex items-center justify-center overflow-hidden ${sizeClass} ${shapeClass} ${bgClass} ${className}`}
+      {...(style ? { style } : {})}
       {...props}
     >
       {src ? (
@@ -82,7 +81,7 @@ export function Avatar({
           alt={alt || fallback || 'Avatar'}
           className="w-full h-full object-cover"
           onError={(e) => {
-            (e.target as HTMLImageElement).style.display = 'none';
+            (e.target as HTMLImageElement).classList.add('hidden');
           }}
         />
       ) : (
@@ -101,37 +100,23 @@ export function Avatar({
 interface AvatarGroupProps {
   children: ReactNode;
   max?: number;
-  overlap?: number;
   className?: string;
 }
 
-export function AvatarGroup({ children, max = 5, overlap = -8, className = '' }: AvatarGroupProps) {
+export function AvatarGroup({ children, max = 5, className = '' }: AvatarGroupProps) {
   const childrenArray = Children.toArray(children);
   const visibleChildren = childrenArray.slice(0, max);
   const remainingCount = childrenArray.length - max;
 
   return (
-    <div className={`flex ${className}`} role="group" aria-label="Avatar group">
+    <div className={`flex -space-x-2 ${className}`} role="group" aria-label="Avatar group">
       {visibleChildren.map((child, index) => (
-        <div
-          key={index}
-          className="relative"
-          style={{
-            zIndex: visibleChildren.length - index,
-            marginLeft: index === 0 ? 0 : overlap,
-          }}
-        >
+        <div key={index} className="relative">
           {child}
         </div>
       ))}
       {remainingCount > 0 && (
-        <div
-          className="relative flex items-center justify-center w-10 h-10 rounded-full bg-slate-100 border-2 border-white"
-          style={{
-            marginLeft: overlap,
-            zIndex: 0,
-          }}
-        >
+        <div className="relative flex items-center justify-center w-10 h-10 rounded-full bg-slate-100 border-2 border-white">
           <span className="text-xs font-medium text-slate-600">+{remainingCount}</span>
         </div>
       )}

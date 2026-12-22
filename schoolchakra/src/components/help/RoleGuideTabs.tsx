@@ -7,7 +7,6 @@ import {
   CreditCard,
   GraduationCap,
 } from 'lucide-react';
-import { useTheme } from '../../contexts';
 import { ROLE_HELP_GUIDES } from '../../data/help';
 import { Badge, Card } from '../ui';
 import { SectionHeader } from '../shared';
@@ -20,7 +19,6 @@ const GUIDE_ICONS = {
 };
 
 export function RoleGuideTabs() {
-  const { theme } = useTheme();
   const [activeGuide, setActiveGuide] = useState<'admin' | 'teacher' | 'student' | 'accounts'>('admin');
 
   const currentGuide = ROLE_HELP_GUIDES.find((g) => g.id === activeGuide) || ROLE_HELP_GUIDES[0];
@@ -46,10 +44,9 @@ export function RoleGuideTabs() {
                 onClick={() => setActiveGuide(guide.id)}
                 className={`inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold transition-all cursor-pointer ${
                   isActive
-                    ? 'text-white shadow-xs'
+                    ? 'bg-brand text-white shadow-xs'
                     : 'text-slate-600 hover:text-slate-900 hover:bg-white/60'
                 }`}
-                style={isActive ? { backgroundColor: theme.hex } : undefined}
               >
                 <Icon className="w-3.5 h-3.5" />
                 <span>{guide.title.replace(' Guide', '')}</span>
