@@ -1,29 +1,32 @@
 import type { Metadata } from 'next';
 import { ResourcesPage } from '../../views/ResourcesPage';
+import { PUBLISHED_RESOURCES } from '../../data/resources';
 import {
-  buildBreadcrumbJsonLd,
   buildPageMetadata,
+  buildResourcesCollectionJsonLd,
   combineSEOCategories,
-  ORGANIZATION_JSON_LD,
   serializeJsonLd,
 } from '../../seo/metadata';
 
 export const metadata: Metadata = buildPageMetadata({
   title: 'School Administration & ERP Guides | SchoolChakra',
   description:
-    'Browse school administration topics, fee management, attendance workflows, and Help Center guides for Indian K-12 schools adopting a school ERP.',
+    'Read practical guides on school fee management, attendance workflows, Excel-to-ERP migration, student record digitization, academic year planning, and choosing a school ERP.',
   canonicalPath: '/resources',
   keywords: combineSEOCategories(
     'digitization',
     'administration',
-    'schoolERP'
+    'schoolERP',
+    'fees',
+    'attendance',
+    'students',
+    'academics',
+    'india'
   ),
 });
 
-const RESOURCES_BREADCRUMB = buildBreadcrumbJsonLd([
-  { name: 'Home', path: '/' },
-  { name: 'Resources', path: '/resources' },
-]);
+const RESOURCES_COLLECTION_JSON_LD =
+  buildResourcesCollectionJsonLd(PUBLISHED_RESOURCES);
 
 export default function Page() {
   return (
@@ -31,12 +34,8 @@ export default function Page() {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
-          __html: serializeJsonLd(ORGANIZATION_JSON_LD),
+          __html: serializeJsonLd(RESOURCES_COLLECTION_JSON_LD),
         }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: serializeJsonLd(RESOURCES_BREADCRUMB) }}
       />
       <ResourcesPage />
     </>
