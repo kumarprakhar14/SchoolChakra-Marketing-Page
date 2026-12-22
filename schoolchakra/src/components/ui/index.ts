@@ -6,3 +6,5 @@ export { Progress, CircularProgress } from './Progress';
 export { Avatar, AvatarGroup } from './Avatar';
 export { GridCrosshair, GridLines } from './GridCrosshair';
 export { HeroRotatingPill } from './HeroRotatingPill';
+export { SelectDropdown } from './SelectDropdown';
+export type { SelectOption } from './SelectDropdown';

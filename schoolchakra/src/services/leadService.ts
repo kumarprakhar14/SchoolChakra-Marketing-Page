@@ -8,11 +8,15 @@ export interface LeadSubmissionPayload {
   submissionId?: string;
   schoolName: string;
   contactName?: string;
-  board: string;
+  designation?: string;
+  phone?: string;
+  email?: string;
+  board?: string;
   studentStrength?: string;
   legacySystem?: string;
   contact: string;
   theme?: string;
+  privacyAccepted?: boolean;
 }
 
 export interface CalBookingPayload {
@@ -21,6 +25,9 @@ export interface CalBookingPayload {
   calBookingUid?: string;
   schoolName?: string;
   contactName?: string;
+  designation?: string;
+  phone?: string;
+  email?: string;
   contact?: string;
   board?: string;
   isReschedule?: boolean;
@@ -104,11 +111,15 @@ export async function submitLeadToGoogleSheets(
     timestamp,
     schoolName: payload.schoolName,
     contactName: payload.contactName || '',
-    board: payload.board,
+    designation: payload.designation || '',
+    phone: payload.phone || '',
+    email: payload.email || '',
+    board: payload.board || '',
     studentStrength: payload.studentStrength || '',
     legacySystem: payload.legacySystem || '',
     contact: payload.contact,
     theme: payload.theme || '',
+    privacyAccepted: Boolean(payload.privacyAccepted),
     status: 'Lead Captured',
     scheduledDate: 'Pending Scheduling',
     calBookingUid: '',
@@ -186,6 +197,9 @@ export async function logCalBookingToGoogleSheets(
     timestamp,
     schoolName: payload.schoolName || '',
     contactName: payload.contactName || '',
+    designation: payload.designation || '',
+    phone: payload.phone || '',
+    email: payload.email || '',
     board: payload.board || '',
     contact: payload.contact || '',
     status,

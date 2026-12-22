@@ -247,6 +247,9 @@ export async function openCalModal({
   calLink,
   schoolName,
   contactName,
+  designation,
+  phone,
+  email,
   contact,
   board,
   studentStrength,
@@ -256,6 +259,9 @@ export async function openCalModal({
   calLink?: string;
   schoolName?: string;
   contactName?: string;
+  designation?: string;
+  phone?: string;
+  email?: string;
   contact?: string;
   board?: string;
   studentStrength?: string;
@@ -289,18 +295,24 @@ export async function openCalModal({
   }
 
   // 4. Open modal with pre-filled school parameters
-  const isEmail = contact?.includes('@');
-  const isPhone = contact && !isEmail;
+  const contactIsEmail = contact?.includes('@');
+  const resolvedEmail = email || (contactIsEmail ? contact : undefined);
+  const resolvedPhone = phone || (!contactIsEmail ? contact : undefined);
+
+  const noteParts = [
+    schoolName ? `School: ${schoolName}` : '',
+    designation ? `Designation: ${designation}` : '',
+    board ? `Board: ${board}` : '',
+    studentStrength ? `Students: ${studentStrength}` : '',
+  ].filter(Boolean);
 
   cal('modal', {
     calLink: targetLink,
     config: {
       name: contactName || schoolName || 'School Administrator',
-      email: isEmail ? contact : undefined,
-      phone: isPhone ? contact : undefined,
-      notes: `School: ${schoolName || ''} | Board: ${board || 'CBSE'}${
-        studentStrength ? ` | Students: ${studentStrength}` : ''
-      }`,
+      email: resolvedEmail,
+      phone: resolvedPhone,
+      notes: noteParts.join(' | '),
     },
   });
 }
