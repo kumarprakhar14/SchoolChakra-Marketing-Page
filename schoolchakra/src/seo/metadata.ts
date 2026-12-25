@@ -9,9 +9,9 @@ export const SITE_URL = ENV.siteUrl.replace(/\/+$/, '');
 export const SITE_NAME = 'SchoolChakra';
 
 export const DEFAULT_TITLE =
-  'School Management Software for Schools in India | SchoolChakra';
+  'School Management Software in India | SchoolChakra';
 export const DEFAULT_DESCRIPTION =
-  'Simplify everyday school operations with SchoolChakra. Manage students, teachers, attendance, fees, academics and more, all in one platform.';
+  'SchoolChakra simplifies school operations with school management software for Indian schools. Manage fees, attendance, timetables, notices, and more in one organized platform.';
 
 export const SEO_KEYWORDS = {
   brand: [

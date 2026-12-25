@@ -59,7 +59,7 @@ export function Hero() {
         </h1>
 
         <p className="max-w-3xl mx-auto text-base sm:text-lg text-slate-600 leading-relaxed mb-6 sm:mb-7 font-normal">
-          SchoolChakra runs fees, attendance, timetables, and notices for Indian schools. Principals, teachers, accounts staff, and students each get their own workspace, colored in your school&rsquo;s brand.
+          SchoolChakra is school management software that brings fees, attendance, timetables, and notices into one organized workspace for Indian schools. Every role gets its own workspace, shaped around your school's brand.
         </p>
 
         <div className="flex flex-wrap items-center justify-center gap-3.5">

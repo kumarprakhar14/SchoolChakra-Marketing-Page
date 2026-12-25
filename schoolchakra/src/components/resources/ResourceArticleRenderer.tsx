@@ -204,6 +204,22 @@ export function ResourceArticleRenderer({
             {article.title}
           </h1>
 
+          <div className="flex flex-wrap items-center gap-3 text-xs text-slate-500 mb-4">
+            <span>
+              By{' '}
+              <a
+                href="/about"
+                className="font-semibold text-slate-900 hover:text-brand transition-colors"
+              >
+                SchoolChakra Editorial
+              </a>
+            </span>
+            <span className="w-px h-3 bg-slate-300 shrink-0" aria-hidden="true" />
+            <time dateTime={article.publishedAt ?? ''}>
+              Published {article.publishedAt ? new Date(article.publishedAt).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' }) : ''}
+            </time>
+          </div>
+
           <div id="article-intro" className="mt-5 space-y-3">
             {article.intro.map((paragraph, idx) => (
               <p

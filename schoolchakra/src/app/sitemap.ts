@@ -49,7 +49,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     ...PUBLISHED_RESOURCES.map((article) => ({
       url: `${SITE_URL}/resources/${article.slug}`,
-      lastModified: LAST_MODIFIED,
+      lastModified: article.publishedAt ? new Date(article.publishedAt) : LAST_MODIFIED,
       changeFrequency: 'monthly' as const,
       priority: 0.7,
     })),

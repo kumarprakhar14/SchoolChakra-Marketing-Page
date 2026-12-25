@@ -81,6 +81,7 @@ export const RESOURCE_ITEMS: ResourceItem[] = [
     id: 'reduce-errors-school-fee-management',
     slug: 'reduce-errors-school-fee-management',
     category: 'Fee & Financial Management',
+    publishedAt: '2026-11-20',
     title: 'How to Reduce Errors in School Fee Management',
     seoTitle: 'How to Reduce Errors in School Fee Management | SchoolChakra',
     seoDescription:
@@ -284,6 +285,7 @@ export const RESOURCE_ITEMS: ResourceItem[] = [
     id: 'attendance-records-beyond-spreadsheets',
     slug: 'attendance-records-beyond-spreadsheets',
     category: 'Attendance & Academics',
+    publishedAt: '2026-11-15',
     title: 'Why Attendance Records Need More Than a Spreadsheet',
     seoTitle: 'School Attendance Management Beyond Spreadsheets | SchoolChakra',
     seoDescription:
@@ -484,6 +486,7 @@ export const RESOURCE_ITEMS: ResourceItem[] = [
     id: 'excel-to-school-management-system',
     slug: 'excel-to-school-management-system',
     category: 'Digital Transformation',
+    publishedAt: '2026-11-10',
     title: 'Moving from Excel to a School Management System',
     seoTitle: 'Moving from Excel to a School Management System | SchoolChakra',
     seoDescription:
@@ -679,6 +682,7 @@ export const RESOURCE_ITEMS: ResourceItem[] = [
     id: 'checklist-digitizing-student-records',
     slug: 'checklist-digitizing-student-records',
     category: 'School Administration',
+    publishedAt: '2026-11-05',
     title: 'A Practical Checklist for Digitizing Student Records',
     seoTitle: 'Checklist for Digitizing Student Records (CSV) | SchoolChakra',
     seoDescription:
@@ -888,6 +892,7 @@ export const RESOURCE_ITEMS: ResourceItem[] = [
     id: 'preparing-school-new-academic-year',
     slug: 'preparing-school-new-academic-year',
     category: 'School Administration',
+    publishedAt: '2026-11-01',
     title: 'Preparing Your School for a New Academic Year',
     seoTitle: 'Preparing Your School for a New Academic Year | SchoolChakra',
     seoDescription:
@@ -1074,6 +1079,7 @@ export const RESOURCE_ITEMS: ResourceItem[] = [
     id: 'considerations-choosing-school-erp',
     slug: 'considerations-choosing-school-erp',
     category: 'School Technology',
+    publishedAt: '2026-10-25',
     title: 'What to Consider Before Choosing a School ERP',
     seoTitle: 'What to Consider Before Choosing a School ERP | SchoolChakra',
     seoDescription:
